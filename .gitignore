@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# 편집기·OS 임시 파일
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 임시·로그 (커밋하지 않음)
+tmp/
+*.tmp
+*.bak
+*.log
+
+# 키·비밀값 — GenRank API 키는 환경변수로만 읽는다. 값이 든 파일은 절대 커밋하지 않는다.
+.env
+.env.*
+*.env
+*.key
+*.pem
+secrets/

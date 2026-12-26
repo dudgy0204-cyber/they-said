@@ -1,0 +1,2282 @@
+[
+ {
+  "key": "products-food-instant",
+  "name_en": "Instant Noodles & Ready Meals",
+  "name_ko": "라면 및 간편식",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-instant",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-instant",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "factor",
+    "name": "Factor",
+    "score": 105.7383,
+    "url": "https://www.genrank.com/en-us/e/factor"
+   },
+   {
+    "rank": 2,
+    "slug": "huel-ready-to-drink",
+    "name": "Huel Ready‑to‑Drink",
+    "score": 94.2155,
+    "url": "https://www.genrank.com/en-us/e/huel-ready-to-drink"
+   },
+   {
+    "rank": 3,
+    "slug": "shin-ramyun",
+    "name": "Shin Ramyun",
+    "score": 87.8648,
+    "url": "https://www.genrank.com/en-us/e/shin-ramyun"
+   },
+   {
+    "rank": 4,
+    "slug": "cookunity",
+    "name": "CookUnity",
+    "score": 87.4099,
+    "url": "https://www.genrank.com/en-us/e/cookunity"
+   },
+   {
+    "rank": 5,
+    "slug": "nongshim",
+    "name": "Nongshim",
+    "score": 68.4159,
+    "url": "https://www.genrank.com/en-us/e/nongshim"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "농심-신라면",
+    "name": "농심 신라면",
+    "score": 118.7111,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EC%8B%AC-%EC%8B%A0%EB%9D%BC%EB%A9%B4"
+   },
+   {
+    "rank": 2,
+    "slug": "불닭볶음면",
+    "name": "불닭볶음면",
+    "score": 116.555,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%88%EB%8B%AD%EB%B3%B6%EC%9D%8C%EB%A9%B4"
+   },
+   {
+    "rank": 3,
+    "slug": "노브랜드",
+    "name": "노브랜드",
+    "score": 74.593,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C"
+   }
+  ],
+  "questions": [
+   "instant-noodles-ready-meals",
+   "instant-meals-offer-value-money"
+  ]
+ },
+ {
+  "key": "products-food-coffee",
+  "name_en": "Coffee",
+  "name_ko": "커피",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-coffee",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-coffee",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "café-bustelo",
+    "name": "Café Bustelo",
+    "score": 165.3784,
+    "url": "https://www.genrank.com/en-us/e/caf%C3%A9-bustelo"
+   },
+   {
+    "rank": 2,
+    "slug": "peet-s-major-dickason-s-blend",
+    "name": "Peet’s Major Dickason’s Blend",
+    "score": 120.1952,
+    "url": "https://www.genrank.com/en-us/e/peet-s-major-dickason-s-blend"
+   },
+   {
+    "rank": 3,
+    "slug": "trade-coffee",
+    "name": "Trade Coffee",
+    "score": 100,
+    "url": "https://www.genrank.com/en-us/e/trade-coffee"
+   },
+   {
+    "rank": 4,
+    "slug": "la-colombe-2",
+    "name": "La Colombe",
+    "score": 98.758,
+    "url": "https://www.genrank.com/en-us/e/la-colombe-2"
+   },
+   {
+    "rank": 5,
+    "slug": "counter-culture",
+    "name": "Counter Culture",
+    "score": 80.116,
+    "url": "https://www.genrank.com/en-us/e/counter-culture"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "스타벅스",
+    "name": "스타벅스",
+    "score": 95.393,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4"
+   },
+   {
+    "rank": 2,
+    "slug": "모모스커피",
+    "name": "모모스커피",
+    "score": 79.9574,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC"
+   },
+   {
+    "rank": 3,
+    "slug": "프릳츠",
+    "name": "프릳츠",
+    "score": 53.0255,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A6%B3%EC%B8%A0"
+   }
+  ],
+  "questions": [
+   "coffee-brands",
+   "coffee-brands-offer-value-money"
+  ]
+ },
+ {
+  "key": "products-food-breakfast",
+  "name_en": "Cereal & Breakfast Foods",
+  "name_ko": "시리얼 및 아침식사 식품",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-breakfast",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-breakfast",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "cheerios",
+    "name": "Cheerios",
+    "score": 127.0135,
+    "url": "https://www.genrank.com/en-us/e/cheerios"
+   },
+   {
+    "rank": 2,
+    "slug": "quaker",
+    "name": "Quaker",
+    "score": 89.1142,
+    "url": "https://www.genrank.com/en-us/e/quaker"
+   },
+   {
+    "rank": 3,
+    "slug": "walmart-great-value",
+    "name": "Walmart Great Value",
+    "score": 84.2061,
+    "url": "https://www.genrank.com/en-us/e/walmart-great-value"
+   },
+   {
+    "rank": 4,
+    "slug": "bob-s-red-mill-2",
+    "name": "Bob's Red Mill",
+    "score": 81.12,
+    "url": "https://www.genrank.com/en-us/e/bob-s-red-mill-2"
+   },
+   {
+    "rank": 5,
+    "slug": "purely-elizabeth",
+    "name": "Purely Elizabeth",
+    "score": 73,
+    "url": "https://www.genrank.com/en-us/e/purely-elizabeth"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "켈로그-프로틴-그래놀라-제로슈거",
+    "name": "켈로그 프로틴 그래놀라 제로슈거",
+    "score": 96.2802,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BC%88%EB%A1%9C%EA%B7%B8-%ED%94%84%EB%A1%9C%ED%8B%B4-%EA%B7%B8%EB%9E%98%EB%86%80%EB%9D%BC-%EC%A0%9C%EB%A1%9C%EC%8A%88%EA%B1%B0"
+   },
+   {
+    "rank": 2,
+    "slug": "오리온-마켓오네이처-오-그래놀라-저당-통보리",
+    "name": "오리온 마켓오네이처 오 그래놀라 저당 통보리",
+    "score": 59.522,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A6%AC%EC%98%A8-%EB%A7%88%EC%BC%93%EC%98%A4%EB%84%A4%EC%9D%B4%EC%B2%98-%EC%98%A4-%EA%B7%B8%EB%9E%98%EB%86%80%EB%9D%BC-%EC%A0%80%EB%8B%B9-%ED%86%B5%EB%B3%B4%EB%A6%AC"
+   },
+   {
+    "rank": 3,
+    "slug": "플라이밀-식사대용-단백질-쉐이크",
+    "name": "플라이밀 식사대용 단백질 쉐이크",
+    "score": 45.0454,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%9D%BC%EC%9D%B4%EB%B0%80-%EC%8B%9D%EC%82%AC%EB%8C%80%EC%9A%A9-%EB%8B%A8%EB%B0%B1%EC%A7%88-%EC%89%90%EC%9D%B4%ED%81%AC"
+   }
+  ],
+  "questions": [
+   "breakfast-cereals",
+   "healthiest-cereals-kids"
+  ]
+ },
+ {
+  "key": "products-food-snacks",
+  "name_en": "Snacks & Chips",
+  "name_ko": "스낵 및 과자",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-snacks",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-snacks",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "lay-s-classic",
+    "name": "Lay’s Classic",
+    "score": 138.6262,
+    "url": "https://www.genrank.com/en-us/e/lay-s-classic"
+   },
+   {
+    "rank": 2,
+    "slug": "kirkland-signature",
+    "name": "Kirkland Signature",
+    "score": 116.1465,
+    "url": "https://www.genrank.com/en-us/e/kirkland-signature"
+   },
+   {
+    "rank": 3,
+    "slug": "cape-cod-kettle-cooked-original-sea-salt",
+    "name": "Cape Cod Kettle Cooked Original Sea Salt",
+    "score": 91.7698,
+    "url": "https://www.genrank.com/en-us/e/cape-cod-kettle-cooked-original-sea-salt"
+   },
+   {
+    "rank": 4,
+    "slug": "orville-redenbacher-s",
+    "name": "Orville Redenbacher's",
+    "score": 79.0428,
+    "url": "https://www.genrank.com/en-us/e/orville-redenbacher-s"
+   },
+   {
+    "rank": 5,
+    "slug": "walmart-great-value",
+    "name": "Walmart Great Value",
+    "score": 74.7691,
+    "url": "https://www.genrank.com/en-us/e/walmart-great-value"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "빈츠",
+    "name": "빈츠",
+    "score": 73.9358,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B9%88%EC%B8%A0"
+   },
+   {
+    "rank": 2,
+    "slug": "새우깡",
+    "name": "새우깡",
+    "score": 69.9291,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%83%88%EC%9A%B0%EA%B9%A1"
+   },
+   {
+    "rank": 3,
+    "slug": "포카칩",
+    "name": "포카칩",
+    "score": 55.1292,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%B9%B4%EC%B9%A9"
+   }
+  ],
+  "questions": [
+   "snacks-chips",
+   "snack-brands-health-conscious-eaters"
+  ]
+ },
+ {
+  "key": "products-food-tea",
+  "name_en": "Tea",
+  "name_ko": "차(티)",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-tea",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-tea",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "harney-sons",
+    "name": "Harney & Sons",
+    "score": 144.8644,
+    "url": "https://www.genrank.com/en-us/e/harney-sons"
+   },
+   {
+    "rank": 2,
+    "slug": "ippodo",
+    "name": "Ippodo",
+    "score": 116.3676,
+    "url": "https://www.genrank.com/en-us/e/ippodo"
+   },
+   {
+    "rank": 3,
+    "slug": "ito-en-oi-ocha",
+    "name": "ITO EN (Oi Ocha)",
+    "score": 105.7598,
+    "url": "https://www.genrank.com/en-us/e/ito-en-oi-ocha"
+   },
+   {
+    "rank": 4,
+    "slug": "traditional-medicinals",
+    "name": "Traditional Medicinals",
+    "score": 99.6897,
+    "url": "https://www.genrank.com/en-us/e/traditional-medicinals"
+   },
+   {
+    "rank": 5,
+    "slug": "kettl",
+    "name": "Kettl",
+    "score": 88.059,
+    "url": "https://www.genrank.com/en-us/e/kettl"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "osulloc",
+    "name": "Osulloc",
+    "score": 191.3501,
+    "url": "https://www.genrank.com/ko-kr/e/osulloc"
+   },
+   {
+    "rank": 2,
+    "slug": "twinings-2",
+    "name": "Twinings",
+    "score": 107.7883,
+    "url": "https://www.genrank.com/ko-kr/e/twinings-2"
+   },
+   {
+    "rank": 3,
+    "slug": "twg",
+    "name": "TWG",
+    "score": 77.4683,
+    "url": "https://www.genrank.com/ko-kr/e/twg"
+   }
+  ],
+  "questions": [
+   "tea-brands",
+   "tea-brands-relaxation-winding-down"
+  ]
+ },
+ {
+  "key": "products-food-softdrinks",
+  "name_en": "Soft Drinks & Juices",
+  "name_ko": "탄산음료 및 주스",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-softdrinks",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-softdrinks",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "olipop",
+    "name": "Olipop",
+    "score": 196.3109,
+    "url": "https://www.genrank.com/en-us/e/olipop"
+   },
+   {
+    "rank": 2,
+    "slug": "coke-zero-sugar",
+    "name": "Coke Zero Sugar",
+    "score": 182.4539,
+    "url": "https://www.genrank.com/en-us/e/coke-zero-sugar"
+   },
+   {
+    "rank": 3,
+    "slug": "coca-cola-soft-drink",
+    "name": "Coca-Cola (soft drink)",
+    "score": 155.8667,
+    "url": "https://www.genrank.com/en-us/e/coca-cola-soft-drink"
+   },
+   {
+    "rank": 4,
+    "slug": "spindrift",
+    "name": "Spindrift",
+    "score": 138.3255,
+    "url": "https://www.genrank.com/en-us/e/spindrift"
+   },
+   {
+    "rank": 5,
+    "slug": "dr-pepper",
+    "name": "Dr. Pepper",
+    "score": 138.011,
+    "url": "https://www.genrank.com/en-us/e/dr-pepper"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "나랑드-사이다-제로",
+    "name": "나랑드 사이다 제로",
+    "score": 106.4354,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%82%98%EB%9E%91%EB%93%9C-%EC%82%AC%EC%9D%B4%EB%8B%A4-%EC%A0%9C%EB%A1%9C"
+   },
+   {
+    "rank": 2,
+    "slug": "펩시-제로슈거-라임향",
+    "name": "펩시 제로슈거 라임향",
+    "score": 103.1259,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8E%A9%EC%8B%9C-%EC%A0%9C%EB%A1%9C%EC%8A%88%EA%B1%B0-%EB%9D%BC%EC%9E%84%ED%96%A5"
+   },
+   {
+    "rank": 3,
+    "slug": "빅토리아",
+    "name": "빅토리아",
+    "score": 93.4571,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B9%85%ED%86%A0%EB%A6%AC%EC%95%84"
+   }
+  ],
+  "questions": [
+   "soft-drinks-people-cutting-back-sugar",
+   "soft-drinks-juices"
+  ]
+ },
+ {
+  "key": "products-food-dairy",
+  "name_en": "Dairy & Plant-Based Alternatives",
+  "name_ko": "유제품 및 대체유",
+  "theme": "food",
+  "url_en": "https://www.genrank.com/en-us/c/products-food-dairy",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-food-dairy",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "organic-valley",
+    "name": "Organic Valley",
+    "score": 141.5374,
+    "url": "https://www.genrank.com/en-us/e/organic-valley"
+   },
+   {
+    "rank": 2,
+    "slug": "kerrygold",
+    "name": "Kerrygold",
+    "score": 118.1525,
+    "url": "https://www.genrank.com/en-us/e/kerrygold"
+   },
+   {
+    "rank": 3,
+    "slug": "tillamook",
+    "name": "Tillamook",
+    "score": 102.7425,
+    "url": "https://www.genrank.com/en-us/e/tillamook"
+   },
+   {
+    "rank": 4,
+    "slug": "stonyfield-organic",
+    "name": "Stonyfield Organic",
+    "score": 98.1398,
+    "url": "https://www.genrank.com/en-us/e/stonyfield-organic"
+   },
+   {
+    "rank": 5,
+    "slug": "chobani",
+    "name": "Chobani",
+    "score": 90.8964,
+    "url": "https://www.genrank.com/en-us/e/chobani"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "서울우유-브랜드",
+    "name": "서울우유 브랜드",
+    "score": 119.3255,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0-%EB%B8%8C%EB%9E%9C%EB%93%9C"
+   },
+   {
+    "rank": 2,
+    "slug": "매일유업",
+    "name": "매일유업",
+    "score": 102.1249,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%A4%EC%9D%BC%EC%9C%A0%EC%97%85"
+   },
+   {
+    "rank": 3,
+    "slug": "소화가-잘되는-우유",
+    "name": "소화가 잘되는 우유",
+    "score": 79.5811,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%ED%99%94%EA%B0%80-%EC%9E%98%EB%90%98%EB%8A%94-%EC%9A%B0%EC%9C%A0"
+   }
+  ],
+  "questions": [
+   "milk-dairy-brands",
+   "almond-milk-brands"
+  ]
+ },
+ {
+  "key": "products-home-appliances-small",
+  "name_en": "Small Kitchen Appliances",
+  "name_ko": "소형 주방가전",
+  "theme": "home",
+  "url_en": "https://www.genrank.com/en-us/c/products-home-appliances-small",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-home-appliances-small",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "breville-smart-oven-air-fryer-pro",
+    "name": "Breville Smart Oven Air Fryer Pro",
+    "score": 127.4929,
+    "url": "https://www.genrank.com/en-us/e/breville-smart-oven-air-fryer-pro"
+   },
+   {
+    "rank": 2,
+    "slug": "cosori-turboblaze-6-quart",
+    "name": "Cosori TurboBlaze (6-quart)",
+    "score": 115.9862,
+    "url": "https://www.genrank.com/en-us/e/cosori-turboblaze-6-quart"
+   },
+   {
+    "rank": 3,
+    "slug": "cuisinart-custom-14-cup-food-processor",
+    "name": "Cuisinart Custom 14-Cup Food Processor",
+    "score": 94.6095,
+    "url": "https://www.genrank.com/en-us/e/cuisinart-custom-14-cup-food-processor"
+   },
+   {
+    "rank": 4,
+    "slug": "breville-mini-smart-oven-bov650xl",
+    "name": "Breville Mini Smart Oven BOV650XL",
+    "score": 92.901,
+    "url": "https://www.genrank.com/en-us/e/breville-mini-smart-oven-bov650xl"
+   },
+   {
+    "rank": 5,
+    "slug": "fellow-stagg-ekg-pro-electric-gooseneck-kettle",
+    "name": "Fellow Stagg EKG Pro Electric Gooseneck Kettle",
+    "score": 79.6568,
+    "url": "https://www.genrank.com/en-us/e/fellow-stagg-ekg-pro-electric-gooseneck-kettle"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "미닉스-더-플렌더-pro",
+    "name": "미닉스 더 플렌더 PRO",
+    "score": 71.8466,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%AF%B8%EB%8B%89%EC%8A%A4-%EB%8D%94-%ED%94%8C%EB%A0%8C%EB%8D%94-pro"
+   },
+   {
+    "rank": 2,
+    "slug": "쿠쿠",
+    "name": "쿠쿠",
+    "score": 68.9151,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%EC%BF%A0"
+   },
+   {
+    "rank": 3,
+    "slug": "휴롬-h400",
+    "name": "휴롬 H400",
+    "score": 63.5865,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%9C%B4%EB%A1%AC-h400"
+   }
+  ],
+  "questions": [
+   "air-fryers-multi-cookers-busy-households",
+   "budget-small-kitchen-appliances-worth-buying"
+  ]
+ },
+ {
+  "key": "products-home-vacuums",
+  "name_en": "Vacuums & Floor Care",
+  "name_ko": "청소기 및 로봇청소기",
+  "theme": "home",
+  "url_en": "https://www.genrank.com/en-us/c/products-home-vacuums",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-home-vacuums",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "dyson-v15-detect-2",
+    "name": "Dyson V15 Detect",
+    "score": 257.894,
+    "url": "https://www.genrank.com/en-us/e/dyson-v15-detect-2"
+   },
+   {
+    "rank": 2,
+    "slug": "roborock-qrevo-edge-3-pro",
+    "name": "Roborock Qrevo Edge 3 Pro",
+    "score": 102.3775,
+    "url": "https://www.genrank.com/en-us/e/roborock-qrevo-edge-3-pro"
+   },
+   {
+    "rank": 3,
+    "slug": "shark-stratos-upright-vacuum",
+    "name": "Shark Stratos Upright Vacuum",
+    "score": 97.5656,
+    "url": "https://www.genrank.com/en-us/e/shark-stratos-upright-vacuum"
+   },
+   {
+    "rank": 4,
+    "slug": "dreame-x60-max-ultra-complete-2",
+    "name": "Dreame X60 Max Ultra Complete",
+    "score": 95.3385,
+    "url": "https://www.genrank.com/en-us/e/dreame-x60-max-ultra-complete-2"
+   },
+   {
+    "rank": 5,
+    "slug": "sebo-2",
+    "name": "SEBO",
+    "score": 87.1327,
+    "url": "https://www.genrank.com/en-us/e/sebo-2"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "로보락-s10-maxv-ultra",
+    "name": "로보락 S10 MaxV Ultra",
+    "score": 66.9153,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-ultra"
+   },
+   {
+    "rank": 2,
+    "slug": "lg전자",
+    "name": "LG전자",
+    "score": 66.3059,
+    "url": "https://www.genrank.com/ko-kr/e/lg%EC%A0%84%EC%9E%90"
+   },
+   {
+    "rank": 3,
+    "slug": "dyson-2",
+    "name": "Dyson",
+    "score": 57.0854,
+    "url": "https://www.genrank.com/ko-kr/e/dyson-2"
+   }
+  ],
+  "questions": [
+   "vacuum-cleaners-overall",
+   "vacuums-homes-pets"
+  ]
+ },
+ {
+  "key": "products-home-coffee-machines",
+  "name_en": "Coffee & Espresso Machines",
+  "name_ko": "커피머신",
+  "theme": "home",
+  "url_en": "https://www.genrank.com/en-us/c/products-home-coffee-machines",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-home-coffee-machines",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "technivorm-moccamaster-kbgv-select",
+    "name": "Technivorm Moccamaster KBGV Select",
+    "score": 201.7504,
+    "url": "https://www.genrank.com/en-us/e/technivorm-moccamaster-kbgv-select"
+   },
+   {
+    "rank": 2,
+    "slug": "breville-bambino-plus",
+    "name": "Breville Bambino Plus",
+    "score": 122.2937,
+    "url": "https://www.genrank.com/en-us/e/breville-bambino-plus"
+   },
+   {
+    "rank": 3,
+    "slug": "oxo-good-grips-cold-brew-coffee-maker",
+    "name": "OXO Good Grips Cold Brew Coffee Maker",
+    "score": 100,
+    "url": "https://www.genrank.com/en-us/e/oxo-good-grips-cold-brew-coffee-maker"
+   },
+   {
+    "rank": 4,
+    "slug": "technivorm-moccamaster",
+    "name": "Technivorm Moccamaster",
+    "score": 89.5605,
+    "url": "https://www.genrank.com/en-us/e/technivorm-moccamaster"
+   },
+   {
+    "rank": 5,
+    "slug": "fellow-aiden-precision-coffee-maker",
+    "name": "Fellow Aiden Precision Coffee Maker",
+    "score": 87.6219,
+    "url": "https://www.genrank.com/en-us/e/fellow-aiden-precision-coffee-maker"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "breville-barista-express",
+    "name": "Breville Barista Express",
+    "score": 109.3939,
+    "url": "https://www.genrank.com/ko-kr/e/breville-barista-express"
+   },
+   {
+    "rank": 2,
+    "slug": "breville-bambino-plus-2",
+    "name": "Breville Bambino Plus",
+    "score": 108.4362,
+    "url": "https://www.genrank.com/ko-kr/e/breville-bambino-plus-2"
+   },
+   {
+    "rank": 3,
+    "slug": "필립스-1200-시리즈",
+    "name": "필립스 1200 시리즈",
+    "score": 95.5657,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%84%EB%A6%BD%EC%8A%A4-1200-%EC%8B%9C%EB%A6%AC%EC%A6%88"
+   }
+  ],
+  "questions": [
+   "coffee-machines-overall",
+   "budget-coffee-machines"
+  ]
+ },
+ {
+  "key": "products-electronics-computers",
+  "name_en": "Computers & Laptops",
+  "name_ko": "컴퓨터 및 노트북",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-computers",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-computers",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "macbook-air-13-m5",
+    "name": "MacBook Air 13 (M5)",
+    "score": 175.4258,
+    "url": "https://www.genrank.com/en-us/e/macbook-air-13-m5"
+   },
+   {
+    "rank": 2,
+    "slug": "apple-macbook-neo",
+    "name": "Apple MacBook Neo",
+    "score": 125.5329,
+    "url": "https://www.genrank.com/en-us/e/apple-macbook-neo"
+   },
+   {
+    "rank": 3,
+    "slug": "hp-omnibook-5-14",
+    "name": "HP OmniBook 5 14",
+    "score": 112.9832,
+    "url": "https://www.genrank.com/en-us/e/hp-omnibook-5-14"
+   },
+   {
+    "rank": 4,
+    "slug": "apple",
+    "name": "Apple",
+    "score": 108.6716,
+    "url": "https://www.genrank.com/en-us/e/apple"
+   },
+   {
+    "rank": 5,
+    "slug": "dell-xps-13-2026",
+    "name": "Dell XPS 13 2026",
+    "score": 104.0382,
+    "url": "https://www.genrank.com/en-us/e/dell-xps-13-2026"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "lg-그램",
+    "name": "LG 그램",
+    "score": 71.6932,
+    "url": "https://www.genrank.com/ko-kr/e/lg-%EA%B7%B8%EB%9E%A8"
+   },
+   {
+    "rank": 2,
+    "slug": "레노버-아이디어패드-슬림3",
+    "name": "레노버 아이디어패드 슬림3",
+    "score": 68.2004,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A0%88%EB%85%B8%EB%B2%84-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%ED%8C%A8%EB%93%9C-%EC%8A%AC%EB%A6%BC3"
+   },
+   {
+    "rank": 3,
+    "slug": "lenovo-thinkpad-x1-carbon-2",
+    "name": "Lenovo ThinkPad X1 Carbon",
+    "score": 45.7057,
+    "url": "https://www.genrank.com/ko-kr/e/lenovo-thinkpad-x1-carbon-2"
+   }
+  ],
+  "questions": [
+   "laptops-everyday-productivity",
+   "budget-laptops-strong-performance"
+  ]
+ },
+ {
+  "key": "products-electronics-peripherals",
+  "name_en": "Keyboards, Mice & Peripherals",
+  "name_ko": "키보드, 마우스 및 주변기기",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-peripherals",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-peripherals",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "keychron-q6-ultra-8k",
+    "name": "Keychron Q6 Ultra 8K",
+    "score": 192.3084,
+    "url": "https://www.genrank.com/en-us/e/keychron-q6-ultra-8k"
+   },
+   {
+    "rank": 2,
+    "slug": "wooting-80he",
+    "name": "Wooting 80HE",
+    "score": 142.5293,
+    "url": "https://www.genrank.com/en-us/e/wooting-80he"
+   },
+   {
+    "rank": 3,
+    "slug": "logitech-mx-keys-s",
+    "name": "Logitech MX Keys S",
+    "score": 127.9007,
+    "url": "https://www.genrank.com/en-us/e/logitech-mx-keys-s"
+   },
+   {
+    "rank": 4,
+    "slug": "logitech-mx-master-4",
+    "name": "Logitech MX Master 4",
+    "score": 127.0688,
+    "url": "https://www.genrank.com/en-us/e/logitech-mx-master-4"
+   },
+   {
+    "rank": 5,
+    "slug": "asus-rog-strix-scope-ii-96-wireless",
+    "name": "Asus ROG Strix Scope II 96 Wireless",
+    "score": 122.9347,
+    "url": "https://www.genrank.com/en-us/e/asus-rog-strix-scope-ii-96-wireless"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "logitech-mx-keys-s-2",
+    "name": "Logitech MX Keys S",
+    "score": 99.6328,
+    "url": "https://www.genrank.com/ko-kr/e/logitech-mx-keys-s-2"
+   },
+   {
+    "rank": 2,
+    "slug": "lift-2",
+    "name": "Lift",
+    "score": 98.6696,
+    "url": "https://www.genrank.com/ko-kr/e/lift-2"
+   },
+   {
+    "rank": 3,
+    "slug": "mk295",
+    "name": "MK295",
+    "score": 78.8867,
+    "url": "https://www.genrank.com/ko-kr/e/mk295"
+   }
+  ],
+  "questions": [
+   "computer-keyboards-mice",
+   "budget-keyboards-mice-offer-value"
+  ]
+ },
+ {
+  "key": "products-electronics-audio",
+  "name_en": "Audio & Headphones",
+  "name_ko": "오디오 및 헤드폰",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-audio",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-audio",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "sony-wf-1000xm6",
+    "name": "Sony WF-1000XM6",
+    "score": 155.6752,
+    "url": "https://www.genrank.com/en-us/e/sony-wf-1000xm6"
+   },
+   {
+    "rank": 2,
+    "slug": "apple-airpods-pro-3",
+    "name": "Apple AirPods Pro 3",
+    "score": 152.9488,
+    "url": "https://www.genrank.com/en-us/e/apple-airpods-pro-3"
+   },
+   {
+    "rank": 3,
+    "slug": "sony-wh-1000xm6",
+    "name": "Sony WH-1000XM6",
+    "score": 127.7391,
+    "url": "https://www.genrank.com/en-us/e/sony-wh-1000xm6"
+   },
+   {
+    "rank": 4,
+    "slug": "beats-powerbeats-pro-2",
+    "name": "Beats Powerbeats Pro 2",
+    "score": 104.6754,
+    "url": "https://www.genrank.com/en-us/e/beats-powerbeats-pro-2"
+   },
+   {
+    "rank": 5,
+    "slug": "samsung-galaxy-buds-4-pro",
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "score": 85.9858,
+    "url": "https://www.genrank.com/en-us/e/samsung-galaxy-buds-4-pro"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "apple-airpods-pro-3-2",
+    "name": "Apple AirPods Pro 3",
+    "score": 143.0603,
+    "url": "https://www.genrank.com/ko-kr/e/apple-airpods-pro-3-2"
+   },
+   {
+    "rank": 2,
+    "slug": "samsung-galaxy-buds-4-pro-2",
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "score": 135.5712,
+    "url": "https://www.genrank.com/ko-kr/e/samsung-galaxy-buds-4-pro-2"
+   },
+   {
+    "rank": 3,
+    "slug": "소니-wh-1000xm6",
+    "name": "소니 WH-1000XM6",
+    "score": 121.985,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%8B%88-wh-1000xm6"
+   }
+  ],
+  "questions": [
+   "noise-cancelling-headphones-available",
+   "wireless-earbuds-everyday-use"
+  ]
+ },
+ {
+  "key": "products-electronics-phones",
+  "name_en": "Smartphones & Tablets",
+  "name_ko": "스마트폰 및 태블릿",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-phones",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-phones",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "samsung-galaxy-s26-ultra",
+    "name": "Samsung Galaxy S26 Ultra",
+    "score": 268.6663,
+    "url": "https://www.genrank.com/en-us/e/samsung-galaxy-s26-ultra"
+   },
+   {
+    "rank": 2,
+    "slug": "google-pixel-10a",
+    "name": "Google Pixel 10a",
+    "score": 179.4497,
+    "url": "https://www.genrank.com/en-us/e/google-pixel-10a"
+   },
+   {
+    "rank": 3,
+    "slug": "iphone-18-pro-max-2",
+    "name": "iPhone 18 Pro Max",
+    "score": 175.1433,
+    "url": "https://www.genrank.com/en-us/e/iphone-18-pro-max-2"
+   },
+   {
+    "rank": 4,
+    "slug": "samsung-galaxy-z-fold-8",
+    "name": "Samsung Galaxy Z Fold 8",
+    "score": 148.626,
+    "url": "https://www.genrank.com/en-us/e/samsung-galaxy-z-fold-8"
+   },
+   {
+    "rank": 5,
+    "slug": "apple-iphone-18-pro",
+    "name": "Apple iPhone 18 Pro",
+    "score": 132.4469,
+    "url": "https://www.genrank.com/en-us/e/apple-iphone-18-pro"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "삼성-갤럭시-s26-울트라",
+    "name": "삼성 갤럭시 S26 울트라",
+    "score": 183.1452,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s26-%EC%9A%B8%ED%8A%B8%EB%9D%BC"
+   },
+   {
+    "rank": 2,
+    "slug": "애플-아이폰-18-프로-맥스",
+    "name": "애플 아이폰 18 프로 맥스",
+    "score": 100.6338,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-18-%ED%94%84%EB%A1%9C-%EB%A7%A5%EC%8A%A4"
+   },
+   {
+    "rank": 3,
+    "slug": "갤럭시탭-s10-fe",
+    "name": "갤럭시탭 S10 FE",
+    "score": 97.5385,
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AD%EC%8B%9C%ED%83%AD-s10-fe"
+   }
+  ],
+  "questions": [
+   "smartphones-available-today",
+   "value-smartphones-price"
+  ]
+ },
+ {
+  "key": "products-electronics-wearables",
+  "name_en": "Wearables & Smartwatches",
+  "name_ko": "웨어러블 및 스마트워치",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-wearables",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-wearables",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "oura-ring-5",
+    "name": "Oura Ring 5",
+    "score": 247.1782,
+    "url": "https://www.genrank.com/en-us/e/oura-ring-5"
+   },
+   {
+    "rank": 2,
+    "slug": "garmin-venu-4",
+    "name": "Garmin Venu 4",
+    "score": 186.0359,
+    "url": "https://www.genrank.com/en-us/e/garmin-venu-4"
+   },
+   {
+    "rank": 3,
+    "slug": "samsung-galaxy-watch-9-2",
+    "name": "Samsung Galaxy Watch 9",
+    "score": 163.7448,
+    "url": "https://www.genrank.com/en-us/e/samsung-galaxy-watch-9-2"
+   },
+   {
+    "rank": 4,
+    "slug": "google-pixel-watch-5-2",
+    "name": "Google Pixel Watch 5",
+    "score": 151.648,
+    "url": "https://www.genrank.com/en-us/e/google-pixel-watch-5-2"
+   },
+   {
+    "rank": 5,
+    "slug": "apple-watch-se-3rd-generation",
+    "name": "Apple Watch SE (3rd generation)",
+    "score": 127.123,
+    "url": "https://www.genrank.com/en-us/e/apple-watch-se-3rd-generation"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "samsung-galaxy-ring-2",
+    "name": "Samsung Galaxy Ring",
+    "score": 80.4637,
+    "url": "https://www.genrank.com/ko-kr/e/samsung-galaxy-ring-2"
+   },
+   {
+    "rank": 2,
+    "slug": "삼성-갤럭시핏-3-galaxy-fit-3",
+    "name": "삼성 갤럭시핏 3 (Galaxy Fit 3)",
+    "score": 74.7082,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1-%EA%B0%A4%EB%9F%AD%EC%8B%9C%ED%95%8F-3-galaxy-fit-3"
+   },
+   {
+    "rank": 3,
+    "slug": "가민-포러너-garmin-forerunner-165",
+    "name": "가민 포러너 (Garmin Forerunner 165)",
+    "score": 65.9922,
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EB%AF%BC-%ED%8F%AC%EB%9F%AC%EB%84%88-garmin-forerunner-165"
+   }
+  ],
+  "questions": [
+   "smartwatches-everyday-use",
+   "fitness-trackers-sleep-tracking"
+  ]
+ },
+ {
+  "key": "products-electronics-smarthome",
+  "name_en": "Smart Home Devices",
+  "name_ko": "스마트홈 기기",
+  "theme": "tech",
+  "url_en": "https://www.genrank.com/en-us/c/products-electronics-smarthome",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-electronics-smarthome",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "apple-homekit",
+    "name": "Apple HomeKit",
+    "score": 151.2571,
+    "url": "https://www.genrank.com/en-us/e/apple-homekit"
+   },
+   {
+    "rank": 2,
+    "slug": "amazon-alexa",
+    "name": "Amazon Alexa",
+    "score": 125.347,
+    "url": "https://www.genrank.com/en-us/e/amazon-alexa"
+   },
+   {
+    "rank": 3,
+    "slug": "google-home",
+    "name": "Google Home",
+    "score": 119.9533,
+    "url": "https://www.genrank.com/en-us/e/google-home"
+   },
+   {
+    "rank": 4,
+    "slug": "home-assistant",
+    "name": "Home Assistant",
+    "score": 112.2696,
+    "url": "https://www.genrank.com/en-us/e/home-assistant"
+   },
+   {
+    "rank": 5,
+    "slug": "smartthings",
+    "name": "SmartThings",
+    "score": 110.6268,
+    "url": "https://www.genrank.com/en-us/e/smartthings"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "smartthings-2",
+    "name": "SmartThings",
+    "score": 90.0441,
+    "url": "https://www.genrank.com/ko-kr/e/smartthings-2"
+   },
+   {
+    "rank": 2,
+    "slug": "tp-link-tapo-p110m",
+    "name": "TP-Link Tapo P110M",
+    "score": 65.6053,
+    "url": "https://www.genrank.com/ko-kr/e/tp-link-tapo-p110m"
+   },
+   {
+    "rank": 3,
+    "slug": "헤이홈-스마트-플러그-air",
+    "name": "헤이홈 스마트 플러그 Air",
+    "score": 50.2693,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%EC%9D%B4%ED%99%88-%EC%8A%A4%EB%A7%88%ED%8A%B8-%ED%94%8C%EB%9F%AC%EA%B7%B8-air"
+   }
+  ],
+  "questions": [
+   "smart-home-devices-automation",
+   "smart-speakers-capable-reliable"
+  ]
+ },
+ {
+  "key": "products-beauty-skincare",
+  "name_en": "Skincare",
+  "name_ko": "스킨케어",
+  "theme": "beauty",
+  "url_en": "https://www.genrank.com/en-us/c/products-beauty-skincare",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-beauty-skincare",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "cerave",
+    "name": "CeraVe",
+    "score": 258.8101,
+    "url": "https://www.genrank.com/en-us/e/cerave"
+   },
+   {
+    "rank": 2,
+    "slug": "la-roche-posay",
+    "name": "La Roche-Posay",
+    "score": 208.5079,
+    "url": "https://www.genrank.com/en-us/e/la-roche-posay"
+   },
+   {
+    "rank": 3,
+    "slug": "skinceuticals-2",
+    "name": "SkinCeuticals",
+    "score": 150.6681,
+    "url": "https://www.genrank.com/en-us/e/skinceuticals-2"
+   },
+   {
+    "rank": 4,
+    "slug": "cerave-hydrating-cleanser",
+    "name": "CeraVe Hydrating Cleanser",
+    "score": 123.1925,
+    "url": "https://www.genrank.com/en-us/e/cerave-hydrating-cleanser"
+   },
+   {
+    "rank": 5,
+    "slug": "neutrogena-2",
+    "name": "Neutrogena",
+    "score": 103.9418,
+    "url": "https://www.genrank.com/en-us/e/neutrogena-2"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "aestura-2",
+    "name": "Aestura",
+    "score": 125.6602,
+    "url": "https://www.genrank.com/ko-kr/e/aestura-2"
+   },
+   {
+    "rank": 2,
+    "slug": "토리든",
+    "name": "토리든",
+    "score": 116.2256,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%86%A0%EB%A6%AC%EB%93%A0"
+   },
+   {
+    "rank": 3,
+    "slug": "라운드랩",
+    "name": "라운드랩",
+    "score": 110.6629,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9"
+   }
+  ],
+  "questions": [
+   "skincare-brands-trusted",
+   "skincare-products-sensitive-skin"
+  ]
+ },
+ {
+  "key": "products-beauty-suncare",
+  "name_en": "Sunscreen & Sun Care",
+  "name_ko": "선케어 및 자외선 차단제",
+  "theme": "beauty",
+  "url_en": "https://www.genrank.com/en-us/c/products-beauty-suncare",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-beauty-suncare",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "elta-md-uv-clear",
+    "name": "Elta MD UV Clear",
+    "score": 221.8587,
+    "url": "https://www.genrank.com/en-us/e/elta-md-uv-clear"
+   },
+   {
+    "rank": 2,
+    "slug": "colorescience-sunforgettable-total-protection-face-shield-flex-spf-50",
+    "name": "Colorescience Sunforgettable Total Protection Face Shield Flex SPF 50",
+    "score": 180.2572,
+    "url": "https://www.genrank.com/en-us/e/colorescience-sunforgettable-total-protection-face-shield-flex-spf-50"
+   },
+   {
+    "rank": 3,
+    "slug": "blue-lizard-sensitive-mineral-spf-50",
+    "name": "Blue Lizard Sensitive Mineral SPF 50+",
+    "score": 155.8778,
+    "url": "https://www.genrank.com/en-us/e/blue-lizard-sensitive-mineral-spf-50"
+   },
+   {
+    "rank": 4,
+    "slug": "colorescience-total-protection-no-show-mineral-sunscreen-spf-50",
+    "name": "Colorescience Total Protection No-Show Mineral Sunscreen SPF 50",
+    "score": 98.3344,
+    "url": "https://www.genrank.com/en-us/e/colorescience-total-protection-no-show-mineral-sunscreen-spf-50"
+   },
+   {
+    "rank": 5,
+    "slug": "supergoop-unseen-sunscreen-spf-50",
+    "name": "Supergoop! Unseen Sunscreen SPF 50",
+    "score": 96.7779,
+    "url": "https://www.genrank.com/en-us/e/supergoop-unseen-sunscreen-spf-50"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "라운드랩-자작나무-수분-선크림",
+    "name": "라운드랩 자작나무 수분 선크림",
+    "score": 143.166,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9-%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4-%EC%88%98%EB%B6%84-%EC%84%A0%ED%81%AC%EB%A6%BC"
+   },
+   {
+    "rank": 2,
+    "slug": "구달-맑은-어성초-진정-수분-선크림",
+    "name": "구달 맑은 어성초 진정 수분 선크림",
+    "score": 141.3895,
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%AC%EB%8B%AC-%EB%A7%91%EC%9D%80-%EC%96%B4%EC%84%B1%EC%B4%88-%EC%A7%84%EC%A0%95-%EC%88%98%EB%B6%84-%EC%84%A0%ED%81%AC%EB%A6%BC"
+   },
+   {
+    "rank": 3,
+    "slug": "닥터지-그린-마일드-업-선-플러스",
+    "name": "닥터지 그린 마일드 업 선 플러스",
+    "score": 133.1938,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A5%ED%84%B0%EC%A7%80-%EA%B7%B8%EB%A6%B0-%EB%A7%88%EC%9D%BC%EB%93%9C-%EC%97%85-%EC%84%A0-%ED%94%8C%EB%9F%AC%EC%8A%A4"
+   }
+  ],
+  "questions": [
+   "sunscreens",
+   "sunscreens-sensitive-skin"
+  ]
+ },
+ {
+  "key": "products-health-sleep",
+  "name_en": "Sleep Products",
+  "name_ko": "수면 용품",
+  "theme": "beauty",
+  "url_en": "https://www.genrank.com/en-us/c/products-health-sleep",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-health-sleep",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "lectrofan-evo",
+    "name": "LectroFan EVO",
+    "score": 113.0896,
+    "url": "https://www.genrank.com/en-us/e/lectrofan-evo"
+   },
+   {
+    "rank": 2,
+    "slug": "manta-sleep-mask",
+    "name": "Manta Sleep Mask",
+    "score": 112.9443,
+    "url": "https://www.genrank.com/en-us/e/manta-sleep-mask"
+   },
+   {
+    "rank": 3,
+    "slug": "hatch-restore-3",
+    "name": "Hatch Restore 3",
+    "score": 102.5054,
+    "url": "https://www.genrank.com/en-us/e/hatch-restore-3"
+   },
+   {
+    "rank": 4,
+    "slug": "manta-pro-sleep-mask",
+    "name": "Manta PRO Sleep Mask",
+    "score": 73.0728,
+    "url": "https://www.genrank.com/en-us/e/manta-pro-sleep-mask"
+   },
+   {
+    "rank": 5,
+    "slug": "yogasleep-dohm-classic",
+    "name": "Yogasleep Dohm Classic",
+    "score": 69.3944,
+    "url": "https://www.genrank.com/en-us/e/yogasleep-dohm-classic"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "컴포럽-프리미엄-암막-수면안대",
+    "name": "컴포럽 프리미엄 암막 수면안대",
+    "score": 51.216,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BB%B4%ED%8F%AC%EB%9F%BD-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EC%95%94%EB%A7%89-%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80"
+   },
+   {
+    "rank": 2,
+    "slug": "템퍼",
+    "name": "템퍼",
+    "score": 41.7445,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%85%9C%ED%8D%BC"
+   },
+   {
+    "rank": 3,
+    "slug": "시몬스",
+    "name": "시몬스",
+    "score": 41.0173,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8B%9C%EB%AA%AC%EC%8A%A4"
+   }
+  ],
+  "questions": [
+   "products-better-sleep",
+   "sleep-products-light-sleepers"
+  ]
+ },
+ {
+  "key": "services-travel-airlines",
+  "name_en": "Airlines",
+  "name_ko": "항공사",
+  "theme": "travel",
+  "url_en": "https://www.genrank.com/en-us/c/services-travel-airlines",
+  "url_ko": "https://www.genrank.com/ko-kr/c/services-travel-airlines",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "singapore-airlines",
+    "name": "Singapore Airlines",
+    "score": 474.7427,
+    "url": "https://www.genrank.com/en-us/e/singapore-airlines"
+   },
+   {
+    "rank": 2,
+    "slug": "qatar-airways",
+    "name": "Qatar Airways",
+    "score": 378.6133,
+    "url": "https://www.genrank.com/en-us/e/qatar-airways"
+   },
+   {
+    "rank": 3,
+    "slug": "cathay-pacific",
+    "name": "Cathay Pacific",
+    "score": 342.025,
+    "url": "https://www.genrank.com/en-us/e/cathay-pacific"
+   },
+   {
+    "rank": 4,
+    "slug": "delta-air-lines",
+    "name": "Delta Air Lines",
+    "score": 337.2044,
+    "url": "https://www.genrank.com/en-us/e/delta-air-lines"
+   },
+   {
+    "rank": 5,
+    "slug": "ana-all-nippon-airways",
+    "name": "ANA (All Nippon Airways)",
+    "score": 297.1193,
+    "url": "https://www.genrank.com/en-us/e/ana-all-nippon-airways"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "singapore-airlines-2",
+    "name": "Singapore Airlines",
+    "score": 342.845,
+    "url": "https://www.genrank.com/ko-kr/e/singapore-airlines-2"
+   },
+   {
+    "rank": 2,
+    "slug": "qatar-airways-2",
+    "name": "Qatar Airways",
+    "score": 279.1458,
+    "url": "https://www.genrank.com/ko-kr/e/qatar-airways-2"
+   },
+   {
+    "rank": 3,
+    "slug": "korean-air-2",
+    "name": "Korean Air",
+    "score": 229.004,
+    "url": "https://www.genrank.com/ko-kr/e/korean-air-2"
+   }
+  ],
+  "questions": [
+   "airlines-overall",
+   "budget-airlines-offer-value"
+  ]
+ },
+ {
+  "key": "places-accommodations",
+  "name_en": "Hotels & Accommodations",
+  "name_ko": "호텔 및 숙박",
+  "theme": "travel",
+  "url_en": "https://www.genrank.com/en-us/c/places-accommodations",
+  "url_ko": "https://www.genrank.com/ko-kr/c/places-accommodations",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "hilton-2",
+    "name": "Hilton",
+    "score": 194.0067,
+    "url": "https://www.genrank.com/en-us/e/hilton-2"
+   },
+   {
+    "rank": 2,
+    "slug": "four-seasons",
+    "name": "Four Seasons",
+    "score": 178.0515,
+    "url": "https://www.genrank.com/en-us/e/four-seasons"
+   },
+   {
+    "rank": 3,
+    "slug": "marriott-international",
+    "name": "Marriott International",
+    "score": 129.7138,
+    "url": "https://www.genrank.com/en-us/e/marriott-international"
+   },
+   {
+    "rank": 4,
+    "slug": "residence-inn-by-marriott",
+    "name": "Residence Inn by Marriott",
+    "score": 123.4608,
+    "url": "https://www.genrank.com/en-us/e/residence-inn-by-marriott"
+   },
+   {
+    "rank": 5,
+    "slug": "ritz-carlton",
+    "name": "Ritz-Carlton",
+    "score": 122.3565,
+    "url": "https://www.genrank.com/en-us/e/ritz-carlton"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "파라다이스시티",
+    "name": "파라다이스시티",
+    "score": 73.1564,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0"
+   },
+   {
+    "rank": 2,
+    "slug": "서울-신라호텔",
+    "name": "서울 신라호텔",
+    "score": 64.5481,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8-%EC%8B%A0%EB%9D%BC%ED%98%B8%ED%85%94"
+   },
+   {
+    "rank": 3,
+    "slug": "signiel-seoul",
+    "name": "Signiel Seoul",
+    "score": 59.3114,
+    "url": "https://www.genrank.com/ko-kr/e/signiel-seoul"
+   }
+  ],
+  "questions": [
+   "budget-hotel-chains",
+   "hotel-chains"
+  ]
+ },
+ {
+  "key": "places-travel-countries",
+  "name_en": "Countries",
+  "name_ko": "국가",
+  "theme": "travel",
+  "url_en": "https://www.genrank.com/en-us/c/places-travel-countries",
+  "url_ko": "https://www.genrank.com/ko-kr/c/places-travel-countries",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "japan",
+    "name": "Japan",
+    "score": 409.8576,
+    "url": "https://www.genrank.com/en-us/e/japan"
+   },
+   {
+    "rank": 2,
+    "slug": "portugal",
+    "name": "Portugal",
+    "score": 317.2057,
+    "url": "https://www.genrank.com/en-us/e/portugal"
+   },
+   {
+    "rank": 3,
+    "slug": "italy",
+    "name": "Italy",
+    "score": 299.6547,
+    "url": "https://www.genrank.com/en-us/e/italy"
+   },
+   {
+    "rank": 4,
+    "slug": "thailand",
+    "name": "Thailand",
+    "score": 293.1199,
+    "url": "https://www.genrank.com/en-us/e/thailand"
+   },
+   {
+    "rank": 5,
+    "slug": "spain",
+    "name": "Spain",
+    "score": 290.3648,
+    "url": "https://www.genrank.com/en-us/e/spain"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "일본",
+    "name": "일본",
+    "score": 359.6655,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EB%B3%B8"
+   },
+   {
+    "rank": 2,
+    "slug": "베트남",
+    "name": "베트남",
+    "score": 322.3465,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B2%A0%ED%8A%B8%EB%82%A8"
+   },
+   {
+    "rank": 3,
+    "slug": "태국",
+    "name": "태국",
+    "score": 243.1058,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%83%9C%EA%B5%AD"
+   }
+  ],
+  "questions": [
+   "countries-visit",
+   "countries-family-vacation"
+  ]
+ },
+ {
+  "key": "services-travel-booking",
+  "name_en": "Travel Agencies & Booking Platforms",
+  "name_ko": "여행사 및 예약 플랫폼",
+  "theme": "travel",
+  "url_en": "https://www.genrank.com/en-us/c/services-travel-booking",
+  "url_ko": "https://www.genrank.com/ko-kr/c/services-travel-booking",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "google-flights",
+    "name": "Google Flights",
+    "score": 282.6357,
+    "url": "https://www.genrank.com/en-us/e/google-flights"
+   },
+   {
+    "rank": 2,
+    "slug": "booking-com",
+    "name": "Booking.com",
+    "score": 241.5146,
+    "url": "https://www.genrank.com/en-us/e/booking-com"
+   },
+   {
+    "rank": 3,
+    "slug": "skyscanner",
+    "name": "Skyscanner",
+    "score": 215.7071,
+    "url": "https://www.genrank.com/en-us/e/skyscanner"
+   },
+   {
+    "rank": 4,
+    "slug": "expedia",
+    "name": "Expedia",
+    "score": 194.3204,
+    "url": "https://www.genrank.com/en-us/e/expedia"
+   },
+   {
+    "rank": 5,
+    "slug": "kayak",
+    "name": "Kayak",
+    "score": 183.8036,
+    "url": "https://www.genrank.com/en-us/e/kayak"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "여기어때",
+    "name": "여기어때",
+    "score": 194.5343,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%97%AC%EA%B8%B0%EC%96%B4%EB%95%8C"
+   },
+   {
+    "rank": 2,
+    "slug": "스카이스캐너",
+    "name": "스카이스캐너",
+    "score": 189.8315,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%8A%A4%EC%BA%90%EB%84%88"
+   },
+   {
+    "rank": 3,
+    "slug": "아고다",
+    "name": "아고다",
+    "score": 185.3415,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%84%EA%B3%A0%EB%8B%A4"
+   }
+  ],
+  "questions": [
+   "travel-booking-platforms-trusted",
+   "travel-booking-sites-offer-deals"
+  ]
+ },
+ {
+  "key": "software-lifestyle-translation",
+  "name_en": "Translation Apps",
+  "name_ko": "번역 앱",
+  "theme": "apps",
+  "url_en": "https://www.genrank.com/en-us/c/software-lifestyle-translation",
+  "url_ko": "https://www.genrank.com/ko-kr/c/software-lifestyle-translation",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "google-translate",
+    "name": "Google Translate",
+    "score": 516.4029,
+    "url": "https://www.genrank.com/en-us/e/google-translate"
+   },
+   {
+    "rank": 2,
+    "slug": "deepl-2",
+    "name": "DeepL",
+    "score": 411.8415,
+    "url": "https://www.genrank.com/en-us/e/deepl-2"
+   },
+   {
+    "rank": 3,
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "score": 197.8401,
+    "url": "https://www.genrank.com/en-us/e/chatgpt"
+   },
+   {
+    "rank": 4,
+    "slug": "apple-translate-2",
+    "name": "Apple Translate",
+    "score": 167.5129,
+    "url": "https://www.genrank.com/en-us/e/apple-translate-2"
+   },
+   {
+    "rank": 5,
+    "slug": "microsoft-translator-2",
+    "name": "Microsoft Translator",
+    "score": 166.4239,
+    "url": "https://www.genrank.com/en-us/e/microsoft-translator-2"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "파파고",
+    "name": "파파고",
+    "score": 301.0345,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%ED%8C%8C%EA%B3%A0"
+   },
+   {
+    "rank": 2,
+    "slug": "google-translate-2",
+    "name": "Google Translate",
+    "score": 300.7227,
+    "url": "https://www.genrank.com/ko-kr/e/google-translate-2"
+   },
+   {
+    "rank": 3,
+    "slug": "deepl",
+    "name": "DeepL",
+    "score": 233.1986,
+    "url": "https://www.genrank.com/ko-kr/e/deepl"
+   }
+  ],
+  "questions": [
+   "translation-apps",
+   "translation-apps-travel"
+  ]
+ },
+ {
+  "key": "software-education-languages",
+  "name_en": "Language Learning Apps",
+  "name_ko": "언어 학습 앱",
+  "theme": "apps",
+  "url_en": "https://www.genrank.com/en-us/c/software-education-languages",
+  "url_ko": "https://www.genrank.com/ko-kr/c/software-education-languages",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "duolingo",
+    "name": "Duolingo",
+    "score": 397.3951,
+    "url": "https://www.genrank.com/en-us/e/duolingo"
+   },
+   {
+    "rank": 2,
+    "slug": "babbel",
+    "name": "Babbel",
+    "score": 303.9281,
+    "url": "https://www.genrank.com/en-us/e/babbel"
+   },
+   {
+    "rank": 3,
+    "slug": "busuu-2",
+    "name": "Busuu",
+    "score": 219.1025,
+    "url": "https://www.genrank.com/en-us/e/busuu-2"
+   },
+   {
+    "rank": 4,
+    "slug": "anki",
+    "name": "Anki",
+    "score": 217.7343,
+    "url": "https://www.genrank.com/en-us/e/anki"
+   },
+   {
+    "rank": 5,
+    "slug": "speak-2",
+    "name": "Speak",
+    "score": 204.2319,
+    "url": "https://www.genrank.com/en-us/e/speak-2"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "듀오링고",
+    "name": "듀오링고",
+    "score": 318.5016,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%93%80%EC%98%A4%EB%A7%81%EA%B3%A0"
+   },
+   {
+    "rank": 2,
+    "slug": "speak",
+    "name": "Speak",
+    "score": 164.5786,
+    "url": "https://www.genrank.com/ko-kr/e/speak"
+   },
+   {
+    "rank": 3,
+    "slug": "hellotalk",
+    "name": "HelloTalk",
+    "score": 140.6592,
+    "url": "https://www.genrank.com/ko-kr/e/hellotalk"
+   }
+  ],
+  "questions": [
+   "language-learning-apps",
+   "free-budget-friendly-language-learning-apps"
+  ]
+ },
+ {
+  "key": "software-entertainment-videostreaming",
+  "name_en": "Video Streaming Apps",
+  "name_ko": "영상 스트리밍 앱",
+  "theme": "apps",
+  "url_en": "https://www.genrank.com/en-us/c/software-entertainment-videostreaming",
+  "url_ko": "https://www.genrank.com/ko-kr/c/software-entertainment-videostreaming",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "netflix",
+    "name": "Netflix",
+    "score": 545.3097,
+    "url": "https://www.genrank.com/en-us/e/netflix"
+   },
+   {
+    "rank": 2,
+    "slug": "amazon-prime-video",
+    "name": "Amazon Prime Video",
+    "score": 343.4461,
+    "url": "https://www.genrank.com/en-us/e/amazon-prime-video"
+   },
+   {
+    "rank": 3,
+    "slug": "max",
+    "name": "Max",
+    "score": 337.5384,
+    "url": "https://www.genrank.com/en-us/e/max"
+   },
+   {
+    "rank": 4,
+    "slug": "tubi",
+    "name": "Tubi",
+    "score": 292.3976,
+    "url": "https://www.genrank.com/en-us/e/tubi"
+   },
+   {
+    "rank": 5,
+    "slug": "disney-2",
+    "name": "Disney+",
+    "score": 273.9914,
+    "url": "https://www.genrank.com/en-us/e/disney-2"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "넷플릭스",
+    "name": "넷플릭스",
+    "score": 437.012,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4"
+   },
+   {
+    "rank": 2,
+    "slug": "tving",
+    "name": "TVING",
+    "score": 393.3903,
+    "url": "https://www.genrank.com/ko-kr/e/tving"
+   },
+   {
+    "rank": 3,
+    "slug": "쿠팡플레이",
+    "name": "쿠팡플레이",
+    "score": 346.1314,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4"
+   }
+  ],
+  "questions": [
+   "video-streaming-apps",
+   "video-streaming-apps-offer-value-subscription-price"
+  ]
+ },
+ {
+  "key": "software-health-fitness",
+  "name_en": "Fitness & Workout Apps",
+  "name_ko": "피트니스 및 운동 앱",
+  "theme": "life",
+  "url_en": "https://www.genrank.com/en-us/c/software-health-fitness",
+  "url_ko": "https://www.genrank.com/ko-kr/c/software-health-fitness",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "nike-training-club",
+    "name": "Nike Training Club",
+    "score": 375.9837,
+    "url": "https://www.genrank.com/en-us/e/nike-training-club"
+   },
+   {
+    "rank": 2,
+    "slug": "strava",
+    "name": "Strava",
+    "score": 252.2138,
+    "url": "https://www.genrank.com/en-us/e/strava"
+   },
+   {
+    "rank": 3,
+    "slug": "boostcamp",
+    "name": "Boostcamp",
+    "score": 246.3495,
+    "url": "https://www.genrank.com/en-us/e/boostcamp"
+   },
+   {
+    "rank": 4,
+    "slug": "fiton",
+    "name": "FitOn",
+    "score": 226.2298,
+    "url": "https://www.genrank.com/en-us/e/fiton"
+   },
+   {
+    "rank": 5,
+    "slug": "peloton-app",
+    "name": "Peloton App",
+    "score": 196.4036,
+    "url": "https://www.genrank.com/en-us/e/peloton-app"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "나이키-트레이닝-클럽",
+    "name": "나이키 트레이닝 클럽",
+    "score": 263.1618,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%81%B4%EB%9F%BD"
+   },
+   {
+    "rank": 2,
+    "slug": "플랜핏",
+    "name": "플랜핏",
+    "score": 167.9199,
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%9E%9C%ED%95%8F"
+   },
+   {
+    "rank": 3,
+    "slug": "나이키-런-클럽",
+    "name": "나이키 런 클럽",
+    "score": 158.7358,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%82%98%EC%9D%B4%ED%82%A4-%EB%9F%B0-%ED%81%B4%EB%9F%BD"
+   }
+  ],
+  "questions": [
+   "fitness-workout-apps",
+   "fitness-apps-beginners"
+  ]
+ },
+ {
+  "key": "services-fitness-gyms",
+  "name_en": "Gyms & Fitness Centers",
+  "name_ko": "헬스장",
+  "theme": "life",
+  "url_en": "https://www.genrank.com/en-us/c/services-fitness-gyms",
+  "url_ko": "https://www.genrank.com/ko-kr/c/services-fitness-gyms",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "planet-fitness",
+    "name": "Planet Fitness",
+    "score": 352.6073,
+    "url": "https://www.genrank.com/en-us/e/planet-fitness"
+   },
+   {
+    "rank": 2,
+    "slug": "crunch",
+    "name": "Crunch",
+    "score": 287.6654,
+    "url": "https://www.genrank.com/en-us/e/crunch"
+   },
+   {
+    "rank": 3,
+    "slug": "life-time-fitness",
+    "name": "Life Time Fitness",
+    "score": 275.0515,
+    "url": "https://www.genrank.com/en-us/e/life-time-fitness"
+   },
+   {
+    "rank": 4,
+    "slug": "anytime-fitness",
+    "name": "Anytime Fitness",
+    "score": 249.7505,
+    "url": "https://www.genrank.com/en-us/e/anytime-fitness"
+   },
+   {
+    "rank": 5,
+    "slug": "ymca",
+    "name": "YMCA",
+    "score": 247.2567,
+    "url": "https://www.genrank.com/en-us/e/ymca"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "스포애니",
+    "name": "스포애니",
+    "score": 277.8079,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88"
+   },
+   {
+    "rank": 2,
+    "slug": "짐박스",
+    "name": "짐박스",
+    "score": 174.8093,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A7%90%EB%B0%95%EC%8A%A4"
+   },
+   {
+    "rank": 3,
+    "slug": "애니타임-피트니스",
+    "name": "애니타임 피트니스",
+    "score": 115.5585,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%A0%EB%8B%88%ED%83%80%EC%9E%84-%ED%94%BC%ED%8A%B8%EB%8B%88%EC%8A%A4"
+   }
+  ],
+  "questions": [
+   "gym-chains-overall",
+   "gyms-offer-value-memberships"
+  ]
+ },
+ {
+  "key": "content-books-selfhelp",
+  "name_en": "Self-Help & Personal Development",
+  "name_ko": "자기계발",
+  "theme": "life",
+  "url_en": "https://www.genrank.com/en-us/c/content-books-selfhelp",
+  "url_ko": "https://www.genrank.com/ko-kr/c/content-books-selfhelp",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "atomic-habits",
+    "name": "Atomic Habits",
+    "score": 309.8473,
+    "url": "https://www.genrank.com/en-us/e/atomic-habits"
+   },
+   {
+    "rank": 2,
+    "slug": "the-7-habits-of-highly-effective-people",
+    "name": "The 7 Habits of Highly Effective People",
+    "score": 115.6125,
+    "url": "https://www.genrank.com/en-us/e/the-7-habits-of-highly-effective-people"
+   },
+   {
+    "rank": 3,
+    "slug": "deep-work",
+    "name": "Deep Work",
+    "score": 111.2352,
+    "url": "https://www.genrank.com/en-us/e/deep-work"
+   },
+   {
+    "rank": 4,
+    "slug": "the-power-of-habit",
+    "name": "The Power of Habit",
+    "score": 97.821,
+    "url": "https://www.genrank.com/en-us/e/the-power-of-habit"
+   },
+   {
+    "rank": 5,
+    "slug": "the-anxiety-and-phobia-workbook",
+    "name": "The Anxiety and Phobia Workbook",
+    "score": 83.4469,
+    "url": "https://www.genrank.com/en-us/e/the-anxiety-and-phobia-workbook"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "아주-작은-습관의-힘",
+    "name": "아주 작은 습관의 힘",
+    "score": 348.4705,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%84%EC%A3%BC-%EC%9E%91%EC%9D%80-%EC%8A%B5%EA%B4%80%EC%9D%98-%ED%9E%98"
+   },
+   {
+    "rank": 2,
+    "slug": "how-to-win-friends-and-influence-people-2",
+    "name": "How to Win Friends and Influence People",
+    "score": 189.3769,
+    "url": "https://www.genrank.com/ko-kr/e/how-to-win-friends-and-influence-people-2"
+   },
+   {
+    "rank": 3,
+    "slug": "그릿-grit",
+    "name": "《그릿 (GRIT)》",
+    "score": 97.3385,
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B7%B8%EB%A6%BF-grit"
+   }
+  ],
+  "questions": [
+   "books-building-better-habits",
+   "self-help-books-personal-growth"
+  ]
+ },
+ {
+  "key": "products-sports-running",
+  "name_en": "Running Shoes & Gear",
+  "name_ko": "러닝화 및 러닝 장비",
+  "theme": "life",
+  "url_en": "https://www.genrank.com/en-us/c/products-sports-running",
+  "url_ko": "https://www.genrank.com/ko-kr/c/products-sports-running",
+  "week_en": "2026-11-29",
+  "week_ko": "2026-12-20",
+  "methodology_en": "5.1",
+  "methodology_ko": "7.2",
+  "rankings_en": [
+   {
+    "rank": 1,
+    "slug": "adidas-adizero-evo-sl",
+    "name": "Adidas Adizero Evo SL",
+    "score": 110.3935,
+    "url": "https://www.genrank.com/en-us/e/adidas-adizero-evo-sl"
+   },
+   {
+    "rank": 2,
+    "slug": "salomon-adv-skin-12",
+    "name": "Salomon Adv Skin 12",
+    "score": 100,
+    "url": "https://www.genrank.com/en-us/e/salomon-adv-skin-12"
+   },
+   {
+    "rank": 3,
+    "slug": "hoka-speedgoat-7",
+    "name": "Hoka Speedgoat 7",
+    "score": 91.6124,
+    "url": "https://www.genrank.com/en-us/e/hoka-speedgoat-7"
+   },
+   {
+    "rank": 4,
+    "slug": "garmin-forerunner-970",
+    "name": "Garmin Forerunner 970",
+    "score": 88.8938,
+    "url": "https://www.genrank.com/en-us/e/garmin-forerunner-970"
+   },
+   {
+    "rank": 5,
+    "slug": "brooks-adrenaline-gts-25",
+    "name": "Brooks Adrenaline GTS 25",
+    "score": 80.4007,
+    "url": "https://www.genrank.com/en-us/e/brooks-adrenaline-gts-25"
+   }
+  ],
+  "rankings_ko": [
+   {
+    "rank": 1,
+    "slug": "아식스-노바블라스트5",
+    "name": "아식스 노바블라스트5",
+    "score": 100.9637,
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%84%EC%8B%9D%EC%8A%A4-%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8A%B85"
+   },
+   {
+    "rank": 2,
+    "slug": "나이키-하이브리드-rn",
+    "name": "나이키 하이브리드 RN",
+    "score": 95.6038,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-rn"
+   },
+   {
+    "rank": 3,
+    "slug": "나이키-페가수스-41",
+    "name": "나이키 페가수스 41",
+    "score": 87.7516,
+    "url": "https://www.genrank.com/ko-kr/e/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%8E%98%EA%B0%80%EC%88%98%EC%8A%A4-41"
+   }
+  ],
+  "questions": [
+   "running-shoes",
+   "running-shoes-beginners"
+  ]
+ }
+]

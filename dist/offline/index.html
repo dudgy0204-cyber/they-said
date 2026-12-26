@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료를 받지 못했을 때 — They said</title>
+<meta name="description" content="They said의 API 오류(503), 빈 결과, 느린 응답, 음성 미지원 브라우저에서 보여 주는 안내 화면.">
+<link rel="canonical" href="https://dudgy0204-cyber.github.io/they-said/offline/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="They said">
+<meta property="og:title" content="자료를 받지 못했을 때 — They said">
+<meta property="og:description" content="They said의 API 오류(503), 빈 결과, 느린 응답, 음성 미지원 브라우저에서 보여 주는 안내 화면.">
+<meta property="og:url" content="https://dudgy0204-cyber.github.io/they-said/offline/index.html">
+<meta property="og:image" content="https://dudgy0204-cyber.github.io/they-said/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EFE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23F4EFE3%27/%3E%3Crect x=%278%27 y=%2710%27 width=%2748%27 height=%274%27 fill=%27%2317150F%27/%3E%3Crect x=%278%27 y=%2750%27 width=%2748%27 height=%274%27 fill=%27%2317150F%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2728%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%2317150F%27%3ETS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>body{margin:0;background:#F4EFE3;color:#17150F;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;line-height:1.65}.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}.masthead-name{display:block;text-align:center;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:700;letter-spacing:.16em;font-size:clamp(1.9rem,8vw,2.9rem);line-height:1.1;border-top:3px double #17150F;border-bottom:1px solid #17150F;text-decoration:none;color:#17150F;padding:6px 0 8px}h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;line-height:1.22;margin:0}.hero .one-line{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;border-left:4px solid #B23A2A;padding-left:12px;font-weight:700;font-size:clamp(1.25rem,5.2vw,1.62rem);line-height:1.35;margin:0 0 12px}a{color:#17150F;text-underline-offset:3px}.kicker{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#B23A2A}</style>
+</head>
+<body data-page="states">
+<a class="skip" href="#main">본문으로</a>
+<header class="masthead wrap">
+  <div class="masthead-top"><span>미국판 GenRank.com · AI 답변 원문</span><span>2026년 12월 에디션 · 2026-11-29 회차</span></div>
+  <a class="masthead-name" href="../index.html">THEY SAID</a>
+  <p class="masthead-sub">미국 AI가 진짜 쓴 영어 문장으로, 하루 3분 영어 듣기</p>
+  <nav aria-label="주요 메뉴"><ul class="nav-list"><li><a href="../index.html">오늘의 3문제</a></li><li><a href="../library/index.html">전체 60문제</a></li><li><a href="../w/2026-12/index.html">12월 에디션</a></li><li><a href="../about/index.html" aria-current="page">안내</a></li></ul></nav>
+  <p class="edition-strip"><strong>출처: GenRank.com</strong> · 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간) · 한국판 2026-12-20 주간</p>
+</header>
+<main id="main" class="wrap">
+<p class="kicker">자료 상태 안내</p>
+<h1>자료를 받지 못했을 때</h1>
+<p class="lede">They said는 빌드 시점에 받아 둔 정적 자료로 만들어집니다. 새 회차를 받지 못하거나 자료가 비었을 때·응답이 느릴 때 화면에 나오는 안내입니다. 아래에서 [다시 시도]를 눌러 느린 응답 상태를 그대로 볼 수 있습니다.</p>
+
+<section>
+  <div class="sec-head"><h2>1. 새 회차 자료를 받지 못했을 때</h2><span class="num">API 오류 · 503</span></div>
+  <div class="state-card state-error" id="state-demo">
+    <span class="state-label">STATE · API_UNAVAILABLE (503)</span>
+    <h3>새 회차 자료를 아직 받지 못했습니다</h3>
+    <p>지금 보시는 화면은 마지막으로 받아 둔 <strong>2026년 12월 에디션(2026-11-29 회차)</strong> 자료입니다. 새 회차 데이터가 도착하면 이 안내가 사라집니다.</p>
+    <p class="small" id="state-log" role="status" aria-live="polite">실패한 요청은 자동으로 세 번까지 다시 시도합니다.</p>
+    <div class="btn-row"><button class="btn btn-red" id="state-retry" type="button">다시 시도</button><a class="btn btn-quiet" href="../w/2026-12/index.html">마지막 회차 안내 →</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>2. 검색·주제 결과가 비었을 때</h2><span class="num">빈 결과</span></div>
+  <div class="state-card state-empty">
+    <span class="state-label">STATE · EMPTY_RESULT</span>
+    <h3>이 조건에 맞는 문제가 없습니다</h3>
+    <p>난이도와 주제를 함께 고르면 맞는 문제가 없을 수 있습니다. [전체]로 바꾸거나 다른 주제를 골라 보세요.</p>
+    <div class="btn-row"><a class="btn" href="../index.html">오늘의 3문제로 돌아가기 →</a><a class="btn btn-quiet" href="../library/index.html">전체 60문제 보기</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>3. 응답이 느릴 때</h2><span class="num">느린 응답</span></div>
+  <div class="state-card state-slow">
+    <span class="state-label">STATE · SLOW_RESPONSE</span>
+    <h3>평소보다 늦게 응답하고 있습니다</h3>
+    <p><span class="spinner" aria-hidden="true"></span>자료를 확인하는 중… 잠시만 기다려 주세요. 10초가 넘으면 [다시 시도]를 눌러 주세요.</p>
+    <div class="btn-row"><a class="btn btn-quiet" href="../about/index.html">자료 안내 보기</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>4. 음성 재생을 지원하지 않는 브라우저</h2><span class="num">TTS 없음</span></div>
+  <div class="state-card">
+    <span class="state-label">STATE · SPEECH_UNSUPPORTED</span>
+    <h3>이 브라우저는 영어 음성 읽기를 지원하지 않습니다</h3>
+    <p>문제 페이지의 대본과 정답은 자바스크립트 없이도 그대로 읽을 수 있습니다. [정답과 해설 보기]를 펼쳐 확인하세요.</p>
+    <div class="btn-row"><a class="btn" href="../library/index.html">문제 골라 보기 →</a></div>
+  </div>
+</section>
+
+<p class="tiny">위 화면은 정적 안내이며 실제 서비스에서도 같은 문구를 씁니다. 출처: GenRank.com</p>
+</main>
+<footer class="site-footer wrap">
+  <ul class="footer-nav"><li><a href="../index.html">오늘의 3문제</a></li><li><a href="../library/index.html">전체 60문제</a></li><li><a href="../w/2026-12/index.html">12월 에디션</a></li><li><a href="../about/index.html">자료와 방법</a></li><li><a href="../offline/index.html">자료를 받지 못했을 때</a></li></ul>
+  <p><strong>출처: GenRank.com</strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 한국판 2026-12-20 주간 순위를 사용했습니다. 답변은 AI가 생성한 원문이며 GenRank.com의 의견이나 품질·판매 순위가 아닙니다.</p>
+  <p>They said는 GenRank.com과 별개의 학습 도구이며 GenRank.com의 보증이나 제휴를 받지 않습니다. 제작 보조에 AI 도구를 사용했습니다. · 개인정보 수집·로그인·광고 없음</p>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

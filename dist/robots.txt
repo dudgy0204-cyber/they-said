@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dudgy0204-cyber.github.io/they-said/sitemap.xml

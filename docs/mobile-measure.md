@@ -1,0 +1,131 @@
+# They said — 모바일 폭 실측표
+
+- 측정: 2026-12-26T19:04:51+09:00 KST · Playwright(Chromium headless) · 로컬 정적 서버(`dist/`)
+- 페이지: 홈 · 전체 60문제 · 12월 에디션 · 안내 · 자료 상태 · 문제 3개(가장 긴 보기 포함) · 카테고리 · 404 = 10개
+- 판정 기준: `scrollWidth <= innerWidth`(가로 넘침 0px), 콘솔 오류 0건, 버튼류 터치 타깃 44px 이상
+
+| 폭 | 테스트 페이지 | 최대 가로 넘침 | 넘침 0 페이지 | 콘솔 오류 | 44px 미만 컨트롤 |
+|---:|---:|---:|---:|---:|---:|
+| 320px | 10 | 0px | 전부 0 | 0 | 0 |
+| 360px | 10 | 0px | 전부 0 | 0 | 0 |
+| 390px | 10 | 0px | 전부 0 | 0 | 0 |
+| 430px | 10 | 0px | 전부 0 | 0 | 0 |
+| 1280px | 10 | 0px | 전부 0 | 0 | 0 |
+
+## 폭별 페이지 상세 (320px · 390px)
+
+| 페이지 | 320 inner / scroll | 390 inner / scroll | 430 inner / scroll | 본문 글자 수(390) | 출처 표기 |
+|---|---:|---:|---:|---:|---|
+| home | 320 / 320 | 390 / 390 | 430 / 430 | 5469 | 예 |
+| library | 320 / 320 | 390 / 390 | 430 / 430 | 4523 | 예 |
+| edition | 320 / 320 | 390 / 390 | 430 / 430 | 1856 | 예 |
+| about | 320 / 320 | 390 / 390 | 430 / 430 | 2580 | 예 |
+| offline | 320 / 320 | 390 / 390 | 430 / 430 | 860 | 예 |
+| question-sunscreens | 320 / 320 | 390 / 390 | 430 / 430 | 1398 | 예 |
+| question-coffee | 320 / 320 | 390 / 390 | 430 / 430 | 1337 | 예 |
+| question-running | 320 / 320 | 390 / 390 | 430 / 430 | 1356 | 예 |
+| category | 320 / 320 | 390 / 390 | 430 / 430 | 1136 | 예 |
+| notfound | 320 / 320 | 390 / 390 | 430 / 430 | 90 | 예 |
+
+## 상호작용 확인 (390px · 콘솔 오류 0건)
+
+- `home_initial_items`: 3
+- `home_initial_slugs`: ['travel-booking-sites-offer-deals', 'smart-speakers-capable-reliable', 'products-better-sleep']
+- `home_progress_initial`: 오늘 3문제 중 0문제 완료
+- `home_after_theme_food`: ['soft-drinks-people-cutting-back-sugar', 'tea-brands-relaxation-winding-down', 'milk-dairy-brands']
+- `home_theme_pressed`: true
+- `home_after_play_status`: 다 들었습니다. [문제 풀기]로 답을 고르세요.
+- `home_speech_supported`: True
+- `home_play_all_pressed`: false
+- `home_play_all_after_stop`: true
+- `coffee_correct_letter`: C
+- `coffee_script_hidden_initial`: False
+- `coffee_blank_before`: False
+- `coffee_blanks_total`: 2
+- `coffee_extra_blanks_total`: 1
+- `coffee_clips_spoiler_present`: 1
+- `coffee_clips_spoiler_open_initial`: False
+- `coffee_clips_spoiler_summary_initial`: AI 6곳 원문 발췌 모두 보기 (정답 확인 후 열기 권장)
+- `coffee_coda_spoiler_present`: 1
+- `coffee_coda_spoiler_open_initial`: False
+- `coffee_coda_spoiler_summary_initial`: 미국판 vs 한국판 1위 비교 (정답 확인 후 열기)
+- `coffee_coda_source_visible`: 출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20
+- `coffee_script_hidden_on_play`: False
+- `coffee_play_label_on_play`: 듣기
+- `coffee_script_toggle_after_stop`: 스크립트 가리기
+- `coffee_script_hidden_after_manual_show`: True
+- `coffee_result_visible`: True
+- `coffee_result_wrong_class`: True
+- `coffee_result_text`: 정답은 C. La Colombe입니다. 이 문장을 복습 목록에 담았습니다.
+- `coffee_blank_after`: [True, 'La Colombe']
+- `coffee_blanks_all_filled`: [['blank filled', True, 'La Colombe'], ['blank blank-extra filled', True, 'La Colombe']]
+- `coffee_clips_spoiler_open_after`: True
+- `coffee_clips_spoiler_summary_after`: AI 6곳 원문 발췌 모두 보기 (정답 공개됨)
+- `coffee_coda_spoiler_open_after`: True
+- `coffee_coda_spoiler_summary_after`: 미국판 vs 한국판 1위 비교 (정답 공개됨)
+- `coffee_coda_rank_items`: 6
+- `coffee_wrong_saved`: 1
+- `coffee_solved_saved`: 1
+- `coffee_options_disabled`: True
+- `coffee_correct_marked`: ['C']
+- `coffee_script_hidden_after`: False
+- `coffee_script_hidden_after_toggle`: True
+- `coffee_rate_08_pressed`: true
+- `coffee_clip_play_status`: 이 브라우저에서 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.
+- `sunscreens_correct_class`: True
+- `sunscreens_stamp`: 정답
+- `home_progress_after_solve`: 오늘 3문제 중 0문제 완료
+- `home_review_items`: 1
+- `home_review_text`: What are the best coffee brands?
+
+Top coffee brands vary by roast style, brewing method, and budget, with standout picks including La Colombe, Stumptown, Intelligentsia, Counter Culture, Peet’s Coffee
+- `home_complete_visible`: True
+- `home_next_visible`: True
+- `home_next_set_changed`: True
+- `home_next_set_slugs`: ['value-smartphones-price', 'noise-cancelling-headphones-available', 'vacuums-homes-pets']
+- `home_progress_after_next`: 오늘 3문제 중 0문제 완료
+- `home_review_copy_status`: 틀린 문장 1개를 복사했습니다.
+- `library_count_initial`: 60문제 중 60문제
+- `library_count_search_coffee`: 60문제 중 4문제
+- `library_count_b1`: 60문제 중 11문제
+- `offline_retry_disabled_during`: True
+- `offline_retry_after_text`: 여전히 응답이 없습니다. 느린 연결에서는 몇 초가 걸릴 수 있습니다.
+- `offline_retry_enabled_after`: True
+- `nojs_h1`: What are the best coffee brands?
+- `nojs_script_lines`: 2
+- `nojs_details_present`: 1
+- `nojs_details_text`: 정답과 해설 보기 (자바스크립트 없이도)
+- `nojs_clip_rows`: 5
+- `nojs_clips_spoiler_present`: 1
+- `nojs_clips_spoiler_open`: False
+- `nojs_clips_spoiler_text_len`: 2471
+- `nojs_blanks`: 2
+- `nojs_coda_spoiler_present`: 1
+- `nojs_coda_spoiler_open`: False
+- `nojs_coda_details_text_len`: 680
+- `nojs_coda_rank_items`: 6
+- `nojs_has_source`: True
+- `nojs_coda_links`: 14
+
+## 스크린샷
+
+- `docs/screen-home-320.png`
+- `docs/screen-home-390.png`
+- `docs/screen-home-1280.png`
+- `docs/screen-question-390.png`
+- `docs/screen-question-320.png`
+- `docs/screen-question-1280.png`
+- `docs/screen-library-390.png`
+- `docs/screen-category-390.png`
+- `docs/screen-edition-390.png`
+- `docs/screen-about-390.png`
+- `docs/screen-offline-390.png`
+- `docs/view-home-390.png`
+- `docs/view-question-390.png`
+- `docs/view-library-390.png`
+- `docs/view-category-390.png`
+- `docs/view-edition-390.png`
+- `docs/view-offline-390.png`
+- `docs/view-question-answered-390.png`
+- `docs/view-question-coffee-fixed-390.png`
+- `docs/view-question-coffee-answered-fixed-390.png`

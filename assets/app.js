@@ -1,0 +1,711 @@
+/* They said — 클라이언트 동작: Web Speech API 낭독, 오늘의 3문제, 퀴즈, 복습 저장.
+   런타임에 외부 API를 부르지 않는다. 데이터는 각 HTML에 인라인 JSON으로 들어 있다. */
+(function () {
+  'use strict';
+
+  var BASE = document.documentElement.getAttribute('data-base') || './';
+  var page = document.body.getAttribute('data-page') || '';
+  var KST_MS = 9 * 60 * 60 * 1000;
+
+  /* ── 저장소 (localStorage 불가 시 메모리 폴백) ── */
+  var mem = {};
+  var store = {
+    available: (function () {
+      try {
+        var k = 'ts:probe';
+        window.localStorage.setItem(k, '1');
+        window.localStorage.removeItem(k);
+        return true;
+      } catch (e) { return false; }
+    })(),
+    get: function (key, fallback) {
+      try {
+        var raw = this.available ? window.localStorage.getItem(key) : mem[key];
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try {
+        var raw = JSON.stringify(value);
+        if (this.available) window.localStorage.setItem(key, raw); else mem[key] = raw;
+        return true;
+      } catch (e) { mem[key] = JSON.stringify(value); return false; }
+    }
+  };
+
+  /* ── 날짜 (KST) ── */
+  function kstDateStr(d) {
+    return new Date((d ? d.getTime() : Date.now()) + KST_MS).toISOString().slice(0, 10);
+  }
+  function kstDateLabel(dateStr) {
+    var parts = dateStr.split('-').map(Number);
+    var dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    return parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일 ' + days[dt.getUTCDay()] + '요일';
+  }
+
+  /* ── 결정적 난수 (날짜별로 같은 3문제) ── */
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, seed) {
+    var out = arr.slice();
+    var rnd = mulberry32(seed);
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = out[i]; out[i] = out[j]; out[j] = t;
+    }
+    return out;
+  }
+
+  /* ── 음성 낭독 ── */
+  var speech = {
+    supported: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
+    synth: window.speechSynthesis || null,
+    voice: null,
+    session: 0,
+    pickVoice: function () {
+      if (!this.synth) return null;
+      var voices = this.synth.getVoices() || [];
+      var en = voices.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); });
+      if (!en.length) return null;
+      var prefer = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Zira', 'Microsoft Jenny', 'Alex', 'Daniel'];
+      for (var i = 0; i < prefer.length; i++) {
+        for (var j = 0; j < en.length; j++) {
+          if ((en[j].name || '').indexOf(prefer[i]) !== -1) return en[j];
+        }
+      }
+      for (var k = 0; k < en.length; k++) if (/^en[-_]US$/i.test(en[k].lang || '')) return en[k];
+      return en[0];
+    },
+    init: function () {
+      if (!this.supported) return;
+      var self = this;
+      this.voice = this.pickVoice();
+      try {
+        this.synth.addEventListener('voiceschanged', function () { self.voice = self.pickVoice(); });
+      } catch (e) { /* 구형 브라우저 */ }
+    },
+    stop: function () {
+      this.session++;
+      if (this.synth) { try { this.synth.cancel(); } catch (e) {} }
+    },
+    /* sentences 를 차례로 낭독. opts: {rate, onSentence(i), onEnd, onError} */
+    speak: function (sentences, opts) {
+      opts = opts || {};
+      var self = this;
+      if (!this.supported) { if (opts.onError) opts.onError('unsupported'); return; }
+      this.stop();
+      var token = this.session;
+      var rate = opts.rate || 1.0;
+      var list = (sentences || []).filter(function (s) { return s && s.length; });
+      if (!list.length) { if (opts.onEnd) opts.onEnd(); return; }
+      var idx = 0;
+      var startNext = function () {
+        if (token !== self.session) return;
+        if (idx >= list.length) { if (opts.onEnd) opts.onEnd(); return; }
+        var i = idx++;
+        var u = new window.SpeechSynthesisUtterance(list[i]);
+        u.lang = 'en-US';
+        u.rate = rate;
+        u.pitch = 1;
+        if (self.voice) u.voice = self.voice;
+        u.onstart = function () { if (token === self.session && opts.onSentence) opts.onSentence(i); };
+        u.onend = function () { if (token === self.session) startNext(); };
+        u.onerror = function (ev) {
+          if (token !== self.session) return;
+          var err = (ev && ev.error) || '';
+          if (err === 'interrupted' || err === 'canceled') return;
+          if (opts.onError) opts.onError(err || 'speech-error');
+        };
+        try { self.synth.speak(u); } catch (e) { if (opts.onError) opts.onError('speech-exception'); }
+      };
+      /* Chrome: cancel 직후 바로 speak 하면 무시되는 경우가 있어 아주 짧게 늦춘다 */
+      setTimeout(startNext, 60);
+    }
+  };
+  speech.init();
+
+  function readJSON(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+
+  function setPressed(group, attr, value) {
+    if (!group) return;
+    var btns = group.querySelectorAll('[data-' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-' + attr) === value ? 'true' : 'false');
+    }
+  }
+
+  function fmtSeconds(sec) {
+    var s = Math.max(0, Math.round(sec || 0));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── 틀린 문장 복습 목록 ── */
+  function getWrong() { return store.get('ts:wrong', []) || []; }
+  function addWrong(item) {
+    var list = getWrong().filter(function (w) { return w.slug !== item.slug; });
+    list.unshift(item);
+    store.set('ts:wrong', list.slice(0, 30));
+  }
+  function getSolved() {
+    var day = store.get('ts:solved', {});
+    return (day && day[kstDateStr()]) || [];
+  }
+  function markSolved(slug) {
+    var date = kstDateStr();
+    var all = store.get('ts:solved', {}) || {};
+    var arr = all[date] || [];
+    if (arr.indexOf(slug) === -1) arr.push(slug);
+    all[date] = arr;
+    /* 최근 14일만 보관 */
+    var keys = Object.keys(all).sort();
+    if (keys.length > 14) { delete all[keys[0]]; }
+    store.set('ts:solved', all);
+    return arr;
+  }
+
+  /* ═════════════════ 홈 ═════════════════ */
+  function initHome() {
+    var index = readJSON('ts-index') || [];
+    var clips = readJSON('ts-clips') || {};
+    var listEl = document.getElementById('today-list');
+    var dateEl = document.getElementById('today-date');
+    var statusEl = document.getElementById('home-status');
+    var progressEl = document.getElementById('today-progress');
+    var completeEl = document.getElementById('today-complete');
+    var banner = document.getElementById('speech-banner');
+    var mainBtn = document.getElementById('today-play-all');
+    var mainBtnLabel = document.getElementById('today-play-all-label');
+    var nextBtn = document.getElementById('today-next-set');
+    var copyBtn = document.getElementById('today-copy');
+    var reviewEl = document.getElementById('review-list');
+    var reviewCopyBtn = document.getElementById('review-copy');
+
+    if (banner && !speech.supported) banner.hidden = false;
+
+    var prefs = store.get('ts:prefs', { level: 'all', theme: 'all' }) || { level: 'all', theme: 'all' };
+    var today = [];
+    var playingAll = false;
+
+    function setIndexKey(date) {
+      return 'ts:set:' + date + ':' + prefs.level + ':' + prefs.theme;
+    }
+    function pickToday(date) {
+      var pool = index.filter(function (q) {
+        return (prefs.level === 'all' || q.level === prefs.level) && (prefs.theme === 'all' || q.theme === prefs.theme);
+      });
+      if (!pool.length) pool = index.slice();
+      var shuffled = seededShuffle(pool, hashStr(date + '|' + prefs.level + '|' + prefs.theme));
+      var setIdx = store.get(setIndexKey(date), 0) || 0;
+      var out = [];
+      var totalSets = Math.max(1, Math.floor(shuffled.length / 3));
+      setIdx = ((setIdx % totalSets) + totalSets) % totalSets;
+      for (var i = 0; i < Math.min(3, shuffled.length); i++) {
+        out.push(shuffled[(setIdx * 3 + i) % shuffled.length]);
+      }
+      return { items: out, setIdx: setIdx, totalSets: totalSets };
+    }
+
+    function playClipFor(slug, onDone) {
+      var c = clips[slug];
+      if (!c) { if (onDone) onDone(); return; }
+      var rate = store.get('ts:rate', 1.0) || 1.0;
+      speech.speak(c.s, {
+        rate: rate,
+        onSentence: function (i, total) { statusEl.textContent = '듣는 중 · ' + (i + 1) + ' / ' + c.s.length + '문장'; },
+        onEnd: function () { if (onDone) onDone(); },
+        onError: function () {
+          statusEl.textContent = '이 브라우저에서는 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.';
+          statusEl.classList.add('is-error');
+          if (onDone) onDone();
+        }
+      });
+    }
+
+    function stopAll() {
+      playingAll = false;
+      speech.stop();
+      if (mainBtn) { mainBtn.setAttribute('aria-pressed', 'false'); if (mainBtnLabel) mainBtnLabel.textContent = '오늘의 3문제 이어 듣기'; }
+      var btns = listEl.querySelectorAll('.js-play');
+      for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', 'false'); btns[i].querySelector('.js-play-label').textContent = '듣기'; }
+    }
+
+    function playAllFrom(i) {
+      if (!playingAll) return;
+      if (i >= today.length) {
+        playingAll = false;
+        if (mainBtn) { mainBtn.setAttribute('aria-pressed', 'false'); if (mainBtnLabel) mainBtnLabel.textContent = '오늘의 3문제 다시 듣기'; }
+        statusEl.textContent = '세 문제를 다 들었습니다. 문제를 눌러 답을 골라 보세요.';
+        return;
+      }
+      statusEl.textContent = '오늘의 ' + (i + 1) + ' / ' + today.length + '번째 문제';
+      playClipFor(today[i].slug, function () { playAllFrom(i + 1); });
+    }
+
+    function render() {
+      var date = kstDateStr();
+      var picked = pickToday(date);
+      today = picked.items;
+      if (dateEl) dateEl.textContent = kstDateLabel(date);
+      if (!listEl) return;
+      var solved = getSolved();
+      var html = '';
+      for (var i = 0; i < today.length; i++) {
+        var q = today[i];
+        var isDone = solved.indexOf(q.slug) !== -1;
+        html += '<li class="today-item' + (isDone ? ' is-done' : '') + '" data-slug="' + q.slug + '">' +
+          '<div class="q-no">문제 ' + (i + 1) + ' / ' + today.length + '</div>' +
+          '<div class="q-text">' + escapeHTML(q.text) + '</div>' +
+          '<div class="q-meta">' + escapeHTML(q.cat_ko) + ' · ' + escapeHTML(q.theme_ko) + ' · <span class="tag level">' + q.level + '</span> · 약 ' + fmtSeconds(q.seconds) + ' · 미국판 ' + q.week + ' 회차</div>' +
+          '<div class="today-actions">' +
+          '<button class="btn js-play" type="button" data-slug="' + q.slug + '" aria-pressed="false">' +
+          '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="js-play-label">듣기</span></button>' +
+          '<a class="btn" href="' + escapeHTML(q.url) + '">문제 풀기 →</a>' +
+          '</div></li>';
+      }
+      listEl.innerHTML = html;
+
+      /* 진행 상황 */
+      var doneCount = today.filter(function (q) { return solved.indexOf(q.slug) !== -1; }).length;
+      if (progressEl) progressEl.textContent = '오늘 3문제 중 ' + doneCount + '문제 완료';
+      if (completeEl) completeEl.hidden = !(today.length > 0 && doneCount === today.length);
+      if (nextBtn) nextBtn.hidden = !(today.length > 0 && doneCount === today.length);
+      if (mainBtnLabel) mainBtnLabel.textContent = doneCount > 0 && doneCount < today.length ? '오늘의 3문제 이어 듣기 (' + doneCount + '/3 완료)' : '오늘의 3문제 듣기';
+
+      /* 칩 상태 */
+      setPressed(document.getElementById('pref-level'), 'level', prefs.level);
+      setPressed(document.getElementById('pref-theme'), 'theme', prefs.theme);
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    /* 이벤트 */
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var chip = t.closest ? t.closest('[data-level],[data-theme]') : null;
+      if (chip) {
+        if (chip.hasAttribute('data-level')) prefs.level = chip.getAttribute('data-level');
+        if (chip.hasAttribute('data-theme')) prefs.theme = chip.getAttribute('data-theme');
+        store.set('ts:prefs', prefs);
+        stopAll();
+        render();
+        statusEl.textContent = '조건에 맞는 3문제를 다시 골랐습니다.';
+        return;
+      }
+      var playBtn = t.closest ? t.closest('.js-play') : null;
+      if (playBtn && listEl.contains(playBtn)) {
+        ev.preventDefault();
+        var slug = playBtn.getAttribute('data-slug');
+        var wasOn = playBtn.getAttribute('aria-pressed') === 'true';
+        stopAll();
+        if (!wasOn) {
+          playBtn.setAttribute('aria-pressed', 'true');
+          playBtn.querySelector('.js-play-label').textContent = '멈춤';
+          playClipFor(slug, function () {
+            playBtn.setAttribute('aria-pressed', 'false');
+            playBtn.querySelector('.js-play-label').textContent = '다시 듣기';
+            statusEl.textContent = '다 들었습니다. [문제 풀기]로 답을 고르세요.';
+          });
+        } else {
+          statusEl.textContent = '멈췄습니다.';
+        }
+        return;
+      }
+      if (t.closest && t.closest('#today-play-all')) {
+        if (playingAll) { stopAll(); statusEl.textContent = '멈췄습니다.'; return; }
+        if (!speech.supported) { statusEl.textContent = '이 브라우저에서는 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.'; return; }
+        playingAll = true;
+        mainBtn.setAttribute('aria-pressed', 'true');
+        if (mainBtnLabel) mainBtnLabel.textContent = '멈춤';
+        playAllFrom(0);
+        return;
+      }
+      if (t.closest && t.closest('#today-next-set')) {
+        stopAll();
+        var date = kstDateStr();
+        var cur = store.get(setIndexKey(date), 0) || 0;
+        store.set(setIndexKey(date), cur + 1);
+        render();
+        statusEl.textContent = '다음 3문제를 열었습니다.';
+        var first = listEl.querySelector('.btn');
+        if (first) first.focus();
+        return;
+      }
+      if (t.closest && t.closest('#today-copy')) {
+        var date2 = kstDateStr();
+        var solved = getSolved();
+        var lines = ['[They said] ' + kstDateLabel(date2) + ' · 미국 AI 답변 원문으로 3분 영어 듣기', ''];
+        for (var i = 0; i < today.length; i++) {
+          var q = today[i];
+          var mark = solved.indexOf(q.slug) !== -1 ? '완료' : '남음';
+          lines.push((i + 1) + '. ' + q.text + ' (' + q.level + ', ' + mark + ')');
+          lines.push('   ' + absoluteUrl(q.url));
+        }
+        lines.push('', '2026년 12월 에디션 (2026-11-29 회차) · 출처: GenRank.com');
+        copyText(lines.join('\n'), function (ok) {
+          statusEl.textContent = ok ? '오늘의 3문제를 복사했습니다.' : '복사에 실패했습니다.';
+        });
+        return;
+      }
+      if (t.closest && t.closest('#review-copy')) {
+        var wrong = getWrong();
+        if (!wrong.length) { statusEl.textContent = '복습할 틀린 문장이 아직 없습니다.'; return; }
+        var out = ['[They said 복습 클립] 틀린 문장 ' + wrong.length + '개', ''];
+        for (var k = 0; k < wrong.length; k++) {
+          var w = wrong[k];
+          out.push((k + 1) + '. ' + w.text);
+          out.push('   "' + w.sentence + '"');
+          out.push('   ' + absoluteUrl(w.url));
+        }
+        out.push('', '출처: GenRank.com · 2026년 12월 에디션 (2026-11-29 회차)');
+        copyText(out.join('\n'), function (ok) {
+          statusEl.textContent = ok ? '틀린 문장 ' + wrong.length + '개를 복사했습니다.' : '복사에 실패했습니다.';
+        });
+        return;
+      }
+    });
+
+    function absoluteUrl(u) {
+      try { return new URL(u, window.location.href).href; } catch (e) { return u; }
+    }
+
+    function renderReview() {
+      if (!reviewEl) return;
+      var wrong = getWrong();
+      if (!wrong.length) {
+        reviewEl.innerHTML = '<li class="clip-row"><p class="clip-empty">틀린 문장이 아직 없습니다. 문제를 풀고 틀리면 여기에 담깁니다.</p></li>';
+        if (reviewCopyBtn) reviewCopyBtn.disabled = true;
+        return;
+      }
+      if (reviewCopyBtn) reviewCopyBtn.disabled = false;
+      var html = '';
+      for (var i = 0; i < Math.min(wrong.length, 5); i++) {
+        var w = wrong[i];
+        html += '<li class="clip-row">' +
+          '<div class="clip-model"><a href="' + escapeHTML(w.url) + '">' + escapeHTML(w.text) + '</a></div>' +
+          '<p class="clip-quote">' + escapeHTML(w.sentence) + '</p>' +
+          '<div class="clip-source"><span>정답: ' + escapeHTML(w.answer || '') + '</span><span>' + escapeHTML(w.date || '') + '</span></div>' +
+          '</li>';
+      }
+      reviewEl.innerHTML = html;
+    }
+
+    render();
+    renderReview();
+    /* 다른 탭에서 푼 문제가 있으면 홈으로 돌아왔을 때 다시 그린다 */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !playingAll) { render(); renderReview(); }
+    });
+  }
+
+  /* ═════════════════ 문제 페이지 ═════════════════ */
+  function initQuestion() {
+    var data = readJSON('q-data');
+    if (!data) return;
+    var q = data.question;
+    var clips = data.clips;
+    var featured = clips[q.featured];
+    var scriptEl = document.getElementById('script');
+    var playBtn = document.getElementById('q-play');
+    var playLabel = document.getElementById('q-play-label');
+    var statusEl = document.getElementById('q-status');
+    var resultEl = document.getElementById('quiz-result');
+    var optionsEl = document.getElementById('quiz-options');
+    var toggleBtn = document.getElementById('script-toggle');
+    var rateBtns = document.querySelectorAll('.speed-btn[data-rate]');
+    var answered = false;
+    var rate = store.get('ts:rate', 1.0) || 1.0;
+
+    function setRate(r) {
+      rate = r;
+      store.set('ts:rate', r);
+      for (var i = 0; i < rateBtns.length; i++) {
+        rateBtns[i].setAttribute('aria-pressed', String(parseFloat(rateBtns[i].getAttribute('data-rate')) === r));
+      }
+    }
+    setRate(rate);
+
+    function setStatus(msg, isError) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      if (isError) statusEl.classList.add('is-error'); else statusEl.classList.remove('is-error');
+    }
+    function setHidden(hidden) {
+      if (!scriptEl) return;
+      if (hidden) scriptEl.classList.add('is-hidden'); else scriptEl.classList.remove('is-hidden');
+      if (toggleBtn) toggleBtn.textContent = hidden ? '스크립트 보기' : '스크립트 가리기';
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!hidden));
+    }
+
+    function playFeatured() {
+      if (!speech.supported) { setStatus('이 브라우저에서는 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.', true); return; }
+      setHidden(true);
+      playBtn.setAttribute('aria-pressed', 'true');
+      playLabel.textContent = '듣는 중';
+      setStatus('듣는 중… (' + fmtSeconds(featured.seconds) + ')');
+      var lines = scriptEl ? scriptEl.querySelectorAll('.script-line') : [];
+      speech.speak(featured.sentences, {
+        rate: rate,
+        onSentence: function (i) {
+          for (var k = 0; k < lines.length; k++) lines[k].classList.toggle('is-active', k === i);
+          setStatus('듣는 중 · ' + (i + 1) + ' / ' + featured.sentences.length + '문장');
+        },
+        onEnd: function () {
+          playBtn.setAttribute('aria-pressed', 'false');
+          playLabel.textContent = '다시 듣기';
+          for (var k = 0; k < lines.length; k++) lines[k].classList.remove('is-active');
+          if (!answered) {
+            setStatus('다 들었습니다. 보기에서 답을 고르세요. [스크립트 보기]를 누르면 대본을 볼 수 있습니다.');
+            var firstOpt = optionsEl ? optionsEl.querySelector('.option-btn') : null;
+            if (firstOpt) firstOpt.focus();
+          } else {
+            setStatus('다 들었습니다.');
+          }
+        },
+        onError: function () {
+          playBtn.setAttribute('aria-pressed', 'false');
+          playLabel.textContent = '듣기';
+          setStatus('이 브라우저에서 영어 음성을 재생하지 못했습니다(음성 엔진 없음·차단). 스크립트를 읽어 보세요.', true);
+          setHidden(false);
+        }
+      });
+    }
+
+    function stopAudio() {
+      speech.stop();
+      if (playBtn) { playBtn.setAttribute('aria-pressed', 'false'); playLabel.textContent = '듣기'; }
+      var clipBtns = document.querySelectorAll('.clip-play');
+      for (var i = 0; i < clipBtns.length; i++) clipBtns[i].setAttribute('aria-pressed', 'false');
+      var lines = scriptEl ? scriptEl.querySelectorAll('.script-line') : [];
+      for (var k = 0; k < lines.length; k++) lines[k].classList.remove('is-active');
+    }
+
+    function revealAnswer(chosenLetter) {
+      answered = true;
+      var correct = q.quiz.correct_letter;
+      var isRight = chosenLetter === correct;
+      /* 빈칸 채우기 — 주 빈칸(#script-blank)과 추가 빈칸(.blank-extra)을 모두 동시에 형광 공개 */
+      var blanks = scriptEl ? scriptEl.querySelectorAll('.blank') : [];
+      for (var bi = 0; bi < blanks.length; bi++) {
+        var bel = blanks[bi];
+        if (bel.textContent.toLowerCase() !== String(q.quiz.answer).toLowerCase()) bel.textContent = q.quiz.answer;
+        bel.classList.add('filled');
+      }
+      if (scriptEl) {
+        scriptEl.classList.add('revealed');
+      }
+      /* 하단 스포일러 상자(AI 6곳 발췌 · 코다): 정답 공개 시 둘 다 자동으로 열고 안내 문구를 바꾼다 */
+      var spoilerEl = document.getElementById('clips-spoiler');
+      if (spoilerEl) {
+        var spoilerSummary = spoilerEl.querySelector('summary');
+        if (spoilerSummary) spoilerSummary.textContent = 'AI 6곳 원문 발췌 모두 보기 (정답 공개됨)';
+        spoilerEl.open = true;
+      }
+      var codaEl = document.getElementById('coda-spoiler');
+      if (codaEl) {
+        var codaSummary = codaEl.querySelector('summary');
+        if (codaSummary) codaSummary.textContent = '미국판 vs 한국판 1위 비교 (정답 공개됨)';
+        codaEl.open = true;
+      }
+      setHidden(false);
+      /* 보기 표시 */
+      var btns = optionsEl.querySelectorAll('.option-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        b.disabled = true;
+        if (b.getAttribute('data-letter') === correct) b.classList.add('is-correct');
+        if (b.getAttribute('data-letter') === chosenLetter && !isRight) b.classList.add('is-wrong');
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-letter') === chosenLetter));
+      }
+      if (resultEl) {
+        resultEl.hidden = false;
+        resultEl.classList.toggle('is-wrong', !isRight);
+        var stamp = resultEl.querySelector('.result-stamp');
+        var body = resultEl.querySelector('.result-body');
+        if (stamp) stamp.textContent = isRight ? '정답' : '아쉽습니다';
+        if (body) {
+          body.textContent = isRight
+            ? '이 발췌에서 가장 먼저 나온 이름은 ' + q.quiz.answer + '입니다. 아래 정답 문장을 다시 들어 보세요.'
+            : '정답은 ' + correct + '. ' + q.quiz.answer + '입니다. 이 문장을 복습 목록에 담았습니다.';
+        }
+      }
+      var solved = markSolved(q.slug);
+      var sentence = featured.sentences[data.answerLine] || featured.sentences[0];
+      if (!isRight) {
+        addWrong({ slug: q.slug, text: q.text, sentence: sentence, answer: q.quiz.answer, url: data.url || '', date: data.weekLabel || '' });
+      }
+      setStatus(isRight ? '정답입니다. 아래에서 뜻과 한국판 1위를 이어 보세요.' : '틀렸습니다. 복습 목록에 담았습니다.');
+      var resultPlay = document.getElementById('result-play');
+      if (resultPlay) {
+        resultPlay.onclick = function () {
+          if (!speech.supported) { setStatus('이 브라우저에서는 영어 음성을 재생하지 못했습니다.', true); return; }
+          speech.speak([sentence], {
+            rate: rate,
+            onSentence: function () { var l = scriptEl.querySelector('.script-line.is-answer'); if (l) l.classList.add('is-active'); },
+            onEnd: function () { var l = scriptEl.querySelector('.script-line.is-answer'); if (l) l.classList.remove('is-active'); }
+          });
+        };
+      }
+    }
+
+    if (playBtn) playBtn.addEventListener('click', function () {
+      if (playBtn.getAttribute('aria-pressed') === 'true') { stopAudio(); setStatus('멈췄습니다.'); }
+      else playFeatured();
+    });
+    for (var i = 0; i < rateBtns.length; i++) {
+      rateBtns[i].addEventListener('click', function () {
+        var r = parseFloat(this.getAttribute('data-rate'));
+        setRate(r);
+        setStatus('속도를 ' + r.toFixed(1) + '×로 바꿨습니다. 듣기를 다시 누르면 적용됩니다.');
+      });
+    }
+    if (toggleBtn) toggleBtn.addEventListener('click', function () {
+      var nowHidden = scriptEl.classList.contains('is-hidden');
+      setHidden(!nowHidden);
+      if (!nowHidden) setStatus('스크립트를 가렸습니다.');
+    });
+    if (optionsEl) optionsEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.option-btn') : null;
+      if (!btn || answered || btn.disabled) return;
+      stopAudio();
+      revealAnswer(btn.getAttribute('data-letter'));
+    });
+    var clipBtns = document.querySelectorAll('.clip-play');
+    for (var c = 0; c < clipBtns.length; c++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-clip'), 10);
+          var clip = clips[idx];
+          if (!clip) return;
+          if (btn.getAttribute('aria-pressed') === 'true') { stopAudio(); setStatus('멈췄습니다.'); return; }
+          stopAudio();
+          if (!speech.supported) { setStatus('이 브라우저에서는 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.', true); return; }
+          btn.setAttribute('aria-pressed', 'true');
+          setStatus('다른 답 발췌를 듣는 중… (' + clip.model_name + ')');
+          speech.speak(clip.sentences, {
+            rate: rate,
+            onEnd: function () { btn.setAttribute('aria-pressed', 'false'); setStatus('다 들었습니다.'); },
+            onError: function () { btn.setAttribute('aria-pressed', 'false'); setStatus('이 브라우저에서 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.', true); }
+          });
+        });
+      })(clipBtns[c]);
+    }
+    if (!speech.supported) {
+      var banner = document.getElementById('speech-banner');
+      if (banner) banner.hidden = false;
+    }
+    /* 자바스크립트가 켜져 있으면 '정답 보기(no-JS)' 상자는 접어 둔다 */
+    var nojsBoxes = document.querySelectorAll('.nojs-answer');
+    for (var n = 0; n < nojsBoxes.length; n++) nojsBoxes[n].hidden = true;
+    setHidden(false);
+  }
+
+  /* ═════════════════ 전체 문제(검색) ═════════════════ */
+  function initLibrary() {
+    var input = document.getElementById('lib-search');
+    var countEl = document.getElementById('lib-count');
+    var blocks = document.querySelectorAll('#lib-list .cat-block');
+    if (!input) return;
+    var level = 'all';
+    var levelBtns = document.querySelectorAll('.lib-level[data-level]');
+
+    function apply() {
+      var q = (input.value || '').trim().toLowerCase();
+      var shown = 0;
+      for (var b = 0; b < blocks.length; b++) {
+        var items = blocks[b].querySelectorAll('.q-item');
+        var visibleInBlock = 0;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var hay = (it.getAttribute('data-search') || '').toLowerCase();
+          var lv = it.getAttribute('data-level') || '';
+          var ok = (level === 'all' || lv === level) && (!q || hay.indexOf(q) !== -1);
+          it.hidden = !ok;
+          if (ok) { visibleInBlock++; shown++; }
+        }
+        blocks[b].hidden = visibleInBlock === 0;
+      }
+      if (countEl) countEl.textContent = '60문제 중 ' + shown + '문제';
+    }
+    input.addEventListener('input', apply);
+    for (var i = 0; i < levelBtns.length; i++) {
+      levelBtns[i].addEventListener('click', function () {
+        level = this.getAttribute('data-level');
+        for (var k = 0; k < levelBtns.length; k++) levelBtns[k].setAttribute('aria-pressed', String(levelBtns[k] === this));
+        apply();
+      });
+    }
+    apply();
+  }
+
+  /* ═════════════════ 자료 상태 안내(오프라인 데모) ═════════════════ */
+  function initStates() {
+    var demo = document.getElementById('state-demo');
+    if (!demo) return;
+    var log = document.getElementById('state-log');
+    var tries = 0;
+    var retry = document.getElementById('state-retry');
+    if (retry) retry.addEventListener('click', function () {
+      tries++;
+      retry.disabled = true;
+      retry.innerHTML = '<span class="spinner" aria-hidden="true"></span> 다시 시도하는 중…';
+      if (log) log.textContent = '요청을 다시 보내는 중… (응답이 느린 상태를 가정한 화면입니다)';
+      setTimeout(function () {
+        retry.disabled = false;
+        retry.innerHTML = '다시 시도';
+        if (log) log.textContent = tries >= 3
+          ? '세 번 다시 시도했지만 응답이 없습니다. 잠시 후 다시 열거나 [에디션 안내]에서 마지막 회차 정보를 확인하세요.'
+          : '여전히 응답이 없습니다. 느린 연결에서는 몇 초가 걸릴 수 있습니다.';
+      }, 1400);
+    });
+  }
+
+  if (page === 'home') initHome();
+  if (page === 'question') initQuestion();
+  if (page === 'library') initLibrary();
+  if (page === 'states') initStates();
+
+  /* 페이지 이동 시 낭독 정지 */
+  window.addEventListener('pagehide', function () { speech.stop(); });
+})();

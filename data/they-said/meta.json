@@ -1,0 +1,61 @@
+{
+ "app": "They said",
+ "edition": "2026년 12월 에디션",
+ "en_week": "2026-11-29",
+ "en_week_label": "2026-11-29 회차 · 12월 월간 에디션",
+ "ko_week": "2026-12-20",
+ "ko_week_label": "2026-12-20 주간",
+ "en_methodology": "5.1",
+ "ko_methodology": "7.2",
+ "en_run": {
+  "week_start": "2026-11-29",
+  "status": "completed",
+  "questions_total": 3486,
+  "questions_completed": 3486,
+  "completed_at": "2026-12-01T02:06:59.530005+00:00"
+ },
+ "ko_run": {
+  "week_start": "2026-12-20",
+  "status": "completed",
+  "questions_total": 2938,
+  "questions_completed": 2938,
+  "completed_at": "2026-12-19T16:32:51.590323+00:00"
+ },
+ "themes": [
+  {
+   "id": "food",
+   "name_ko": "음식·음료"
+  },
+  {
+   "id": "home",
+   "name_ko": "집·주방"
+  },
+  {
+   "id": "tech",
+   "name_ko": "테크·가전"
+  },
+  {
+   "id": "beauty",
+   "name_ko": "뷰티·건강"
+  },
+  {
+   "id": "travel",
+   "name_ko": "여행·숙소"
+  },
+  {
+   "id": "apps",
+   "name_ko": "앱·서비스"
+  },
+  {
+   "id": "life",
+   "name_ko": "운동·습관"
+  }
+ ],
+ "counts": {
+  "categories": 30,
+  "questions": 60,
+  "clips": 284
+ },
+ "source_name": "GenRank.com",
+ "fetched_at_kst": "2026-12-26T18:17:12+09:00"
+}

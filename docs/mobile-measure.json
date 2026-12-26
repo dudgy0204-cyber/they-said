@@ -1,0 +1,985 @@
+{
+ "generated_at": "2026-12-26T19:04:51+09:00",
+ "base": "local static server (dist/)",
+ "widths": {
+  "320": {
+   "pages": 10,
+   "max_overflow_px": 0,
+   "all_no_overflow": true,
+   "small_targets_total": 0,
+   "small_targets_sample": [],
+   "console_errors": 0,
+   "rows": [
+    {
+     "page": "home",
+     "path": "/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 121,
+     "smallCount": 0,
+     "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
+     "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
+     "hasSource": true,
+     "bodyTextLen": 5469
+    },
+    {
+     "page": "library",
+     "path": "/library/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 105,
+     "smallCount": 0,
+     "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
+     "h1": "전체 60문제",
+     "hasSource": true,
+     "bodyTextLen": 4523
+    },
+    {
+     "page": "edition",
+     "path": "/w/2026-12/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 41,
+     "smallCount": 0,
+     "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
+     "h1": "2026년 12월 에디션",
+     "hasSource": true,
+     "bodyTextLen": 1856
+    },
+    {
+     "page": "about",
+     "path": "/about/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 12,
+     "smallCount": 0,
+     "title": "소개와 자료 안내 — They said",
+     "h1": "They said는 무엇인가요",
+     "hasSource": true,
+     "bodyTextLen": 2580
+    },
+    {
+     "page": "offline",
+     "path": "/offline/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 17,
+     "smallCount": 0,
+     "title": "자료를 받지 못했을 때 — They said",
+     "h1": "자료를 받지 못했을 때",
+     "hasSource": true,
+     "bodyTextLen": 860
+    },
+    {
+     "page": "question-sunscreens",
+     "path": "/q/sunscreens/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best sunscreens?",
+     "hasSource": true,
+     "bodyTextLen": 1398
+    },
+    {
+     "page": "question-coffee",
+     "path": "/q/coffee-brands/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best coffee brands?",
+     "hasSource": true,
+     "bodyTextLen": 1337
+    },
+    {
+     "page": "question-running",
+     "path": "/q/running-shoes-beginners/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 48,
+     "smallCount": 0,
+     "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best running shoes for beginners?",
+     "hasSource": true,
+     "bodyTextLen": 1356
+    },
+    {
+     "page": "category",
+     "path": "/c/products-electronics-peripherals/index.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 32,
+     "smallCount": 0,
+     "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
+     "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
+     "hasSource": true,
+     "bodyTextLen": 1136
+    },
+    {
+     "page": "notfound",
+     "path": "/404.html",
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 13,
+     "smallCount": 0,
+     "title": "페이지를 찾지 못했습니다 — They said",
+     "h1": "페이지를 찾지 못했습니다",
+     "hasSource": true,
+     "bodyTextLen": 90
+    }
+   ]
+  },
+  "360": {
+   "pages": 10,
+   "max_overflow_px": 0,
+   "all_no_overflow": true,
+   "small_targets_total": 0,
+   "small_targets_sample": [],
+   "console_errors": 0,
+   "rows": [
+    {
+     "page": "home",
+     "path": "/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 121,
+     "smallCount": 0,
+     "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
+     "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
+     "hasSource": true,
+     "bodyTextLen": 5469
+    },
+    {
+     "page": "library",
+     "path": "/library/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 105,
+     "smallCount": 0,
+     "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
+     "h1": "전체 60문제",
+     "hasSource": true,
+     "bodyTextLen": 4523
+    },
+    {
+     "page": "edition",
+     "path": "/w/2026-12/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 41,
+     "smallCount": 0,
+     "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
+     "h1": "2026년 12월 에디션",
+     "hasSource": true,
+     "bodyTextLen": 1856
+    },
+    {
+     "page": "about",
+     "path": "/about/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 12,
+     "smallCount": 0,
+     "title": "소개와 자료 안내 — They said",
+     "h1": "They said는 무엇인가요",
+     "hasSource": true,
+     "bodyTextLen": 2580
+    },
+    {
+     "page": "offline",
+     "path": "/offline/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 17,
+     "smallCount": 0,
+     "title": "자료를 받지 못했을 때 — They said",
+     "h1": "자료를 받지 못했을 때",
+     "hasSource": true,
+     "bodyTextLen": 860
+    },
+    {
+     "page": "question-sunscreens",
+     "path": "/q/sunscreens/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best sunscreens?",
+     "hasSource": true,
+     "bodyTextLen": 1398
+    },
+    {
+     "page": "question-coffee",
+     "path": "/q/coffee-brands/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best coffee brands?",
+     "hasSource": true,
+     "bodyTextLen": 1337
+    },
+    {
+     "page": "question-running",
+     "path": "/q/running-shoes-beginners/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 48,
+     "smallCount": 0,
+     "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best running shoes for beginners?",
+     "hasSource": true,
+     "bodyTextLen": 1356
+    },
+    {
+     "page": "category",
+     "path": "/c/products-electronics-peripherals/index.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 32,
+     "smallCount": 0,
+     "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
+     "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
+     "hasSource": true,
+     "bodyTextLen": 1136
+    },
+    {
+     "page": "notfound",
+     "path": "/404.html",
+     "innerWidth": 360,
+     "scrollWidth": 360,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 13,
+     "smallCount": 0,
+     "title": "페이지를 찾지 못했습니다 — They said",
+     "h1": "페이지를 찾지 못했습니다",
+     "hasSource": true,
+     "bodyTextLen": 90
+    }
+   ]
+  },
+  "390": {
+   "pages": 10,
+   "max_overflow_px": 0,
+   "all_no_overflow": true,
+   "small_targets_total": 0,
+   "small_targets_sample": [],
+   "console_errors": 0,
+   "rows": [
+    {
+     "page": "home",
+     "path": "/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 121,
+     "smallCount": 0,
+     "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
+     "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
+     "hasSource": true,
+     "bodyTextLen": 5469
+    },
+    {
+     "page": "library",
+     "path": "/library/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 105,
+     "smallCount": 0,
+     "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
+     "h1": "전체 60문제",
+     "hasSource": true,
+     "bodyTextLen": 4523
+    },
+    {
+     "page": "edition",
+     "path": "/w/2026-12/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 41,
+     "smallCount": 0,
+     "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
+     "h1": "2026년 12월 에디션",
+     "hasSource": true,
+     "bodyTextLen": 1856
+    },
+    {
+     "page": "about",
+     "path": "/about/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 12,
+     "smallCount": 0,
+     "title": "소개와 자료 안내 — They said",
+     "h1": "They said는 무엇인가요",
+     "hasSource": true,
+     "bodyTextLen": 2580
+    },
+    {
+     "page": "offline",
+     "path": "/offline/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 17,
+     "smallCount": 0,
+     "title": "자료를 받지 못했을 때 — They said",
+     "h1": "자료를 받지 못했을 때",
+     "hasSource": true,
+     "bodyTextLen": 860
+    },
+    {
+     "page": "question-sunscreens",
+     "path": "/q/sunscreens/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best sunscreens?",
+     "hasSource": true,
+     "bodyTextLen": 1398
+    },
+    {
+     "page": "question-coffee",
+     "path": "/q/coffee-brands/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best coffee brands?",
+     "hasSource": true,
+     "bodyTextLen": 1337
+    },
+    {
+     "page": "question-running",
+     "path": "/q/running-shoes-beginners/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 48,
+     "smallCount": 0,
+     "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best running shoes for beginners?",
+     "hasSource": true,
+     "bodyTextLen": 1356
+    },
+    {
+     "page": "category",
+     "path": "/c/products-electronics-peripherals/index.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 32,
+     "smallCount": 0,
+     "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
+     "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
+     "hasSource": true,
+     "bodyTextLen": 1136
+    },
+    {
+     "page": "notfound",
+     "path": "/404.html",
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 13,
+     "smallCount": 0,
+     "title": "페이지를 찾지 못했습니다 — They said",
+     "h1": "페이지를 찾지 못했습니다",
+     "hasSource": true,
+     "bodyTextLen": 90
+    }
+   ]
+  },
+  "430": {
+   "pages": 10,
+   "max_overflow_px": 0,
+   "all_no_overflow": true,
+   "small_targets_total": 0,
+   "small_targets_sample": [],
+   "console_errors": 0,
+   "rows": [
+    {
+     "page": "home",
+     "path": "/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 121,
+     "smallCount": 0,
+     "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
+     "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
+     "hasSource": true,
+     "bodyTextLen": 5469
+    },
+    {
+     "page": "library",
+     "path": "/library/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 105,
+     "smallCount": 0,
+     "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
+     "h1": "전체 60문제",
+     "hasSource": true,
+     "bodyTextLen": 4523
+    },
+    {
+     "page": "edition",
+     "path": "/w/2026-12/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 41,
+     "smallCount": 0,
+     "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
+     "h1": "2026년 12월 에디션",
+     "hasSource": true,
+     "bodyTextLen": 1856
+    },
+    {
+     "page": "about",
+     "path": "/about/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 12,
+     "smallCount": 0,
+     "title": "소개와 자료 안내 — They said",
+     "h1": "They said는 무엇인가요",
+     "hasSource": true,
+     "bodyTextLen": 2580
+    },
+    {
+     "page": "offline",
+     "path": "/offline/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 17,
+     "smallCount": 0,
+     "title": "자료를 받지 못했을 때 — They said",
+     "h1": "자료를 받지 못했을 때",
+     "hasSource": true,
+     "bodyTextLen": 860
+    },
+    {
+     "page": "question-sunscreens",
+     "path": "/q/sunscreens/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best sunscreens?",
+     "hasSource": true,
+     "bodyTextLen": 1398
+    },
+    {
+     "page": "question-coffee",
+     "path": "/q/coffee-brands/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best coffee brands?",
+     "hasSource": true,
+     "bodyTextLen": 1337
+    },
+    {
+     "page": "question-running",
+     "path": "/q/running-shoes-beginners/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 48,
+     "smallCount": 0,
+     "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best running shoes for beginners?",
+     "hasSource": true,
+     "bodyTextLen": 1356
+    },
+    {
+     "page": "category",
+     "path": "/c/products-electronics-peripherals/index.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 32,
+     "smallCount": 0,
+     "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
+     "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
+     "hasSource": true,
+     "bodyTextLen": 1136
+    },
+    {
+     "page": "notfound",
+     "path": "/404.html",
+     "innerWidth": 430,
+     "scrollWidth": 430,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9912"
+     ],
+     "targets": 13,
+     "smallCount": 0,
+     "title": "페이지를 찾지 못했습니다 — They said",
+     "h1": "페이지를 찾지 못했습니다",
+     "hasSource": true,
+     "bodyTextLen": 90
+    }
+   ]
+  },
+  "1280": {
+   "pages": 10,
+   "max_overflow_px": 0,
+   "all_no_overflow": true,
+   "small_targets_total": 0,
+   "small_targets_sample": [],
+   "console_errors": 0,
+   "rows": [
+    {
+     "page": "home",
+     "path": "/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 121,
+     "smallCount": 0,
+     "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
+     "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
+     "hasSource": true,
+     "bodyTextLen": 5469
+    },
+    {
+     "page": "library",
+     "path": "/library/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 105,
+     "smallCount": 0,
+     "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
+     "h1": "전체 60문제",
+     "hasSource": true,
+     "bodyTextLen": 4523
+    },
+    {
+     "page": "edition",
+     "path": "/w/2026-12/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 41,
+     "smallCount": 0,
+     "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
+     "h1": "2026년 12월 에디션",
+     "hasSource": true,
+     "bodyTextLen": 1856
+    },
+    {
+     "page": "about",
+     "path": "/about/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 12,
+     "smallCount": 0,
+     "title": "소개와 자료 안내 — They said",
+     "h1": "They said는 무엇인가요",
+     "hasSource": true,
+     "bodyTextLen": 2580
+    },
+    {
+     "page": "offline",
+     "path": "/offline/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 17,
+     "smallCount": 0,
+     "title": "자료를 받지 못했을 때 — They said",
+     "h1": "자료를 받지 못했을 때",
+     "hasSource": true,
+     "bodyTextLen": 860
+    },
+    {
+     "page": "question-sunscreens",
+     "path": "/q/sunscreens/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best sunscreens?",
+     "hasSource": true,
+     "bodyTextLen": 1398
+    },
+    {
+     "page": "question-coffee",
+     "path": "/q/coffee-brands/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 49,
+     "smallCount": 0,
+     "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best coffee brands?",
+     "hasSource": true,
+     "bodyTextLen": 1337
+    },
+    {
+     "page": "question-running",
+     "path": "/q/running-shoes-beginners/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 48,
+     "smallCount": 0,
+     "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
+     "h1": "What are the best running shoes for beginners?",
+     "hasSource": true,
+     "bodyTextLen": 1356
+    },
+    {
+     "page": "category",
+     "path": "/c/products-electronics-peripherals/index.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 32,
+     "smallCount": 0,
+     "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
+     "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
+     "hasSource": true,
+     "bodyTextLen": 1136
+    },
+    {
+     "page": "notfound",
+     "path": "/404.html",
+     "innerWidth": 1280,
+     "scrollWidth": 1280,
+     "overflow": 0,
+     "overflowEls": [
+      "a.skip right=-9911"
+     ],
+     "targets": 13,
+     "smallCount": 0,
+     "title": "페이지를 찾지 못했습니다 — They said",
+     "h1": "페이지를 찾지 못했습니다",
+     "hasSource": true,
+     "bodyTextLen": 90
+    }
+   ]
+  }
+ },
+ "interactions": {
+  "home_initial_items": 3,
+  "home_initial_slugs": [
+   "travel-booking-sites-offer-deals",
+   "smart-speakers-capable-reliable",
+   "products-better-sleep"
+  ],
+  "home_progress_initial": "오늘 3문제 중 0문제 완료",
+  "home_after_theme_food": [
+   "soft-drinks-people-cutting-back-sugar",
+   "tea-brands-relaxation-winding-down",
+   "milk-dairy-brands"
+  ],
+  "home_theme_pressed": "true",
+  "home_after_play_status": "다 들었습니다. [문제 풀기]로 답을 고르세요.",
+  "home_speech_supported": true,
+  "home_play_all_pressed": "false",
+  "home_play_all_after_stop": "true",
+  "coffee_correct_letter": "C",
+  "coffee_script_hidden_initial": false,
+  "coffee_blank_before": false,
+  "coffee_blanks_total": 2,
+  "coffee_extra_blanks_total": 1,
+  "coffee_clips_spoiler_present": 1,
+  "coffee_clips_spoiler_open_initial": false,
+  "coffee_clips_spoiler_summary_initial": "AI 6곳 원문 발췌 모두 보기 (정답 확인 후 열기 권장)",
+  "coffee_coda_spoiler_present": 1,
+  "coffee_coda_spoiler_open_initial": false,
+  "coffee_coda_spoiler_summary_initial": "미국판 vs 한국판 1위 비교 (정답 확인 후 열기)",
+  "coffee_coda_source_visible": "출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20",
+  "coffee_script_hidden_on_play": false,
+  "coffee_play_label_on_play": "듣기",
+  "coffee_script_toggle_after_stop": "스크립트 가리기",
+  "coffee_script_hidden_after_manual_show": true,
+  "coffee_result_visible": true,
+  "coffee_result_wrong_class": true,
+  "coffee_result_text": "정답은 C. La Colombe입니다. 이 문장을 복습 목록에 담았습니다.",
+  "coffee_blank_after": [
+   true,
+   "La Colombe"
+  ],
+  "coffee_blanks_all_filled": [
+   [
+    "blank filled",
+    true,
+    "La Colombe"
+   ],
+   [
+    "blank blank-extra filled",
+    true,
+    "La Colombe"
+   ]
+  ],
+  "coffee_clips_spoiler_open_after": true,
+  "coffee_clips_spoiler_summary_after": "AI 6곳 원문 발췌 모두 보기 (정답 공개됨)",
+  "coffee_coda_spoiler_open_after": true,
+  "coffee_coda_spoiler_summary_after": "미국판 vs 한국판 1위 비교 (정답 공개됨)",
+  "coffee_coda_rank_items": 6,
+  "coffee_wrong_saved": 1,
+  "coffee_solved_saved": 1,
+  "coffee_options_disabled": true,
+  "coffee_correct_marked": [
+   "C"
+  ],
+  "coffee_script_hidden_after": false,
+  "coffee_script_hidden_after_toggle": true,
+  "coffee_rate_08_pressed": "true",
+  "coffee_clip_play_status": "이 브라우저에서 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.",
+  "sunscreens_correct_class": true,
+  "sunscreens_stamp": "정답",
+  "home_progress_after_solve": "오늘 3문제 중 0문제 완료",
+  "home_review_items": 1,
+  "home_review_text": "What are the best coffee brands?\n\nTop coffee brands vary by roast style, brewing method, and budget, with standout picks including La Colombe, Stumptown, Intelligentsia, Counter Culture, Peet’s Coffee",
+  "home_complete_visible": true,
+  "home_next_visible": true,
+  "home_next_set_changed": true,
+  "home_next_set_slugs": [
+   "value-smartphones-price",
+   "noise-cancelling-headphones-available",
+   "vacuums-homes-pets"
+  ],
+  "home_progress_after_next": "오늘 3문제 중 0문제 완료",
+  "home_review_copy_status": "틀린 문장 1개를 복사했습니다.",
+  "library_count_initial": "60문제 중 60문제",
+  "library_count_search_coffee": "60문제 중 4문제",
+  "library_count_b1": "60문제 중 11문제",
+  "offline_retry_disabled_during": true,
+  "offline_retry_after_text": "여전히 응답이 없습니다. 느린 연결에서는 몇 초가 걸릴 수 있습니다.",
+  "offline_retry_enabled_after": true,
+  "nojs_h1": "What are the best coffee brands?",
+  "nojs_script_lines": 2,
+  "nojs_details_present": 1,
+  "nojs_details_text": "정답과 해설 보기 (자바스크립트 없이도)",
+  "nojs_clip_rows": 5,
+  "nojs_clips_spoiler_present": 1,
+  "nojs_clips_spoiler_open": false,
+  "nojs_clips_spoiler_text_len": 2471,
+  "nojs_blanks": 2,
+  "nojs_coda_spoiler_present": 1,
+  "nojs_coda_spoiler_open": false,
+  "nojs_coda_details_text_len": 680,
+  "nojs_coda_rank_items": 6,
+  "nojs_has_source": true,
+  "nojs_coda_links": 14
+ },
+ "console_errors": [],
+ "interaction_console_errors": [],
+ "screenshots": [
+  "screen-home-320.png",
+  "screen-home-390.png",
+  "screen-home-1280.png",
+  "screen-question-390.png",
+  "screen-question-320.png",
+  "screen-question-1280.png",
+  "screen-library-390.png",
+  "screen-category-390.png",
+  "screen-edition-390.png",
+  "screen-about-390.png",
+  "screen-offline-390.png",
+  "view-home-390.png",
+  "view-question-390.png",
+  "view-library-390.png",
+  "view-category-390.png",
+  "view-edition-390.png",
+  "view-offline-390.png",
+  "view-question-answered-390.png",
+  "view-question-coffee-fixed-390.png",
+  "view-question-coffee-answered-fixed-390.png"
+ ]
+}
