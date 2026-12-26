@@ -1,6 +1,6 @@
 {
- "label": "v2",
- "generated_at": "2026-12-26T20:48:41+09:00",
+ "label": "after",
+ "generated_at": "2026-12-26T21:20:42+09:00",
  "questions_audited": 60,
  "missing_pages": [],
  "featured_leak_pages": 0,
@@ -120,6 +120,17 @@
  ],
  "coda_visible_leak_slugs": [],
  "key_prefix_hits": [],
+ "predict_game": {
+  "present": true,
+  "path": "predict/index.html",
+  "pg_stages": 6,
+  "pg_reveals": 6,
+  "pg_reveals_default_closed": 6,
+  "pg_options_total": 24,
+  "quiz_answer_leaks_outside_reveal": 0,
+  "quiz_answer_leak_detail": [],
+  "reveal_has_answer_lines": 6
+ },
  "rows": [
   {
    "id": 1,

@@ -88,6 +88,10 @@ def main():
         q["answer"] = page.evaluate("JSON.parse(document.getElementById('q-data').textContent).question.quiz.answer")
         q["options"] = page.locator(".option-btn").evaluate_all("els => els.map(e => e.getAttribute('data-letter') + ':' + e.innerText.replace(/\\s+/g,' ').trim())")
         q["next_actions_hidden_before"] = page.eval_on_selector("#next-actions", "el => el.hidden")
+        q["next_actions_visible_before"] = page.locator("#next-actions").is_visible()
+        q["next_actions_locked_before"] = page.get_attribute("#next-actions", "data-locked")
+        q["next_actions_disabled_before"] = page.eval_on_selector_all("#next-actions [aria-disabled='true']", "els => els.length")
+        q["next_actions_lock_note_visible"] = page.locator("#na-lock").is_visible()
         page.screenshot(path=str(OUT / "they-said-live-question-before.png"))
 
         # 정답 C 클릭
@@ -105,6 +109,9 @@ def main():
         q2["result_body"] = page.locator("#quiz-result .result-body").inner_text()
         q2["correct_option_class"] = page.locator('.option-btn[data-letter="C"]').get_attribute("class")
         q2["next_actions_visible_after"] = page.locator("#next-actions").is_visible()
+        q2["next_actions_locked_after"] = page.get_attribute("#next-actions", "data-locked")
+        q2["next_actions_disabled_after"] = page.eval_on_selector_all("#next-actions [aria-disabled='true']", "els => els.length")
+        q2["next_actions_lock_note_hidden_after"] = page.eval_on_selector("#na-lock", "el => el.hidden")
         page.locator("#na-bookmark").click()
         page.wait_for_timeout(120)
         q2["bookmark_saved"] = page.evaluate("JSON.parse(localStorage.getItem('ts:saved') || '[]').map(x => x.slug)")
@@ -126,6 +133,30 @@ def main():
         page.set_viewport_size({"width": 1280, "height": 900})
         report["flows"]["question"] = q
         report["flows"]["question_after_answer"] = q2
+
+        # ── 2-b) v3: 30초 예측 게임 (누가 1위라 말했을까?) ──
+        pr = {}
+        rp = page.goto(BASE + "predict/", wait_until="networkidle")
+        pr["status"] = rp.status
+        pr["rounds"] = page.locator(".pg-round").count()
+        pr["stages"] = page.locator(".pg-stage").count()
+        pr["options"] = page.locator(".pg-opt").count()
+        pr["reveals_closed_before"] = page.eval_on_selector_all("details.pg-reveal", "els => els.filter(e => !e.open).length")
+        pr["score_before"] = page.locator("#pg-score").inner_text()
+        # 1단계 정답 보기를 골라 공개 확인
+        idx = page.evaluate("""() => { const st = document.querySelectorAll('.pg-stage')[0];
+            const o = Array.from(st.querySelectorAll('.pg-opt'));
+            return o.findIndex(x => x.querySelector('.pg-opt-text').textContent.trim() === st.dataset.answer); }""")
+        page.locator(".pg-stage").nth(0).locator(".pg-opt").nth(idx).click()
+        page.wait_for_timeout(200)
+        pr["stage0_reveal_open_after"] = page.eval_on_selector("details.pg-reveal >> nth=0", "el => el.open")
+        pr["stage0_status"] = page.locator(".pg-stage >> nth=0").locator(".pg-status").inner_text()
+        pr["score_after"] = page.locator("#pg-score").inner_text()
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(OUT / "they-said-v3-predict-390.png"))
+        page.set_viewport_size({"width": 1280, "height": 900})
+        report["flows"]["predict"] = pr
 
         # ── 3) 다른 주요 페이지 상태 ─────────────────────────
         others = {}
@@ -160,8 +191,20 @@ def main():
         and report["flows"]["home"]["fact_cards"] == 5
         and report["flows"]["home"]["contrast_cards"] == 3
         and report["flows"]["home"]["static_html_genrank_links"] >= 100
-        and report["flows"]["question"]["next_actions_hidden_before"] is True
+        and report["flows"]["question"]["next_actions_hidden_before"] is False
+        and report["flows"]["question"]["next_actions_visible_before"] is True
+        and report["flows"]["question"]["next_actions_locked_before"] == "true"
+        and report["flows"]["question"]["next_actions_disabled_before"] >= 4
         and report["flows"]["question_after_answer"]["next_actions_visible_after"] is True
+        and report["flows"]["question_after_answer"]["next_actions_locked_after"] == "false"
+        and report["flows"]["question_after_answer"]["next_actions_disabled_after"] == 0
+        and report["flows"]["predict"]["status"] == 200
+        and report["flows"]["predict"]["rounds"] == 3
+        and report["flows"]["predict"]["stages"] == 6
+        and report["flows"]["predict"]["options"] == 24
+        and report["flows"]["predict"]["reveals_closed_before"] == 6
+        and report["flows"]["predict"]["stage0_reveal_open_after"] is True
+        and "정답입니다" in report["flows"]["predict"]["stage0_status"]
         and report["flows"]["question_after_answer"]["next_actions_items"] == 4
         and report["flows"]["question"]["blanks_total"] == 2
         and report["flows"]["question"]["clips_spoiler_open_before"] is False

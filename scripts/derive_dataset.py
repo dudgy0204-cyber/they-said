@@ -8,20 +8,43 @@
         - 각 클립에는 GenRank.com 질문 페이지 링크와 측정 주(2026-11-29 / 2026-12-20)를 붙인다.
 """
 import json
+import os
 import re
 import sys
 import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
+APP = Path(__file__).resolve().parents[1]
 ROOT = Path(__file__).resolve().parents[3]
-RAW = ROOT / "downloads" / "genrank-2027" / "data" / "they-said"
-OUT = ROOT / "work" / "they-said-app" / "data" / "they-said"
 
-EN_WEEK = "2026-11-29"
-KO_WEEK = "2026-12-20"
-EN_WEEK_LABEL = "2026-11-29 회차 · 12월 월간 에디션"
-KO_WEEK_LABEL = "2026-12-20 주간"
+
+def _resolve_raw() -> Path:
+    """원본 API 캐시 위치. 로컬 작업공간은 downloads/genrank-2027/data/they-said,
+    GitHub Actions 체크아웃(저장소 루트)은 .cache/genrank/they-said. GENRANK_CACHE_DIR 로 덮어쓴다."""
+    env = os.environ.get("GENRANK_CACHE_DIR")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve()
+    ws = here.parents[3] if len(here.parents) > 3 else None
+    if ws and (ws / "downloads" / "genrank-2027").exists():
+        return ws / "downloads" / "genrank-2027" / "data" / "they-said"
+    return APP / ".cache" / "genrank" / "they-said"
+
+
+RAW = _resolve_raw()
+OUT = APP / "data" / "they-said"
+
+# 회차: 캐시의 weeks.json(fetch_genrank.py weeks 가 기록 · 자동 갱신) → 없으면 현재 에디션 기본값
+_WK = json.loads((RAW / "weeks.json").read_text(encoding="utf-8")) if (RAW / "weeks.json").exists() else {}
+EN_WEEK = _WK.get("en_week") or "2026-11-29"
+KO_WEEK = _WK.get("ko_week") or "2026-12-20"
+EN_WEEK_LABEL = _WK.get("en_week_label") or "2026-11-29 회차 · 12월 월간 에디션"
+KO_WEEK_LABEL = _WK.get("ko_week_label") or "2026-12-20 주간"
+_ED_DATE = date.fromisoformat(EN_WEEK) + timedelta(days=2)
+EN_EDITION_TAG = f"{_ED_DATE.month}월 월간 에디션"
+EDITION = f"{_ED_DATE.year}년 {_ED_DATE.month}월 에디션"
 
 THEMES = {
     "products-food-instant": "food",
@@ -732,7 +755,8 @@ def main():
     run_ko = next((x for x in runs_ko if x["week_start"] == KO_WEEK), None)
     meta = {
         "app": "They said",
-        "edition": "2026년 12월 에디션",
+        "edition": EDITION,
+        "en_edition_tag": EN_EDITION_TAG,
         "en_week": EN_WEEK,
         "en_week_label": EN_WEEK_LABEL,
         "ko_week": KO_WEEK,
@@ -766,8 +790,8 @@ def main():
         lines.append(f"## {row['id']:02d}. {row['slug']} · {row['level']} · {row['featured_model']} · {row['words']}w/{row['seconds']}s · 정답 {row['answer']} ({'/'.join(row['options'])}) · {row['clips']}clips")
         lines.append(f"> {row['clip']}")
         lines.append("")
-    (ROOT / "work" / "they-said-app" / "docs").mkdir(parents=True, exist_ok=True)
-    (ROOT / "work" / "they-said-app" / "docs" / "clip-report.md").write_text("\n".join(lines), encoding="utf-8")
+    (APP / "docs").mkdir(parents=True, exist_ok=True)
+    (APP / "docs" / "clip-report.md").write_text("\n".join(lines), encoding="utf-8")
 
     levels = {}
     for r in report_rows:

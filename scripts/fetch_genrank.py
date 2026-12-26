@@ -22,15 +22,33 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 BASE = "https://www.genrank.com/api/v2"
 KST = timezone(timedelta(hours=9))
-OUT = Path(__file__).resolve().parents[3] / "downloads" / "genrank-2027" / "data" / "they-said"
+def _resolve_out() -> Path:
+    """캐시 위치. 로컬 작업공간은 downloads/genrank-2027/data/they-said, GitHub Actions
+    체크아웃(저장소 루트)은 .cache/genrank/they-said. GENRANK_CACHE_DIR 로 덮어쓴다."""
+    env = os.environ.get("GENRANK_CACHE_DIR")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve()
+    ws = here.parents[3] if len(here.parents) > 3 else None
+    if ws and (ws / "downloads" / "genrank-2027").exists():
+        return ws / "downloads" / "genrank-2027" / "data" / "they-said"
+    return here.parents[1] / ".cache" / "genrank" / "they-said"
 
-EN_WEEK = "2026-11-29"   # 미국판 12월 월간 에디션 (2026-11-29 회차)
-KO_WEEK = "2026-12-20"   # 한국판 주간 (2026-52, 2026-12-20 회차)
+
+OUT = _resolve_out()
+
+# 회차: GENRANK_EN_WEEK / GENRANK_KO_WEEK 환경변수 → 캐시의 weeks.json(자동 갱신) → 기본값
+DEFAULT_EN_WEEK = "2026-11-29"   # 미국판 12월 월간 에디션 (2026-11-29 회차)
+DEFAULT_KO_WEEK = "2026-12-20"   # 한국판 주간 (2026-52, 2026-12-20 회차)
+_WEEKS_FILE = OUT / "weeks.json"
+_WK = json.loads(_WEEKS_FILE.read_text(encoding="utf-8")) if _WEEKS_FILE.exists() else {}
+EN_WEEK = os.environ.get("GENRANK_EN_WEEK") or _WK.get("en_week") or DEFAULT_EN_WEEK
+KO_WEEK = os.environ.get("GENRANK_KO_WEEK") or _WK.get("ko_week") or DEFAULT_KO_WEEK
 
 # 일상에서 영어로 듣기 좋은 주제 30개 (categories_en.json / categories_ko.json 교차 확인 완료 · 같은 key 공용)
 CATEGORIES = [
@@ -177,9 +195,37 @@ def exists(path: Path):
 def main():
     phase = sys.argv[1] if len(sys.argv) > 1 else "phase1"
     c = Client()
-    print(f"phase={phase} categories={len(CATEGORIES)} out={OUT}", flush=True)
+    print(f"phase={phase} categories={len(CATEGORIES)} out={OUT} en_week={EN_WEEK} ko_week={KO_WEEK}", flush=True)
 
-    if phase == "phase1":
+    if phase == "weeks":
+        # /runs 로 언어별 최신 completed 회차를 확인 (2요청) → weeks.json (자동 갱신용)
+        info = {}
+        for lang in ("en", "ko"):
+            d = c.get("/runs", {"language": lang})
+            save(OUT.parent / f"runs_{lang}.json", d)
+            runs = d.get("runs") or []
+            done = sorted(r["week_start"] for r in runs if r.get("status") == "completed" and r.get("week_start"))
+            info[f"{lang}_week"] = done[-1] if done else None
+            info[f"{lang}_completed_runs"] = len(done)
+        en_w = info.get("en_week") or EN_WEEK
+        ko_w = info.get("ko_week") or KO_WEEK
+        ed_date = date.fromisoformat(en_w) + timedelta(days=2)
+        info.update({
+            "en_week_label": f"{en_w} 회차 · {ed_date.month}월 월간 에디션",
+            "ko_week_label": f"{ko_w} 주간",
+            "quota_remaining": c.quota_remaining,
+            "quota_month_remaining": c.month_remaining,
+            "checked_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
+        })
+        save(OUT / "weeks.json", info)
+        print("weeks:", json.dumps(info, ensure_ascii=False), flush=True)
+
+    elif phase == "phase1":
+        # 카테고리 목록은 캐시가 없으면 1회씩 받아 둔다 (GitHub Actions 갱신용 · 각 1요청)
+        if not (OUT.parent / "categories_en.json").exists():
+            save(OUT.parent / "categories_en.json", c.get("/categories", {"language": "en", "limit": 1000}))
+        if not (OUT.parent / "categories_ko.json").exists():
+            save(OUT.parent / "categories_ko.json", c.get("/categories", {"language": "ko", "limit": 1000}))
         cats_en = {x["key"]: x for x in json.loads((OUT.parent / "categories_en.json").read_text())["categories"]}
         cats_ko = {x["key"]: x for x in json.loads((OUT.parent / "categories_ko.json").read_text())["categories"]}
         for key in CATEGORIES:

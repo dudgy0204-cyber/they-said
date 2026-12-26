@@ -156,6 +156,37 @@ def audit_html(html: str, q: dict):
     return row
 
 
+def audit_predict(questions):
+    """예측 게임(predict/index.html) 스포일러 감사.
+    - 정답·순위는 <details class="pg-reveal"> 안에만 있고 기본 접힘(no open 속성)
+    - 60개 듣기 문제의 정답 이름이 details 밖 본문 텍스트에 0건(문제 정답 스포일러 0)
+    """
+    f = DIST / "predict" / "index.html"
+    row = {"present": f.exists(), "path": "predict/index.html"}
+    if not f.exists():
+        row.update({"pg_stages": 0, "pg_reveals": 0, "pg_reveals_default_closed": 0,
+                    "pg_options_total": 0, "quiz_answer_leaks_outside_reveal": -1,
+                    "quiz_answer_leak_detail": [], "reveal_has_answer_lines": 0})
+        return row
+    html = f.read_text(encoding="utf-8")
+    row["pg_stages"] = len(re.findall(r'class="pg-stage"', html))
+    row["pg_reveals"] = len(re.findall(r'<details class="pg-reveal"', html))
+    opened = re.findall(r'<details class="pg-reveal"[^>]*>', html)
+    row["pg_reveals_default_closed"] = sum(1 for t in opened if not re.search(r'\sopen(\s|=|>)', t))
+    row["pg_options_total"] = len(re.findall(r'class="pg-opt"', html))
+    outside = re.sub(r'<details class="pg-reveal".*?</details>', " ", html, flags=re.S)
+    outside_text = collapse(strip_tags(outside))
+    leaks = []
+    for q in questions:
+        rx = answer_rx(q["quiz"]["answer"])
+        if rx and rx.search(outside_text):
+            leaks.append({"slug": q["slug"], "answer": q["quiz"]["answer"]})
+    row["quiz_answer_leaks_outside_reveal"] = len(leaks)
+    row["quiz_answer_leak_detail"] = leaks
+    row["reveal_has_answer_lines"] = len(re.findall(r'정답: <strong>', html))
+    return row
+
+
 def grep_key_prefix():
     hits = []
     exts = {".py", ".js", ".css", ".html", ".json", ".md", ".txt", ".xml", ".yml", ".yaml",
@@ -301,6 +332,7 @@ def main():
     coda_answer = [r for r in rows if r["answer_in_coda_rankings"]]
     clips_src = [r for r in rows if r["clips_visible_has_source"]]
 
+    pr = audit_predict(questions)
     summary = {
         "label": args.label,
         "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
@@ -350,6 +382,7 @@ def main():
                          or r["coda_open_initial"] is not False or r.get("coda_open_after_click") is not True
                          or r["coda_leak_in_browser"] > 0 or not r["coda_source_visible"]],
         }
+    summary["predict_game"] = pr
     summary["rows"] = rows
 
     out = Path(args.out)
@@ -377,6 +410,9 @@ def main():
         p = summary["playwright_nojs"]
         print(f"  [no-JS browser] details closed on load {p['details_initial_closed']}/{p['pages']} · opens on click {p['details_open_after_click']}/{p['pages']} · leak pages {p['featured_leak_pages']}")
         print(f"  [no-JS browser] coda closed on load {p['coda_initial_closed']}/{p['pages']} · opens on click {p['coda_open_after_click']}/{p['pages']} · coda leak pages {p['coda_leak_pages']} · coda source visible {p['coda_source_visible_pages']}/{p['pages']}")
+    print(f"  [predict game] stages {pr['pg_stages']} · reveals closed {pr['pg_reveals_default_closed']}/{pr['pg_reveals']} · "
+          f"options {pr['pg_options_total']} · quiz-answer leaks outside reveal {pr['quiz_answer_leaks_outside_reveal']} "
+          f"· answer lines in reveal {pr['reveal_has_answer_lines']}")
     print("wrote", out)
 
 

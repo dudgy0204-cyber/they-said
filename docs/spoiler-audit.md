@@ -41,3 +41,11 @@
 - 코다 상단 출처 줄(`출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20`)이 접힌 상태에서도 보이는 문제: 60/60
 - no-JS Chromium 실측: clips-spoiler 기본 접힘 60/60 · 클릭 열림 60/60 · 코다 기본 접힘 60/60 · 클릭 열림 60/60 · 빈칸 밖 누출 0/60 · 코다 누출 0/60 · 코다 출처 노출 60/60
 - 키 접두사 grep: 0건
+
+## v3 추가 감사 (2026-12-26 · 30초 예측 게임 `predict/index.html`)
+
+- `scripts/audit_spoiler.py` 가 문제 60쪽과 함께 `dist/predict/index.html` 도 검사한다 (`docs/spoiler-audit.json` 의 `predict_game`).
+- 결과: `pg-stage` 6개(3개 주제 × 2단: 미국판 → 한국판) · `details.pg-reveal` **6/6 기본 접힘** · 보기 `pg-opt` 24개 · **듣기 문제 60개의 정답 이름이 details 밖 본문 텍스트에 0건** · 정답 줄(`정답: <strong>`) 6개 모두 details 안.
+- 게임 주제 3개(선케어 · 스낵 · 수면 용품)는 60문제 정답 이름과 겹치지 않는 주제만 골랐다.
+- no-JS Chromium: `details.pg-reveal` 6/6 닫힘 · summary 클릭으로 열림 · 보기 24개 그대로 보임.
+- 배포 게이트: `scripts/audit_gate.py` 가 위 항목(`predict_present` · `predict_stages == 6` · `predict_reveals_default_closed == 6` · `predict_quiz_answer_leaks == 0`)까지 확인한다 — `pages.yml` · `refresh-data.yml` 공용.

@@ -24,3 +24,6 @@ tmp/
 *.key
 *.pem
 secrets/
+
+# 자동 갱신 캐시 · 비밀값 파일은 커밋하지 않는다
+.cache/

@@ -433,3 +433,58 @@ summary { min-height: 44px; display: inline-flex; align-items: center; cursor: p
   .vs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .next-status { border-top: 1px solid var(--rule); padding-top: 10px; margin: 4px 0 6px; font-weight: 700; }
+
+/* ═════════════════ v3: 30초 예측 게임 · 바로 해 보기 잠금 미리보기 ═════════════════ */
+.predict-band { margin-top: 18px; border: 1.5px solid var(--ink); padding: 14px; background: var(--paper); }
+.predict-band h2 { font-size: clamp(1.3rem, 5vw, 1.6rem); }
+.predict-band p { margin: 6px 0 10px; font-size: 0.92rem; }
+.predict-band .kicker { margin-bottom: 2px; }
+
+.pg-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 10px 0; margin: 14px 0; }
+.pg-top .small { margin: 0; }
+.pg-score { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; margin: 0; }
+.pg-round { border-top: 3px double var(--rule-strong); padding-top: 20px; margin-top: 26px; }
+.pg-stage { border: 1.5px solid var(--rule-strong); padding: 12px; margin-top: 12px; }
+.pg-stage-label { font-family: var(--mono); font-size: 0.76rem; font-weight: 700; color: var(--red); margin: 0 0 4px; }
+.pg-q { font-weight: 800; font-size: 0.98rem; margin: 0 0 8px; }
+.pg-options { display: grid; gap: 8px; }
+.pg-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 10px 12px;
+  border: 1.5px solid var(--rule-strong); background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 0.95rem; font-weight: 700; text-align: left; cursor: pointer; border-radius: 0;
+}
+.pg-opt .letter {
+  flex: 0 0 1.8rem; height: 1.8rem; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ink); font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
+}
+.pg-opt:hover { background: var(--paper-deep); }
+.pg-opt.is-correct { border-color: var(--green); color: var(--green); background: #EAF1E6; }
+.pg-opt.is-correct .letter { border-color: var(--green); }
+.pg-opt.is-wrong { border-color: var(--red); color: var(--red); }
+.pg-opt.is-wrong .letter { border-color: var(--red); }
+.pg-opt[disabled] { cursor: default; }
+.pg-opt-text { min-width: 0; overflow-wrap: anywhere; }
+.pg-status { font-size: 0.84rem; font-weight: 700; color: var(--green); margin: 8px 0 0; }
+.pg-status.is-wrong { color: var(--red); }
+.pg-reveal { margin-top: 8px; }
+.pg-reveal > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule-strong); font-weight: 800; list-style: none;
+}
+.pg-reveal > summary::-webkit-details-marker { display: none; }
+.pg-reveal > summary::after { content: "+"; flex: 0 0 auto; font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--red); }
+.pg-reveal[open] > summary::after { content: "−"; }
+.pg-answer { margin: 8px 0 4px; font-size: 0.95rem; }
+.pg-round-links { font-size: 0.8rem; margin-top: 10px; }
+.pg-round-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.pg-complete { margin-top: 18px; }
+
+.na-lock { font-size: 0.84rem; color: var(--ink-soft); margin: 0 0 6px; }
+.lock-badge {
+  display: inline-block; border: 1px solid var(--red); color: var(--red);
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 700; padding: 1px 5px; margin-right: 6px;
+}
+.next-actions[data-locked="true"] [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+.next-btns .pn-label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.04em; }
+.next-btns .pn-title { display: block; font-family: var(--serif); font-size: 0.92rem; font-weight: 700; }

@@ -31,7 +31,7 @@
   <div class="masthead-top"><span>미국판 GenRank.com · AI 답변 원문</span><span>2026년 12월 에디션 · 2026-11-29 회차</span></div>
   <a class="masthead-name" href="../../index.html">THEY SAID</a>
   <p class="masthead-sub">미국 AI가 진짜 쓴 영어 문장으로, 하루 3분 영어 듣기</p>
-  <nav aria-label="주요 메뉴"><ul class="nav-list"><li><a href="../../index.html">오늘의 3문제</a></li><li><a href="../../library/index.html" aria-current="page">전체 60문제</a></li><li><a href="../../w/2026-12/index.html">12월 에디션</a></li><li><a href="../../about/index.html">안내</a></li></ul></nav>
+  <nav aria-label="주요 메뉴"><ul class="nav-list"><li><a href="../../index.html">오늘의 3문제</a></li><li><a href="../../library/index.html" aria-current="page">전체 60문제</a></li><li><a href="../../predict/index.html">1위 예측 게임</a></li><li><a href="../../w/2026-12/index.html">12월 에디션</a></li><li><a href="../../about/index.html">안내</a></li></ul></nav>
   <p class="edition-strip"><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> · 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간) · 한국판 2026-12-20 주간</p>
 </header>
 <main id="main" class="wrap">
@@ -90,39 +90,40 @@
   </div>
 </section>
 
-<section class="next-actions" id="next-actions" aria-labelledby="next-h" hidden>
-  <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동</span></div>
+<section class="next-actions" id="next-actions" aria-labelledby="next-h" data-locked="true">
+  <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동 4가지</span></div>
+  <p class="na-lock" id="na-lock"><span class="lock-badge">미리보기 · 잠금</span> 정답을 고르기 전에도 이 문제에서 이어지는 4가지를 미리 보여 드립니다. <strong>빈칸 보기에서 정답을 고르면 아래 버튼이 바로 켜집니다.</strong></p>
   <ol class="next-list">
     <li class="next-item">
       <span class="next-no">01</span>
       <div class="next-body">
-        <button class="btn btn-primary" id="na-bookmark" type="button" aria-pressed="false">이 문제 복습함에 담기</button>
+        <button class="btn btn-primary" id="na-bookmark" type="button" aria-pressed="false" aria-disabled="true">이 문제 복습함에 담기</button>
         <p class="small">오늘 틀린 문장과 함께 이 기기에 저장됩니다(로그인 없음). <a href="../../index.html#review-h">복습함 열기 →</a></p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">02</span>
       <div class="next-body">
-        <button class="btn" id="na-compare" type="button">한·미 AI 1위 바로 비교 ↓</button>
+        <button class="btn" id="na-compare" type="button" aria-disabled="true">한·미 AI 1위 바로 비교 ↓</button>
         <p class="small"><a href="https://www.genrank.com/en-us/c/software-lifestyle-translation" target="_blank" rel="noopener">GenRank.com 미국판 카테고리</a> · <a href="https://www.genrank.com/ko-kr/c/software-lifestyle-translation" target="_blank" rel="noopener">한국판 카테고리</a></p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">03</span>
       <div class="next-body">
-        <div class="next-btns"><a class="btn" href="../../q/translation-apps/index.html"><span><span class="pn-label">같은 주제 다음 문제 →</span><span class="pn-title">What are the best translation apps?</span></span></a><a class="btn btn-quiet" href="../../library/index.html?level=A2">약점 난이도(A2) 연습 →</a></div>
+        <div class="next-btns"><a class="btn" aria-disabled="true" href="../../q/translation-apps/index.html"><span><span class="pn-label">같은 주제 다음 문제 →</span><span class="pn-title">What are the best translation apps?</span></span></a><a class="btn btn-quiet" aria-disabled="true" href="../../library/index.html?level=A2">약점 난이도(A2) 연습 →</a></div>
         <p class="small">같은 주제의 다음 문제로 이어서 풀거나, 이 난이도 문제만 모아 연습합니다.</p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">04</span>
       <div class="next-body">
-        <button class="btn" id="na-copy-card" type="button">표현 카드 복사</button>
+        <button class="btn" id="na-copy-card" type="button" aria-disabled="true">표현 카드 복사</button>
         <p class="small">정답 문장·표현·출처(GenRank.com)를 한 번에 복사합니다.</p>
       </div>
     </li>
   </ol>
-  <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">위 버튼을 누르면 결과를 여기에 알려 드립니다.</p>
+  <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">정답을 고르면 위 4가지 버튼이 켜지고, 누른 결과를 여기에 알려 드립니다.</p>
   <p class="tiny">다음 행동은 모두 이 기기에서 바로 이어집니다. 원문은 <a href="https://www.genrank.com/en-us/q/translation-apps-travel" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>에서 확인할 수 있습니다.</p>
 </section>
 
@@ -166,7 +167,7 @@
 </article>
 </main>
 <footer class="site-footer wrap">
-  <ul class="footer-nav"><li><a href="../../index.html">오늘의 3문제</a></li><li><a href="../../library/index.html">전체 60문제</a></li><li><a href="../../w/2026-12/index.html">12월 에디션</a></li><li><a href="../../about/index.html">자료와 방법</a></li><li><a href="../../offline/index.html">자료를 받지 못했을 때</a></li></ul>
+  <ul class="footer-nav"><li><a href="../../index.html">오늘의 3문제</a></li><li><a href="../../library/index.html">전체 60문제</a></li><li><a href="../../predict/index.html">1위 예측 게임</a></li><li><a href="../../w/2026-12/index.html">12월 에디션</a></li><li><a href="../../about/index.html">자료와 방법</a></li><li><a href="../../offline/index.html">자료를 받지 못했을 때</a></li></ul>
   <p><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 한국판 2026-12-20 주간 순위를 사용했습니다. 답변은 AI가 생성한 원문이며 GenRank.com의 의견이나 품질·판매 순위가 아닙니다. <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">미국판 사이트</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 사이트</a></p>
   <p>They said는 GenRank.com과 별개의 학습 도구이며 GenRank.com의 보증이나 제휴를 받지 않습니다. 제작 보조에 AI 도구를 사용했습니다. · 개인정보 수집·로그인·광고 없음</p>
 </footer>

@@ -688,6 +688,7 @@
       var naEl = document.getElementById('next-actions');
       if (naEl) {
         naEl.hidden = false;
+        unlockNextActions();
         syncBookmarkBtn();
       }
       var resultPlay = document.getElementById('result-play');
@@ -753,6 +754,27 @@
       });
     });
     syncBookmarkBtn();
+
+    /* 정답 전에는 '바로 해 보기'가 미리보기(잠금) 상태 — 정답을 고르면 바로 켜진다 */
+    function unlockNextActions() {
+      var na = document.getElementById('next-actions');
+      if (!na || na.getAttribute('data-locked') === 'false') return;
+      na.setAttribute('data-locked', 'false');
+      var lockNote = document.getElementById('na-lock');
+      if (lockNote) lockNote.hidden = true;
+      var ctl = na.querySelectorAll('[aria-disabled="true"]');
+      for (var ui = 0; ui < ctl.length; ui++) ctl[ui].setAttribute('aria-disabled', 'false');
+    }
+    (function lockNextActions() {
+      var na = document.getElementById('next-actions');
+      if (!na) return;
+      na.addEventListener('click', function (ev) {
+        if (na.getAttribute('data-locked') !== 'true') return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (naStatus) naStatus.textContent = '아직 잠겨 있습니다. 빈칸 보기에서 정답을 고르면 이 버튼이 바로 켜집니다.';
+      }, true);
+    })();
 
     if (playBtn) playBtn.addEventListener('click', function () {
       if (playBtn.getAttribute('aria-pressed') === 'true') { stopAudio(); setStatus('멈췄습니다.'); }
@@ -912,11 +934,66 @@
     });
   }
 
+  /* ═════════════════ 30초 예측 게임 (누가 1위라 말했을까?) ═════════════════ */
+  function initPredict() {
+    var main = document.getElementById('main');
+    if (!main) return;
+    var stages = main.querySelectorAll('.pg-stage');
+    var scoreEl = document.getElementById('pg-score');
+    var finalEl = document.getElementById('pg-final');
+    var completeEl = document.getElementById('pg-complete');
+    var total = stages.length;
+    var correct = 0, done = 0;
+
+    function updateScore() {
+      var txt = '맞힌 예측 ' + correct + ' / ' + total;
+      if (scoreEl) scoreEl.textContent = done === total ? txt + ' — 게임 끝!' : txt + ' · 남은 예측 ' + (total - done);
+      if (finalEl) finalEl.textContent = txt;
+      if (completeEl) completeEl.hidden = !(total > 0 && done === total);
+    }
+
+    for (var s = 0; s < stages.length; s++) {
+      (function (stage) {
+        var answer = stage.getAttribute('data-answer') || '';
+        var opts = stage.querySelectorAll('.pg-opt');
+        var status = stage.querySelector('.pg-status');
+        var reveal = stage.querySelector('.pg-reveal');
+        var summary = reveal ? reveal.querySelector('summary') : null;
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].addEventListener('click', function () {
+            if (stage.getAttribute('data-done') === 'true') return;
+            stage.setAttribute('data-done', 'true');
+            var picked = (this.querySelector('.pg-opt-text') || this).textContent.trim();
+            var right = picked === answer;
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              var nm = (opts[k].querySelector('.pg-opt-text') || opts[k]).textContent.trim();
+              if (nm === answer) opts[k].classList.add('is-correct');
+            }
+            if (!right) this.classList.add('is-wrong');
+            this.setAttribute('aria-pressed', 'true');
+            if (reveal) reveal.open = true;
+            if (summary) summary.textContent = summary.textContent.replace('(예측 후 열기)', '(정답 공개됨)');
+            if (status) {
+              status.textContent = right ? '정답입니다! ' + answer : '아쉽습니다 — 정답은 ' + answer;
+              status.classList.toggle('is-wrong', !right);
+            }
+            done++;
+            if (right) correct++;
+            updateScore();
+          });
+        }
+      })(stages[s]);
+    }
+    updateScore();
+  }
+
   initSystemBanners();
   try {
     if (page === 'home') initHome();
     if (page === 'question') initQuestion();
     if (page === 'library') initLibrary();
+    if (page === 'predict') initPredict();
     if (page === 'states') initStates();
   } catch (err) {
     showBanner('error-banner', true);

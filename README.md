@@ -3,13 +3,75 @@
 > **아침 지하철 8시, 미국 AI가 진짜 쓴 영어 문장으로 3분 듣기.**
 > 미국판 GenRank.com **2026년 12월 에디션(2026-11-29 회차 · 월간)**의 AI 답변 원문(`response_text`)에서 2~4문장을 그대로 발췌해, 듣고 → 빈칸 채우기 → 뜻 확인 → 같은 카테고리의 한국판 1위 비교 코다(2026-12-20 주간)로 이어지는 정적 SSG 학습 사이트입니다.
 
-- 상태: **공개 배포 중** — 라이브 <https://dudgy0204-cyber.github.io/they-said/> · GitHub <https://github.com/dudgy0204-cyber/they-said> (정적 HTML 96쪽 · GitHub Pages · GitHub Actions 배포 + 스포일러 감사 게이트 통과 후 배포).
+- 상태: **공개 배포 중** — 라이브 <https://dudgy0204-cyber.github.io/they-said/> · GitHub <https://github.com/dudgy0204-cyber/they-said> (정적 HTML 97쪽 · GitHub Pages · GitHub Actions 배포 + 스포일러 감사 게이트 통과 후 배포 · 주간 자동 갱신 워크플로).
 - 참가 번호 `0796` · **GenRank.com 개발·영상 공모전 2027** 개발 트랙 출품작「They said」.
 - 화면 미리보기: `docs/view-home-390.png`, `docs/view-question-390.png`, `docs/view-question-answered-390.png`
 
 | 홈 (390px) | 문제 풀이 전 (390px) | 정답 공개 후 (390px) |
 |---|---|---|
 | ![home](docs/view-home-390.png) | ![question](docs/view-question-390.png) | ![answered](docs/view-question-answered-390.png) |
+
+---
+
+## 호출하는 GenRank API 경로 (한눈에 · 코드가 실제로 부르는 URL만)
+
+Base URL `https://www.genrank.com/api/v2` · 전부 `GET` · 인증 `Authorization: Bearer $GENRANK_API_KEY` (환경변수로만)
+
+| # | 라우트 | 파라미터 | 호출 | 무엇에 썼나 | 부르는 코드 |
+|---|---|---|---:|---|---|
+| 1 | `GET /categories` | `language=en` · `ko`, `limit=1000` | 캐시 없을 때 2회(자동 갱신) | 카테고리 622개 key·이름 확인 (`categories_en.json` · `categories_ko.json`) | `scripts/fetch_genrank.py phase1` |
+| 2 | `GET /categories/{key}/rankings` | `language=en`, `week=2026-11-29`, `limit=5` | 30 | 미국판 1~5위 → 코다·카테고리 페이지·발견 카드 | `scripts/fetch_genrank.py phase1` |
+| 3 | `GET /categories/{key}/questions` | `language=en`, `limit=5` | 30 | 질문 slug·문장 목록 → 60문제 선정 | `scripts/fetch_genrank.py phase1` |
+| 4 | `GET /categories/{key}/rankings` | `language=ko`, `week=2026-12-20`, `limit=3` | 30 | 한국판 1~3위 → **코다**·예측 게임 | `scripts/fetch_genrank.py phase1` |
+| 5 | `GET /questions/results` | `language=en`, `slugs=…` (50 + 10) | 요청 2 · **질문 60건 차감** | 60질문 × AI 6곳 `response_text` · `entities` · `citations` · `week_start` | `scripts/fetch_genrank.py phase2` |
+| 6 | `GET /runs` | `language=en` · `ko` | 2 (자동 갱신 회차 확인) | 회차 상태·방법론 버전·최신 `completed` 회차 확인 | `scripts/fetch_genrank.py weeks` |
+
+- **런타임 API 호출 0 · API 키 0** — 위 호출은 전부 빌드 타임(`scripts/fetch_genrank.py`)뿐이고, `dist/`는 정적 HTML/CSS/JS/PNG/XML입니다.
+- 키는 `GENRANK_API_KEY` 환경변수에서만 읽습니다. 저장소 전체 API 키 접두사 검사(`scripts/audit_spoiler.py`) **0건**, `dist/`에도 키·토큰 값 0건.
+- 이번 에디션 수집 실측(2026-12-26): **151건** 사용(초기 확인 1 + 1~4번 90 + `/questions/results` 질문 60건) → 잔여 825 / 1,000 · 이번 달 9,891 / 10,000.
+
+### 데이터 갱신 명령 (스크립트 위치 `scripts/`)
+
+```bash
+cd work/they-said-app
+export GENRANK_API_KEY="…"                                # vault 명명 비밀값 GENRANK_API_KEY — 파일·로그에 쓰지 않음
+python3 scripts/fetch_genrank.py weeks                    # (자동 갱신) GET /runs → 최신 completed 회차 확인
+python3 scripts/fetch_genrank.py phase1                   # 30개 카테고리 en 순위·en 질문 목록·ko 순위 (90요청)
+python3 scripts/fetch_genrank.py phase2                   # 60질문 /questions/results?language=en (2요청 · 60건 차감)
+python3 scripts/derive_dataset.py                         # 원본 JSON → data/they-said/dataset.json
+python3 scripts/build.py                                  # 정적 SSG → dist/ (HTML 97쪽 · OG PNG)
+python3 scripts/audit_spoiler.py --label after --out docs/spoiler-audit.json   # 스포일러 전수 감사
+python3 scripts/audit_gate.py docs/spoiler-audit.json     # 배포 게이트 (CI 와 같은 검사)
+```
+
+### 주간 자동 갱신 — [`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml)
+
+| 항목 | 내용 |
+|---|---|
+| 언제 | `schedule: cron "0 3 * * 1"` = **매주 월요일 03:00 UTC (월요일 12:00 KST)** + `workflow_dispatch` 수동 실행 |
+| 왜 월요일인가 | GenRank API 한도는 **일요일 KST 에 10/분 · 100/일**(기본값)로 내려갑니다. 회차 전체 수집은 약 151건이 필요해 일요일 하루 한도(100)로는 부족하고, 새 한국판 주간 회차(일요일 00:00 KST 시작)도 일요일 밤~월요일에 `completed`가 됩니다. 그래서 월요일 12:00 KST에 돌립니다. |
+| 키가 있을 때(`secrets.GENRANK_API_KEY`) | `GET /runs` 로 최신 `completed` 회차 확인 → **새 회차일 때만** `fetch_genrank.py phase1·phase2` → `derive_dataset.py` → `build.py` → **스포일러·키 감사 게이트(`audit_gate.py`)** → 커밋·push → GitHub Pages 배포 |
+| 새 회차가 없을 때 | "변경 없음" 안내만 남기고 정상 종료 (재빌드·커밋 없음) |
+| 한도가 부족할 때 | `weeks.json` 의 남은 일·월 한도가 160 미만이면 받지 않고 정상 종료 — 기존 자료 유지 + `::notice` 안내 (예: 12월 말 월 한도 잔여 109) |
+| 키가 없을 때 | **실패하지 않음** — API 호출·재빌드·커밋 없이 기존 커밋 자료를 유지하고 `::notice` 안내 로그만 남김 |
+| 평문 키 | 0건 — `${{ secrets.GENRANK_API_KEY }}` 는 `env:` 로만 넘기고 출력·파일·커밋에 쓰지 않음 |
+
+---
+
+## v3 업데이트 (2026-12-26 · v2 재심사 57.3/80 → 남은 감점 5항목 저격)
+
+v2 심사위원 6명이 남긴 감점 평을 실측 데이터로 정면 반영했습니다. (v1 47.3 → v2 57.3 → v3 재제출)
+
+| 감점 항목 | v3에서 바꾼 것 | 보는 곳 |
+|---|---|---|
+| **안정성** (+1 · 6명 중 4명) "README에서 호출하는 API 경로를 확인할 수 없습니다" | **호출하는 GenRank API 경로 표를 이 README 맨 위로 이동** — 코드가 실제로 부르는 URL 6개만, 부르는 스크립트(`scripts/fetch_genrank.py phase1/phase2/weeks`)·갱신 명령·자동 갱신 링크까지 한 표에 | 이 README 맨 위 |
+| **GenRank.com 연결** (+2 · 0/2) "새 측정 주가 나오면 다시 가져오는 갱신 방법은 확인되지 않습니다" | **주간 자동 갱신 워크플로** `.github/workflows/refresh-data.yml` — 월요일 03:00 UTC(12:00 KST) + 수동 실행, `secrets.GENRANK_API_KEY`가 있을 때만 `/runs` 확인 → fetch → derive → build → 감사 게이트 → 커밋 → 배포, 없으면 기존 자료 유지 + 안내 로그. 게이트는 `scripts/audit_gate.py` 로 `pages.yml` 과 공용 | `.github/workflows/refresh-data.yml` |
+| **핵심 기능** (+2.5 · 2.5/5) "실제 문제 화면에서 이어지는 행동은 확인되지 않습니다" | **`바로 해 보기` 4가지(복습함 저장 · 한·미 1위 비교 · 같은 주제/난이도 이어풀기 · 표현 카드+출처 복사)를 정답 전에도 정적 HTML에 미리보기로 노출** — 잠금 배지(`#na-lock`) + `aria-disabled="true"`, 빈칸 보기에서 정답을 고르면 즉시 켜짐(`assets/app.js::unlockNextActions`) | `dist/q/<slug>/index.html#next-actions` |
+| **데이터의 새 쓰임** (+4.2 · 0.8/5) "발견 카드 5개는 집계 수준" | 단순 집계 5개 → **미국 AI vs 한국 AI 대조·예측형 발견 5개**(전부 `scripts/discoveries.py` 코드 계산값): ① 30개 주제 중 1위가 같은 주제는 1개(29개 주제 1위 교체 · 한국판 1위가 미국판 5위 안에 드는 주제 4개) ② 똑같은 영문 이름 10곳 중 5곳이 한국판에서 더 높음(SmartThings 미국판 5위 → 한국판 1위) ③ 모델별 답변 길이 Gemini 3.5 Flash-Lite 56.4단어 vs Microsoft Copilot 42.6단어(1.3배) ④ 한·미가 1위로 같은 곳을 꼽은 유일한 주제는 항공사(2위까지 같음) ⑤ `shopping.google.com` 42회는 전부 Google 2개 모델 몫, 나머지 4개 모델 0회 | `dist/index.html#facts` · `dist/about/index.html` |
+| **독창성** (+4.2 · 0.8/5) "영어 듣기 퀴즈 형식이라 새롭지 않음" | **30초 예측 게임 「누가 1위라 말했을까?」** — 같은 주제에서 미국 AI와 한국 AI가 1위로 꼽은 이름을 4지선다로 6번(3개 주제 × 2단: 미국판 → 한국판) 예측. 정답·순위는 접힌 상자(`details.pg-reveal`, 기본 접힘)에 있고 보기를 고르면 열림. 문제 60개의 정답 이름과 겹치지 않는 주제 3개(선케어 · 스낵 · 수면 용품)만 사용 → **스포일러 0** | `dist/predict/index.html` · 홈 상단 `#predict` · 내비 `1위 예측 게임` |
+
+- v3 빌드: `python3 scripts/discoveries.py` → `python3 scripts/build.py` → `python3 scripts/audit_spoiler.py --out docs/spoiler-audit.json` → `LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/measure.py` → `LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/verify_v3.py`
+- v3 검증: 스포일러 감사 — 문제 60쪽 3중 누출 0/60 · 코다·AI 6곳 발췌 접힘 60/60 · **예측 게임 `details.pg-reveal` 6/6 접힘 · 문제 정답 누출 0** · 키 접두사 0 (`docs/spoiler-audit.json`) · `docs/v3-verify.json` · `docs/mobile-measure.json` (320/360/390/430/1280px 넘침 0px · 콘솔 오류 0)
 
 ---
 
@@ -106,7 +168,7 @@ work/they-said-app/
 ├─ scripts/
 │  ├─ fetch_genrank.py           # GenRank API v2 캐시 수집 (키는 env에서만)
 │  ├─ derive_dataset.py          # 원문 클리닝·규칙 기반 2~4문장 발췌·퀴즈·코다·뜻풀이
-│  ├─ build.py                   # SSG: 96 HTML · sitemap.xml · robots.txt · OG PNG
+│  ├─ build.py                   # SSG: 97 HTML · sitemap.xml · robots.txt · OG PNG
 │  ├─ audit_spoiler.py           # 스포일러 전수 감사 (빈칸 밖 정답 0 · clips-spoiler 접힘 · 키 접두사 0)
 │  └─ measure.py                 # Playwright 실측(320/360/390/430/1280) · 상호작용 · 스크린샷
 ├─ data/they-said/               # 파생 JSON (dataset · meta · categories · questions)
@@ -116,7 +178,7 @@ work/they-said-app/
 │  ├─ clip-report.md             # 60문제 대표 발췌 품질 검수용 리포트
 │  ├─ screen-*.png               # 전폭(full-page) 캡처 11장
 │  └─ view-*.png                 # 뷰포트 캡처 9장 (README 삽입용 · coffee 수정 전/후 2장 포함)
-└─ dist/                         # 빌드 산출물 (정적 HTML 96쪽 + assets + data 사본)
+└─ dist/                         # 빌드 산출물 (정적 HTML 97쪽 + assets + data 사본)
    ├─ index.html                 # 홈: 오늘의 3문제 · 난이도/주제 · 복습 · 주제 30개
    ├─ q/<slug>/index.html  ×60   # 문제 페이지 (대본·빈칸·퀴즈·뜻·코다·6곳 발췌·이전/다음)
    ├─ c/<key>/index.html   ×30   # 카테고리 페이지 (미국판 5위 · 한국판 3위 · 질문 2개)
@@ -124,26 +186,21 @@ work/they-said-app/
    ├─ w/2026-12/index.html       # 2026년 12월 에디션 기록
    ├─ about/index.html           # 소개·방법·자체 계산 표시·AI 도구 고지
    ├─ offline/index.html         # 자료 상태 안내 (API 오류·빈 결과·느린 응답·음성 미지원)
-   ├─ 404.html · robots.txt · sitemap.xml (95 URL)
+   ├─ predict/index.html         # 30초 예측 게임 「누가 1위라 말했을까?」 (3주제 × 2단 · 정답은 details)
+   ├─ 404.html · robots.txt · sitemap.xml (96 URL)
    └─ assets/ (style.css · app.js · og/ ×91)
 ```
 
 ---
 
-## ③ 사용한 API 경로 목록 (GenRank API v2)
+## ③ API 경로 상세 기록 (v1 → v3)
 
-| # | 라우트 | 파라미터 | 호출 | 무엇에 썼나 |
-|---|---|---|---:|---|
-| 1 | `GET /categories` | `language=en` · `ko`, `limit=1000` | 0 (기존 캐시 재사용) | 카테고리 622개 key·이름 확인 (`categories_en.json` · `categories_ko.json`) |
-| 2 | `GET /categories/{key}/rankings` | `language=en`, `week=2026-11-29`, `limit=5` | 30 | 카테고리 미국판 1~5위 → 코다·카테고리 페이지 |
-| 3 | `GET /categories/{key}/questions` | `language=en`, `limit=5` | 30 | 질문 slug·문장 목록 → 60개 선정 |
-| 4 | `GET /categories/{key}/rankings` | `language=ko`, `week=2026-12-20`, `limit=3` | 30 | 한국판 1~3위 → **코다** |
-| 5 | `GET /questions/results` | `language=en`, `slugs=…` (50 + 10) | 2 요청 · **질문 60건 차감** | 60질문 × 6모델 `response_text` · `entities` · `citations` · `week_start` |
-| — | `GET /runs` (캐시) | `language=en` · `ko` | 0 (기존 캐시) | 회차 상태·방법론 버전 표기 |
+호출하는 API 경로 표는 **README 맨 위 「호출하는 GenRank API 경로」로 옮겼습니다** (v3 · 안정성 지적 반영). 아래는 남은 보충 기록입니다.
 
-- 오늘 한도: **151건 사용** (위 90요청 + 60질문 + 초기 헤더 확인 1건) → **잔여 825 / 1,000** · 이번 달 9,891 / 10,000.
-- API 키는 `GENRANK_API_KEY` 환경변수에서만 읽습니다. 저장소 전체에서 API 키 접두사 문자열 grep 결과 **0건**, `dist/` 어디에도 키·토큰 값이 없습니다(환경변수 키 원문 대조 0건).
-- 응답 데이터는 `downloads/genrank-2027/data/they-said/` 에 원본 그대로 캐시했고, 공개 산출물(`dist/data/they-said.json`)에는 학습에 쓰는 필드만 들어 있습니다(자체 발췌 점수 등 내부 값 제외).
+- 이번 에디션 수집 실측: **151건 사용** (1~4번 90요청 + `/questions/results` 질문 60건 + 초기 헤더 확인 1건) → **잔여 825 / 1,000** · 이번 달 9,891 / 10,000 (2026-12-26).
+- 자동 갱신(`refresh-data.yml`) 1회의 최대 사용량: `/runs` 2 + `/categories` 2(캐시 없을 때) + phase1 90 + `/questions/results` 2요청(질문 60건 차감) = 약 154건 → 회차 전체 재수집은 월~토에만 돌립니다(일요일 KST는 10/분·100/일).
+- API 키는 `GENRANK_API_KEY` 환경변수에서만 읽습니다. 저장소 전체에서 API 키 접두사 문자열 grep 결과 **0건**, `dist/` 어디에도 키·토큰 값이 없습니다.
+- 응답 데이터는 `downloads/genrank-2027/data/they-said/` 에 원본 그대로 캐시했고(GitHub Actions 체크아웃에서는 `.cache/genrank/they-said/`, `.gitignore` 처리), 공개 산출물(`dist/data/they-said.json`)에는 학습에 쓰는 필드만 들어 있습니다(자체 발췌 점수 등 내부 값 제외).
 - 이용약관 §3 준수: **지수 전체 재판매·복제가 아니라 2~4문장 학습용 인용 + 원문 링크 + 측정 주 표기** 구조입니다. 화면 곳곳과 모든 데이터 줄에 `출처: GenRank.com` 이 있습니다.
 
 ---
@@ -157,7 +214,7 @@ work/they-said-app/
 | **사용자와 문제** 10 | 홈 히어로 한 줄 + **`오늘의 3문제 듣기`** 버튼 (설명 없이 바로 재생) · 문제 페이지 `듣기 (0:21)` · `0.8×/1.0×` · `스크립트 가리기` | `assets/app.js::initHome` (`playAllFrom`), `initQuestion::playFeatured` — 날짜별 3문제로 다시 찾아올 이유, 오늘 푼 문제·복습 저장 |
 | **핵심 기능** 10 | 문제 페이지: 듣기 → 보기 3개 → 정답/오답 · 빈칸 채움 · `정답 문장 다시 듣기` · `이 발췌의 표현`(뜻) · `한국판 1위 비교 코다` · 이전/다음 문제. 홈: `다음 3문제 열기` · `오늘의 3문제 복사` · `복습 목록 복사` · 전체 60문제 검색 | `app.js::revealAnswer`(빈칸 `filled`, `ts:wrong` 저장, `ts:solved`), `glossary_for`(표현 사전), `initLibrary`, `copyText` |
 | **디자인과 만듦새** 10 | `docs/view-home-390.png` · `view-question-390.png` · `view-question-answered-390.png` · `docs/screen-*.png` · `docs/mobile-measure.md` | `assets/style.css`: 종이 `#F4EFE3` · 먹 `#17150F` · 붉은 편집점 `#B23A2A` · 형광펜 `#F6E6A4`/`#F1C84B` · 세리프 제목 + 산세리프 본문, 괘선·행 번호 대본, 카드·그라데이션·그림자·이모지·빈말 0건 |
-| **검색 노출** 10 | `dist/index.html` · `q/<slug>/index.html` ×60 · `c/<key>/index.html` ×30 · `sitemap.xml`(95 URL) · `robots.txt`(Allow) | 96쪽 모두 고유 `<title>`·`<meta name="description">`(중복 0)·`og:title`·`og:description`·`og:image`·`canonical`·JSON-LD. 첫 HTML에 본문·`<style>` 핵심 CSS 인라인 + `assets/style.css` 로드. JS 꺼짐 측정: `nojs_h1`·`nojs_script_lines=2`·`nojs_clip_rows=5`·`nojs_coda_links=14`·`nojs_has_source=True` (`docs/mobile-measure.json`) |
+| **검색 노출** 10 | `dist/index.html` · `q/<slug>/index.html` ×60 · `c/<key>/index.html` ×30 · `sitemap.xml`(96 URL) · `robots.txt`(Allow) | 97쪽 모두 고유 `<title>`·`<meta name="description">`(중복 0)·`og:title`·`og:description`·`og:image`·`canonical`·JSON-LD. 첫 HTML에 본문·`<style>` 핵심 CSS 인라인 + `assets/style.css` 로드. JS 꺼짐 측정: `nojs_h1`·`nojs_script_lines=2`·`nojs_clip_rows=5`·`nojs_coda_links=14`·`nojs_has_source=True` (`docs/mobile-measure.json`) |
 | **GenRank.com 연결** 10 | 모든 문제 페이지의 **발췌 줄마다**(6곳 각각) `출처: GenRank.com 질문 원문` 링크 + `측정 주: 2026-11-29 회차 (12월 월간 에디션)` · 코다의 각 순위 줄마다 브랜드 페이지 링크 + 측정 주 · 카테고리 페이지 순위 줄마다 링크 + 측정 주 | `scripts/build.py::rank_rows` · `build_question`(clip-source) · 카테고리 페이지 · 화면 머리글·바닥글 `출처: GenRank.com`. 링크는 카드가 아닌 **자료 줄**에 배치. 회차 갱신: `fetch_genrank.py` → `derive_dataset.py` → `build.py` 재실행(주별 JSON 고정) |
 | **안정성** 10 | `offline/index.html`(API 오류 503 · 빈 결과 · 느린 응답 · 음성 미지원), `404.html`, 각 문제 페이지의 음성 오류 상태 문구 | 키 env만(저장소 내 키 접두사 검색 0건), `app.js::store` localStorage 차단 시 메모리 폴백, `speech` 미지원·`onError` 시 대본 복원+안내, 빈 필터 결과 시 전체 pool 폴백. README 이 문서 |
 | **확산: 써 본 사람** 10 | (아직 없음) GitHub 공개 저장소·스타·포크 | 공개 저장소 <https://github.com/dudgy0204-cyber/they-said> · GitHub Pages <https://dudgy0204-cyber.github.io/they-said/> 배포 완료 (스타·포크는 아직 0) |
@@ -246,7 +303,7 @@ work/they-said-app/
 1. **오디오는 헤드리스 측정 환경에서 소리까지 검증하지 못했습니다.** Chromium headless에는 영어 음성 엔진이 없어(`speechSynthesis.getVoices()` = `[]`) 모든 발화가 `synthesis-failed` 로 끝납니다. 확인한 것: Web Speech API 호출 경로, [듣기] 시 대본 가리기·버튼 상태 전환, 실패 시 대본 복원+안내 문구, 콘솔 예외 0건. 확인하지 못한 것: 실제 영어 발음·속도 0.8×/1.0× 청감, iOS Safari·Android Chrome·데스크톱 Chrome에서의 목소리 품질. → 실기기 확인 1회 필요(아이폰 Safari 권장).
 2. **발췌 커버리지**: 60질문 × 6모델 = 360개 답변 중 **284편**만 발췌했습니다. 91개 답변이 마크다운 표 위주라 2~4문장 산문 발췌가 어려워 빠졌고, 일부 답변은 산문 구간만 폴백으로 발췌했습니다. 빠진 곳은 문제 페이지에 `N편 / 6곳` 으로 표시됩니다.
 3. **퀴즈 정답 정의**: 정답은 "이 발췌에서 AI가 가장 먼저 언급한 이름"입니다. 응답의 `entities` 1번과 표기가 조금 다른 경우(예: `Apple AirPods Pro 3` ↔ 본문 `Apple AirPods Pro`)가 있고, 보기 문구는 괄호 수식어를 뺀 표시 이름입니다(`scripts/derive_dataset.py::display_name`). 60문제 전수 자동 검증(정답∈보기·보기 3개·정답 문자 분포) 통과.
-4. **새 회차 갱신은 수동 실행**입니다. `fetch_genrank.py` → `derive_dataset.py` → `build.py`. 자동 스케줄(GitHub Actions 등)은 저장소 생성 후 붙여야 합니다. **일요일(KST)은 한도가 10/분·100/일이므로 갱신 작업을 월~토에 둡니다.**
+4. **자동 갱신(`.github/workflows/refresh-data.yml`)은 아직 실제 키로 한 번도 돌려 보지 못했습니다.** 2026-12-26 기준 이번 달 한도가 9,891 / 10,000(잔여 109)이라 새 회차 전체 수집(약 151건)을 이번 달에 실행할 수 없었습니다. 확인한 것: 워크플로 YAML 문법, 키가 없을 때의 안전 종료 경로(API 호출·재빌드·커밋 없음), `fetch_genrank.py weeks` 의 `/runs` 응답 형식(캐시 `runs_en.json` · `runs_ko.json` 과 동일), 로컬 `derive_dataset.py` 재실행이 기존 dataset 과 동일함(빌드 97쪽 동일). 확인하지 못한 것: 실제 새 회차를 받아 커밋·배포까지 이어지는 경로 — 2026-12-28(월) 12:00 KST 첫 정기 실행 또는 `workflow_dispatch` 로 확인합니다. **일요일(KST)은 한도가 10/분·100/일이므로 갱신 작업을 월요일 12:00 KST에 둡니다.**
 5. **`SITE_URL` 기본값**은 GitHub Pages 서브패스 `https://dudgy0204-cyber.github.io/they-said` 입니다. 다른 도메인(예: Vercel)에 올릴 때는 `SITE_URL=… python3 scripts/build.py` 로 다시 빌드하면 canonical·og:url·sitemap이 그 도메인으로 맞춰집니다.
 6. **디자인 폰트**는 웹폰트 없이 기기 내장 세리프(영문 `Iowan Old Style`/`Palatino`/`Georgia`, 한글 시스템 산세리프)만 사용합니다. 기기에 따라 영문 세리프 모양이 조금 다를 수 있습니다.
 7. **정답 표기와 원문 표기가 다른 13문제**: 보기 정답(예: `Nongshim Shin Black`)이 대표 발췌 원문(`Nongshim Shin Ramyun Black`)에 문자열 그대로는 없어, 빈칸을 토큰 부분 일치(`Nongshim Shin`)로 만들고 공개 시 정답 표기로 채웁니다. 이 13문제는 빈칸 밖에 정답 문자열이 0건임을 감사로 확인했지만, 같은 브랜드 토큰이 다른 문장에 다시 나오는 경우(예: `vacuum-cleaners-overall` 의 `Shark PowerDetect Cordless`)까지 토큰 단위로 가리지는 않습니다. 정답 표기를 원문 표기와 맞추는 데이터 개선이 다음 단계입니다.
@@ -254,7 +311,7 @@ work/they-said-app/
 ## 배포 완료 — 남은 확인 사항
 
 0. **배포 완료(2026-12-26)**: GitHub 공개 저장소 <https://github.com/dudgy0204-cyber/they-said> · GitHub Pages <https://dudgy0204-cyber.github.io/they-said/> (Settings → Pages → Source: GitHub Actions, `pages.yml` 이 감사 게이트 통과 후 `dist/` 를 배포). `/they-said/` 서브패스 실측: HTTP 200 · 콘솔 오류 0 · 문제 1개(coffee-brands) 빈칸 2곳 · `clips-spoiler`/`coda-spoiler` 기본 접힘 → 정답 C 클릭 시 동시 공개 확인.
-1. **자동 갱신**: 아직 없음 — 새 회차 갱신은 `fetch_genrank.py` → `derive_dataset.py` → `build.py` 수동 실행 후 push. GitHub Actions 주간 워크플로(월~토) + `GENRANK_API_KEY` Secret 등록은 보류.
+1. **자동 갱신**: `.github/workflows/refresh-data.yml` 추가(v3) — 월요일 03:00 UTC(월요일 12:00 KST) + `workflow_dispatch`. 저장소 Settings → Secrets and variables → Actions 에 **`GENRANK_API_KEY` Secret 등록만 하면** 작동합니다(미등록이면 기존 자료 유지 + 안내 로그). v2(2026-12-26) 제출 당시에는 없던 장치입니다.
 2. **공모전 제출(genrank.com)**: 배포 URL·GitHub URL·시연 영상 URL·설명 입력 및 최종 제출 — 제출 화면 확인 후 진행.
 3. **YouTube 시연 영상(30~60초)·소개 글 3곳**: 업로드·게시는 사용자 확인 후. 영상에도 `출처: GenRank.com` 과 질문 페이지 주소 표기.
 4. **실기기 음성 확인**: 아이폰 Safari에서 1문제 재생해 영어 음성이 나오는지 확인(헤드리스에서 미검증).

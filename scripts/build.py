@@ -60,6 +60,32 @@ def canon(path):
     return f"{SITE_URL}/{path}"
 
 
+# ───────────────────────── 회차 표기 치환 (자동 갱신으로 새 회차를 빌드할 때) ─────────────────────────
+RELABEL_SUBS = []
+
+
+def install_relabel(meta):
+    """data/they-said/meta.json 의 회차·에디션 값이 현재 에디션(2026-11-29 / 2026-12-20)과 다르면
+    화면 문구의 회차 날짜·에디션 이름을 그 값으로 바꾼다. 같으면 아무것도 바꾸지 않는다."""
+    RELABEL_SUBS.clear()
+    en, ko = meta.get("en_week"), meta.get("ko_week")
+    tag, ed = meta.get("en_edition_tag"), meta.get("edition")
+    if en and en != "2026-11-29":
+        RELABEL_SUBS.append(("2026-11-29", en))
+    if ko and ko != "2026-12-20":
+        RELABEL_SUBS.append(("2026-12-20", ko))
+    if tag and tag != "12월 월간 에디션":
+        RELABEL_SUBS.append(("12월 월간 에디션", tag))
+    if ed and ed != "2026년 12월 에디션":
+        RELABEL_SUBS.append(("2026년 12월 에디션", ed))
+
+
+def relabel(doc):
+    for a, b in RELABEL_SUBS:
+        doc = doc.replace(a, b)
+    return doc
+
+
 # ───────────────────────── 오늘의 3문제 (결정적 회전) ─────────────────────────
 
 def fnv1a(s: str) -> int:
@@ -184,6 +210,7 @@ def find_answer_line(sentences, answer: str):
 NAV = [
     ("home", "index.html", "오늘의 3문제"),
     ("library", "library/index.html", "전체 60문제"),
+    ("predict", "predict/index.html", "1위 예측 게임"),
     ("edition", "w/2026-12/index.html", "12월 에디션"),
     ("about", "about/index.html", "안내"),
 ]
@@ -250,6 +277,7 @@ def footer(depth, meta):
         '  <ul class="footer-nav">'
         f'<li><a href="{r}index.html">오늘의 3문제</a></li>'
         f'<li><a href="{r}library/index.html">전체 60문제</a></li>'
+        f'<li><a href="{r}predict/index.html">1위 예측 게임</a></li>'
         f'<li><a href="{r}w/2026-12/index.html">12월 에디션</a></li>'
         f'<li><a href="{r}about/index.html">자료와 방법</a></li>'
         f'<li><a href="{r}offline/index.html">자료를 받지 못했을 때</a></li>'
@@ -292,7 +320,7 @@ SLOW_WATCHDOG = (
 
 def page_shell(*, title, desc, path, depth, section, meta, body, og_img,
                og_type="website", extra_jsonld=None, page_id="", body_data="", extra_scripts="", extra_style=""):
-    return (
+    return relabel(
         page_head(title=title, desc=desc, path=path, depth=depth, og_img=og_img,
                   og_type=og_type, extra_jsonld=extra_jsonld, extra_style=extra_style)
         + f'<body data-page="{page_id}"{body_data}>\n'
@@ -489,6 +517,13 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
   </div>
 </section>
 
+<section class="predict-band" aria-labelledby="predict-h" id="predict">
+  <p class="kicker">30초 예측 게임 · 새 형식</p>
+  <h2 id="predict-h">누가 1위라 말했을까?</h2>
+  <p>미국 AI 6곳과 한국 AI가 같은 주제에서 1위로 꼽은 이름을 맞혀 보세요. 3개 주제 × 2단(미국판 1위 → 한국판 1위) = 6번 예측, 30초.</p>
+  <a class="btn btn-primary" href="predict/index.html" id="cta-predict">1위 예측 게임 시작 →</a>
+</section>
+
 <section aria-labelledby="vs-h" class="rule-top" id="vs">
   <div class="sec-head"><h2 id="vs-h">미국 AI vs 한국 AI — 같은 질문, 다른 1위</h2><span class="num">2026-11-29 vs 2026-12-20</span></div>
   <p class="small">같은 카테고리라도 미국판 GenRank.com 1위와 한국판 1위는 다를 때가 많습니다. 미국판과 한국판은 서로 다른 지수이며, 아래 점수는 각 에디션의 카테고리 점수입니다.</p>
@@ -498,7 +533,7 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
 
 <section aria-labelledby="facts-h" class="rule-top" id="facts">
   <div class="sec-head"><h2 id="facts-h">데이터에서 새로 찾은 사실</h2><span class="num">284편 · 60문제 실측</span></div>
-  <p class="lede">GenRank.com 2026년 12월 에디션 응답에서 They said가 직접 뽑은 284편 발췌와 30개 주제 순위를 코드로 세어 찾은 사실 5가지입니다. 추정 없이 dataset.json에서 계산했고, 각 사실마다 해당 문제와 GenRank.com 원문 링크를 붙였습니다.</p>
+  <p class="lede">GenRank.com 2026년 12월 에디션 응답에서 They said가 직접 뽑은 284편 발췌와 30개 주제 순위를 코드로 세어 찾은 <strong>미국 AI vs 한국 AI 대조·예측형 사실 5가지</strong>입니다 — 1위 교체, 순위 역전, 모델별 답변 길이, 유일한 공통 1위, 인용 출처 편중. 추정 없이 dataset.json에서 계산했고, 각 사실마다 해당 문제와 GenRank.com 원문 링크를 붙였습니다.</p>
   {facts_html}
   <p class="tiny">모든 숫자는 화면에 쓰는 것과 같은 dataset.json(미국판 2026-11-29 회차 · 한국판 2026-12-20 주간 캐시)에서 scripts/discoveries.py가 계산합니다. 출처: GenRank.com</p>
 </section>
@@ -661,46 +696,47 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
                      '<span><span class="pn-label">다음 문제 →</span>'
                      f'<span class="pn-title">{e(next_q["text"])}</span></span></a>')
 
-    # 정답 확인 직후 '바로 해 보기' — 다음 행동 4가지 (정답 문구는 JS가 채운다)
+    # '바로 해 보기' — 정답 전에는 미리보기(잠금) 상태로 정적 HTML에 보이고, 정답을 고르면 바로 켜진다.
     if sibling_q:
-        sibling_html = (f'<a class="btn" href="{r}q/{e(sibling_q["slug"])}/index.html">'
+        sibling_html = (f'<a class="btn" aria-disabled="true" href="{r}q/{e(sibling_q["slug"])}/index.html">'
                         '<span><span class="pn-label">같은 주제 다음 문제 →</span>'
                         f'<span class="pn-title">{e(sibling_q["text"])}</span></span></a>')
     else:
-        sibling_html = (f'<a class="btn" href="{r}c/{e(cat["key"])}/index.html">같은 주제 카테고리 →</a>')
-    next_actions_html = f'''<section class="next-actions" id="next-actions" aria-labelledby="next-h" hidden>
-  <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동</span></div>
+        sibling_html = (f'<a class="btn" aria-disabled="true" href="{r}c/{e(cat["key"])}/index.html">같은 주제 카테고리 →</a>')
+    next_actions_html = f'''<section class="next-actions" id="next-actions" aria-labelledby="next-h" data-locked="true">
+  <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동 4가지</span></div>
+  <p class="na-lock" id="na-lock"><span class="lock-badge">미리보기 · 잠금</span> 정답을 고르기 전에도 이 문제에서 이어지는 4가지를 미리 보여 드립니다. <strong>빈칸 보기에서 정답을 고르면 아래 버튼이 바로 켜집니다.</strong></p>
   <ol class="next-list">
     <li class="next-item">
       <span class="next-no">01</span>
       <div class="next-body">
-        <button class="btn btn-primary" id="na-bookmark" type="button" aria-pressed="false">이 문제 복습함에 담기</button>
+        <button class="btn btn-primary" id="na-bookmark" type="button" aria-pressed="false" aria-disabled="true">이 문제 복습함에 담기</button>
         <p class="small">오늘 틀린 문장과 함께 이 기기에 저장됩니다(로그인 없음). <a href="{r}index.html#review-h">복습함 열기 →</a></p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">02</span>
       <div class="next-body">
-        <button class="btn" id="na-compare" type="button">한·미 AI 1위 바로 비교 ↓</button>
+        <button class="btn" id="na-compare" type="button" aria-disabled="true">한·미 AI 1위 바로 비교 ↓</button>
         <p class="small"><a href="{e(cat["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 카테고리</a> · <a href="{e(cat["url_ko"])}" target="_blank" rel="noopener">한국판 카테고리</a></p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">03</span>
       <div class="next-body">
-        <div class="next-btns">{sibling_html}<a class="btn btn-quiet" href="{r}library/index.html?level={e(q["level"])}">약점 난이도({e(q["level"])}) 연습 →</a></div>
+        <div class="next-btns">{sibling_html}<a class="btn btn-quiet" aria-disabled="true" href="{r}library/index.html?level={e(q["level"])}">약점 난이도({e(q["level"])}) 연습 →</a></div>
         <p class="small">같은 주제의 다음 문제로 이어서 풀거나, 이 난이도 문제만 모아 연습합니다.</p>
       </div>
     </li>
     <li class="next-item">
       <span class="next-no">04</span>
       <div class="next-body">
-        <button class="btn" id="na-copy-card" type="button">표현 카드 복사</button>
+        <button class="btn" id="na-copy-card" type="button" aria-disabled="true">표현 카드 복사</button>
         <p class="small">정답 문장·표현·출처(GenRank.com)를 한 번에 복사합니다.</p>
       </div>
     </li>
   </ol>
-  <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">위 버튼을 누르면 결과를 여기에 알려 드립니다.</p>
+  <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">정답을 고르면 위 4가지 버튼이 켜지고, 누른 결과를 여기에 알려 드립니다.</p>
   <p class="tiny">다음 행동은 모두 이 기기에서 바로 이어집니다. 원문은 <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>에서 확인할 수 있습니다.</p>
 </section>
 '''
@@ -915,6 +951,121 @@ def build_category(meta, cat, qs_by_slug):
     return doc
 
 
+# ───────────────────────── 30초 예측 게임: 누가 1위라 말했을까? ─────────────────────────
+# 60개 듣기 문제의 정답 이름이 나오지 않는 주제 3개만 골라 스포일러 0 (audit_spoiler.py 가 검사한다).
+PREDICT_ROUNDS = [
+    ("products-beauty-suncare",
+     "미국 AI 6곳(미국판 2026-11-29 회차)이 '선케어·자외선 차단제'에서 1위로 꼽은 제품은?",
+     "그럼 한국 AI(한국판 2026-12-20 주간)가 같은 주제에서 1위로 꼽은 제품은?"),
+    ("products-food-snacks",
+     "미국 AI 6곳(미국판 2026-11-29 회차)이 '스낵·과자'에서 1위로 꼽은 제품은?",
+     "그럼 한국 AI(한국판 2026-12-20 주간)가 같은 주제에서 1위로 꼽은 제품은?"),
+    ("products-health-sleep",
+     "미국 AI 6곳(미국판 2026-11-29 회차)이 '수면 용품'에서 1위로 꼽은 제품은?",
+     "그럼 한국 AI(한국판 2026-12-20 주간)가 같은 주제에서 1위로 꼽은 제품은?"),
+]
+
+
+def _predict_options(cat, stage):
+    """4지선다 — 정답(1위) + 같은 주제 상위 + 반대편 1위, 결정적 순서."""
+    en = [x["name"] for x in cat["rankings_en"]]
+    ko = [x["name"] for x in cat["rankings_ko"]]
+    if stage == "us":
+        raw = en[:3] + ko[:1]
+    else:
+        raw = ko[:3] + en[:1]
+    opts = []
+    for x in raw:
+        if x and x not in opts:
+            opts.append(x)
+    return sorted(opts, key=lambda s: fnv1a("predict|" + s))
+
+
+def build_predict(meta, categories, questions):
+    depth = 1  # predict/index.html
+    r = rel(depth)
+    cat_by_key = {c["key"]: c for c in categories}
+    by_slug = {q["slug"]: q for q in questions}
+    rounds_html = []
+    n_stages = 0
+    for ri, (key, q_us, q_ko) in enumerate(PREDICT_ROUNDS, 1):
+        c = cat_by_key.get(key)
+        if not c:
+            continue
+        en_list, ko_list = c["rankings_en"], c["rankings_ko"]
+        qlist = [by_slug[s] for s in (c.get("questions") or []) if s in by_slug]
+        stages_html = []
+        for si, (stage, qtext, ranking, other, week_label) in enumerate((
+            ("us", q_us, en_list, ko_list, "미국판 2026-11-29 회차 (12월 월간 에디션)"),
+            ("ko", q_ko, ko_list, en_list, "한국판 2026-12-20 주간"),
+        ), 1):
+            opts = _predict_options(c, stage)
+            ans = ranking[0]["name"]
+            n_stages += 1
+            opt_html = "".join(
+                f'<button class="pg-opt" type="button" data-letter="{letter}"><span class="letter" aria-hidden="true">{letter}</span><span class="pg-opt-text">{e(name)}</span></button>'
+                for letter, name in zip("ABCD", opts)
+            )
+            rank_html = rank_rows(ranking, week_label, stage)
+            side = "미국판 GenRank.com" if stage == "us" else "한국판 GenRank.com"
+            side_url = c["url_en"] if stage == "us" else c["url_ko"]
+            stage_label = "1단 · 미국판 1위 예측" if stage == "us" else "2단 · 한국판 1위 예측"
+            other_in_rank = next((x for x in ranking if x["name"] == other[0]["name"]), None)
+            other_note = (f'반대편 1위 {other[0]["name"]}는 이 순위 {other_in_rank["rank"]}위' if other_in_rank
+                          else f'반대편 1위 {other[0]["name"]}는 이 순위에 없음')
+            reveal_summary = (f'{stage_label} 정답과 {"미국판 1~5위" if stage == "us" else "한국판 1~3위"} 보기 (예측 후 열기)')
+            stages_html.append(f'''<div class="pg-stage" data-round="{ri}" data-stage="{stage}" data-answer="{e(ans)}">
+  <p class="pg-stage-label">{stage_label}</p>
+  <p class="pg-q">{e(qtext)}</p>
+  <div class="pg-options" role="group" aria-label="{stage_label} 보기 {len(opts)}개">{opt_html}</div>
+  <p class="pg-status" role="status" aria-live="polite">보기를 고르면 정답과 순위가 열립니다.</p>
+  <details class="pg-reveal" id="pg-reveal-{ri}-{stage}">
+    <summary>{e(reveal_summary)}</summary>
+    <p class="pg-answer">정답: <strong>{e(ans)}</strong> — {e(side)} 1위 · {other_note}</p>
+    <ol class="rank-list">{rank_html}</ol>
+    <p class="tiny">출처: <a href="{e(side_url)}" target="_blank" rel="noopener">GenRank.com {side} 카테고리</a> · 측정 주: {e(week_label)}</p>
+  </details>
+</div>''')
+        qlinks = " · ".join(
+            f'<a href="{r}q/{e(q["slug"])}/index.html">듣기 문제: {e(q["text"])} →</a>' for q in qlist
+        )
+        rounds_html.append(f'''<section class="pg-round" id="pg-round-{ri}" aria-labelledby="pg-h-{ri}">
+  <div class="sec-head"><h2 id="pg-h-{ri}">ROUND {ri} · {e(c["name_ko"])}</h2><span class="num">{e(c["name_en"])}</span></div>
+  {stages_html[0]}
+  {stages_html[1]}
+  <p class="pg-round-links"><a href="{r}c/{e(c["key"])}/index.html">카테고리 비교 →</a> · <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판</a> · <a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판</a>{(" · " + qlinks) if qlinks else ""}</p>
+</section>''')
+
+    body = f'''<main id="main" class="wrap">
+<p class="kicker">30초 예측 게임 · 미국 AI vs 한국 AI</p>
+<h1>누가 1위라 말했을까?</h1>
+<p class="one-line">같은 주제, 미국 AI가 고른 1위와 한국 AI가 고른 1위를 맞혀 보세요.</p>
+<p class="lede">미국판 GenRank.com 2026-11-29 회차(12월 월간 에디션)의 AI 6곳과 한국판 2026-12-20 주간의 AI가 같은 주제에서 1위로 꼽은 이름을 4지선다로 예측합니다. 3개 주제 × 2단(미국판 → 한국판) = 6번. 고르기 전에는 정답이 접혀 있고, 고르는 즉시 맞힘 여부와 실제 순위가 열립니다.</p>
+<div class="pg-top">
+  <p class="pg-score" id="pg-score" role="status" aria-live="polite">맞힌 예측 0 / {n_stages}</p>
+  <p class="small">정답과 순위는 [정답 보기] 접힌 상자 안에 있습니다. 자바스크립트를 끄고 열어도 <code>details</code>로 그대로 풀 수 있습니다.</p>
+</div>
+{"\n".join(rounds_html)}
+<div class="callout green pg-complete" id="pg-complete" hidden>
+  <p><strong>{n_stages}번 예측을 마쳤습니다.</strong> <span id="pg-final">맞힌 예측 0 / {n_stages}</span></p>
+  <div class="btn-row"><a class="btn" href="{r}index.html#today-h">오늘의 3문제 듣기 →</a><a class="btn btn-quiet" href="{r}library/index.html">전체 60문제</a></div>
+</div>
+<p class="tiny">출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a> 미국판 2026-11-29 회차(12월 월간 에디션) · 한국판 2026-12-20 주간. 순위는 AI가 많이·먼저 언급한 정도를 점수화한 것이며 품질·판매 순위가 아닙니다. 게임 주제 3개는 듣기 문제 60개의 정답 이름이 겹치지 않는 주제에서 골랐습니다(스포일러 0).</p>
+</main>
+'''
+    title = "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said"
+    desc = ("미국판 GenRank.com 2026-11-29 회차 AI 6곳과 한국판 2026-12-20 주간 AI가 같은 주제에서 1위로 꼽은 이름을 맞히는 "
+            "30초 예측 게임. 3개 주제 · 6번 예측 · 정답과 순위는 접힌 상자에 · 출처: GenRank.com")
+    jsonld = {"@context": "https://schema.org", "@type": "WebPage",
+              "name": "누가 1위라 말했을까? — They said", "inLanguage": "ko", "description": desc}
+    doc = page_shell(
+        title=title, desc=desc, path="predict/index.html", depth=depth, section="predict", meta=meta,
+        body=body, og_img="/assets/og/predict.png", extra_jsonld=jsonld, page_id="predict",
+    )
+    (DIST / "predict").mkdir(parents=True, exist_ok=True)
+    (DIST / "predict" / "index.html").write_text(doc, encoding="utf-8")
+
+
 def build_library(meta, categories, questions):
     depth = 1
     r = rel(depth)
@@ -1072,7 +1223,8 @@ def build_about(meta, questions, discoveries=None):
   <p><strong>1. 듣기.</strong> 문제 페이지에서 [듣기]를 누르면 대본이 가려지고 브라우저 영어 음성(en-US)이 대표 발췌를 읽습니다. 속도는 0.8× / 1.0×.</p>
   <p><strong>2. 빈칸 고르기.</strong> 대본의 빈칸에 들어갈 이름을 보기 3개에서 고릅니다. 틀리면 정답 문장이 이 기기의 복습함에 담깁니다.</p>
   <p><strong>3. 바로 해 보기.</strong> 정답을 고르면 <strong>바로 해 보기</strong> 패널이 열립니다 — 이 문제를 복습함에 담기, 한·미 1위 바로 비교, 같은 주제 다음 문제 / 이 난이도 연습, 표현 카드 복사 중에서 고르면 됩니다.</p>
-  <p><strong>4. 뜻과 코다.</strong> 발췌에 나온 표현의 짧은 뜻을 확인하고, 같은 카테고리의 한국판 GenRank.com 1위(2026-12-20 주간)와 비교합니다.</p>
+  <p><strong>4. 뜻과 코다.</strong> 발췌에 나온 표현의 짧은 뜻을 확인하고, 같은 카테고리의 한국판 GenRank.com 1위(2026-12-20 주간)와 비교합니다. 정답 직후의 <strong>바로 해 보기</strong>(복습함 저장 · 한·미 1위 비교 · 다음 문제/난이도 연습 · 표현 카드 복사)는 정답 전에는 잠금 미리보기로 보이고, 정답을 고르면 켜집니다.</p>
+  <p><strong>5. 30초 예측 게임.</strong> <a href="{r}predict/index.html">누가 1위라 말했을까?</a>에서 미국 AI와 한국 AI가 같은 주제(선케어 · 스낵 · 수면 용품)에서 1위로 꼽은 이름을 4지선다로 6번 예측합니다. 정답과 순위는 접힌 상자에 있고 보기를 고르면 바로 열립니다. 게임 주제 3개는 듣기 문제 60개의 정답 이름과 겹치지 않는 주제만 골랐습니다.</p>
   <p>홈에서는 난이도(A2·B1)와 주제를 고르고, 날짜마다 다른 3문제를 받습니다. 오늘 푼 문제·틀린 문장·복습함에 담은 문제는 기기(localStorage)에만 저장되며 로그인·서버 전송이 없습니다.</p>
 </section>
 
@@ -1094,6 +1246,7 @@ def build_about(meta, questions, discoveries=None):
     <tr><th>회차 확인</th><td>캐시해 둔 <code>/runs?language=en</code> · <code>/runs?language=ko</code> — 회차·방법론 버전 확인</td></tr>
   </table>
   <p class="small" style="margin-top:10px">Base URL: <code>https://www.genrank.com/api/v2</code> · 전부 GET · 인증은 빌드 환경변수(<code>GENRANK_API_KEY</code>). 빌드 스크립트(<code>scripts/fetch_genrank.py</code>)만 GenRank API를 부릅니다. API 키는 환경변수에서만 읽고 저장소·화면·빌드 결과에 남기지 않습니다. 완성된 정적 페이지는 런타임에 API를 호출하지 않습니다.</p>
+  <p class="small"><strong>자동 갱신:</strong> GitHub Actions <code>.github/workflows/refresh-data.yml</code> — 매주 월요일 03:00 UTC(12:00 KST)와 수동 실행(<code>workflow_dispatch</code>) 때 <code>secrets.GENRANK_API_KEY</code>가 설정돼 있으면 새 회차 캐시를 받고 <code>derive_dataset.py</code> → <code>build.py</code> → 스포일러 감사 게이트 → 커밋·배포를 실행합니다. 키가 없으면 실패하지 않고 기존 자료를 그대로 두며 안내 로그만 남깁니다. 일요일 KST는 API 한도가 10/분·100/일이라 151건이 드는 전체 수집을 할 수 없고 새 한국판 회차도 일요일 밤~월요일에 완료되므로 월요일 12:00 KST에 돌립니다.</p>
   <p class="small">화면에 보이는 데이터 원문: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판 2026년 12월 에디션</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 2026-12-20 주간</a> · <a href="https://www.genrank.com/en-us/q/coffee-brands" target="_blank" rel="noopener">질문 원문 예시</a> · <a href="https://www.genrank.com/en-us/c/products-food-coffee" target="_blank" rel="noopener">카테고리 순위 예시</a></p>
 </section>
 
@@ -1227,7 +1380,7 @@ def build_404(meta):
 
 
 def build_sitemap(meta, categories, questions):
-    urls = [("", "1.0", "daily"), ("library/", "0.8", "weekly"), ("w/2026-12/", "0.5", "weekly"),
+    urls = [("", "1.0", "daily"), ("predict/", "0.7", "weekly"), ("library/", "0.8", "weekly"), ("w/2026-12/", "0.5", "weekly"),
             ("about/", "0.4", "monthly"), ("offline/", "0.2", "monthly")]
     urls += [(f"q/{q['slug']}/", "0.8", "weekly") for q in questions]
     urls += [(f"c/{c['key']}/", "0.7", "weekly") for c in categories]
@@ -1315,7 +1468,7 @@ def make_og(path, *, kicker, title, sub, footer="출처: GenRank.com · 2026년 
         d.text((84, sy), ln, font=f_sub, fill=soft)
         sy += 38
 
-    d.text((84, H - 70), footer, font=f_foot, fill=soft)
+    d.text((84, H - 70), relabel(footer), font=f_foot, fill=soft)
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, "PNG", optimize=True)
 
@@ -1328,6 +1481,9 @@ def build_og(meta, categories, questions):
     make_og(ogdir / "home.png", kicker="아침 지하철 8시 · 3분 영어 듣기",
             title="미국 AI가 진짜 쓴 영어 문장으로, 3분 듣기",
             sub="미국판 GenRank.com 2026년 12월 에디션 · 60문제 · 매일 다른 3문제 · 빈칸 채우기와 한국판 1위 코다")
+    make_og(ogdir / "predict.png", kicker="30초 예측 게임 · 미국 AI vs 한국 AI",
+            title="누가 1위라 말했을까?",
+            sub="미국판 2026-11-29 회차 · 한국판 2026-12-20 주간 · 3개 주제 6번 예측 · 출처: GenRank.com")
     for q in questions:
         f = q["clips"][q["featured"]]
         make_og(ogdir / f"q-{q['slug']}.png",
@@ -1346,6 +1502,7 @@ def build_og(meta, categories, questions):
 def main():
     ds = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     meta, categories, questions = ds["meta"], ds["categories"], ds["questions"]
+    install_relabel(meta)
     qs_by_slug = {q["slug"]: q for q in questions}
     cat_by_key = {c["key"]: c for c in categories}
 
@@ -1373,6 +1530,7 @@ def main():
 
     discoveries = compute_discoveries(ds)
     build_home(meta, categories, questions, qs_by_slug, index_items, today_slugs, discoveries=discoveries)
+    build_predict(meta, categories, questions)
     build_library(meta, categories, questions)
     build_edition(meta, categories, questions)
     build_about(meta, questions, discoveries=discoveries)

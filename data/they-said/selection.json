@@ -1,0 +1,305 @@
+{
+ "en_week": "2026-11-29",
+ "questions": [
+  {
+   "slug": "instant-noodles-ready-meals",
+   "category": "products-food-instant",
+   "text": "What are the best instant noodles and ready meals?"
+  },
+  {
+   "slug": "instant-meals-offer-value-money",
+   "category": "products-food-instant",
+   "text": "Which instant meals offer the best value for money?"
+  },
+  {
+   "slug": "coffee-brands",
+   "category": "products-food-coffee",
+   "text": "What are the best coffee brands?"
+  },
+  {
+   "slug": "coffee-brands-offer-value-money",
+   "category": "products-food-coffee",
+   "text": "Which coffee brands offer the best value for money?"
+  },
+  {
+   "slug": "breakfast-cereals",
+   "category": "products-food-breakfast",
+   "text": "What are the best breakfast cereals?"
+  },
+  {
+   "slug": "healthiest-cereals-kids",
+   "category": "products-food-breakfast",
+   "text": "What are the healthiest cereals for kids?"
+  },
+  {
+   "slug": "snacks-chips",
+   "category": "products-food-snacks",
+   "text": "What are the best snacks and chips?"
+  },
+  {
+   "slug": "snack-brands-health-conscious-eaters",
+   "category": "products-food-snacks",
+   "text": "Which snack brands are best for health-conscious eaters?"
+  },
+  {
+   "slug": "tea-brands",
+   "category": "products-food-tea",
+   "text": "What are the best tea brands?"
+  },
+  {
+   "slug": "tea-brands-relaxation-winding-down",
+   "category": "products-food-tea",
+   "text": "Which tea brands are best for relaxation and winding down?"
+  },
+  {
+   "slug": "soft-drinks-people-cutting-back-sugar",
+   "category": "products-food-softdrinks",
+   "text": "What are the best soft drinks for people cutting back on sugar?"
+  },
+  {
+   "slug": "soft-drinks-juices",
+   "category": "products-food-softdrinks",
+   "text": "What are the best soft drinks and juices?"
+  },
+  {
+   "slug": "milk-dairy-brands",
+   "category": "products-food-dairy",
+   "text": "What are the best milk and dairy brands?"
+  },
+  {
+   "slug": "almond-milk-brands",
+   "category": "products-food-dairy",
+   "text": "What are the best almond milk brands?"
+  },
+  {
+   "slug": "air-fryers-multi-cookers-busy-households",
+   "category": "products-home-appliances-small",
+   "text": "Which air fryers and multi-cookers are best for busy households?"
+  },
+  {
+   "slug": "budget-small-kitchen-appliances-worth-buying",
+   "category": "products-home-appliances-small",
+   "text": "Which budget small kitchen appliances are worth buying?"
+  },
+  {
+   "slug": "vacuum-cleaners-overall",
+   "category": "products-home-vacuums",
+   "text": "Which vacuum cleaners are the best overall?"
+  },
+  {
+   "slug": "vacuums-homes-pets",
+   "category": "products-home-vacuums",
+   "text": "Which vacuums are best for homes with pets?"
+  },
+  {
+   "slug": "coffee-machines-overall",
+   "category": "products-home-coffee-machines",
+   "text": "Which coffee machines are the best overall?"
+  },
+  {
+   "slug": "budget-coffee-machines",
+   "category": "products-home-coffee-machines",
+   "text": "What are the best budget coffee machines?"
+  },
+  {
+   "slug": "laptops-everyday-productivity",
+   "category": "products-electronics-computers",
+   "text": "What are the best laptops for everyday productivity?"
+  },
+  {
+   "slug": "budget-laptops-strong-performance",
+   "category": "products-electronics-computers",
+   "text": "What are the best budget laptops with strong performance?"
+  },
+  {
+   "slug": "computer-keyboards-mice",
+   "category": "products-electronics-peripherals",
+   "text": "What are the best computer keyboards and mice?"
+  },
+  {
+   "slug": "budget-keyboards-mice-offer-value",
+   "category": "products-electronics-peripherals",
+   "text": "Which budget keyboards and mice offer the best value?"
+  },
+  {
+   "slug": "noise-cancelling-headphones-available",
+   "category": "products-electronics-audio",
+   "text": "What are the best noise-cancelling headphones available?"
+  },
+  {
+   "slug": "wireless-earbuds-everyday-use",
+   "category": "products-electronics-audio",
+   "text": "Which wireless earbuds are best for everyday use?"
+  },
+  {
+   "slug": "smartphones-available-today",
+   "category": "products-electronics-phones",
+   "text": "What are the best smartphones available today?"
+  },
+  {
+   "slug": "value-smartphones-price",
+   "category": "products-electronics-phones",
+   "text": "What are the best value smartphones for the price?"
+  },
+  {
+   "slug": "smartwatches-everyday-use",
+   "category": "products-electronics-wearables",
+   "text": "What are the best smartwatches for everyday use?"
+  },
+  {
+   "slug": "fitness-trackers-sleep-tracking",
+   "category": "products-electronics-wearables",
+   "text": "Which fitness trackers are best for sleep tracking?"
+  },
+  {
+   "slug": "smart-home-devices-automation",
+   "category": "products-electronics-smarthome",
+   "text": "What are the best smart home devices for automation?"
+  },
+  {
+   "slug": "smart-speakers-capable-reliable",
+   "category": "products-electronics-smarthome",
+   "text": "Which smart speakers are most capable and reliable?"
+  },
+  {
+   "slug": "skincare-brands-trusted",
+   "category": "products-beauty-skincare",
+   "text": "Which skincare brands are the most trusted?"
+  },
+  {
+   "slug": "skincare-products-sensitive-skin",
+   "category": "products-beauty-skincare",
+   "text": "What are the best skincare products for sensitive skin?"
+  },
+  {
+   "slug": "sunscreens",
+   "category": "products-beauty-suncare",
+   "text": "What are the best sunscreens?"
+  },
+  {
+   "slug": "sunscreens-sensitive-skin",
+   "category": "products-beauty-suncare",
+   "text": "What are the best sunscreens for sensitive skin?"
+  },
+  {
+   "slug": "products-better-sleep",
+   "category": "products-health-sleep",
+   "text": "What are the best products for better sleep?"
+  },
+  {
+   "slug": "sleep-products-light-sleepers",
+   "category": "products-health-sleep",
+   "text": "What are the best sleep products for light sleepers?"
+  },
+  {
+   "slug": "airlines-overall",
+   "category": "services-travel-airlines",
+   "text": "Which airlines are the best overall?"
+  },
+  {
+   "slug": "budget-airlines-offer-value",
+   "category": "services-travel-airlines",
+   "text": "Which budget airlines offer the best value?"
+  },
+  {
+   "slug": "budget-hotel-chains",
+   "category": "places-accommodations",
+   "text": "Which budget hotel chains are the best?"
+  },
+  {
+   "slug": "hotel-chains",
+   "category": "places-accommodations",
+   "text": "Which hotel chains are the best?"
+  },
+  {
+   "slug": "countries-visit",
+   "category": "places-travel-countries",
+   "text": "What are the best countries to visit?"
+  },
+  {
+   "slug": "countries-family-vacation",
+   "category": "places-travel-countries",
+   "text": "Which countries are best for a family vacation?"
+  },
+  {
+   "slug": "travel-booking-platforms-trusted",
+   "category": "services-travel-booking",
+   "text": "Which travel booking platforms are the most trusted?"
+  },
+  {
+   "slug": "travel-booking-sites-offer-deals",
+   "category": "services-travel-booking",
+   "text": "Which travel booking sites offer the best deals?"
+  },
+  {
+   "slug": "translation-apps",
+   "category": "software-lifestyle-translation",
+   "text": "What are the best translation apps?"
+  },
+  {
+   "slug": "translation-apps-travel",
+   "category": "software-lifestyle-translation",
+   "text": "Which translation apps are best for travel?"
+  },
+  {
+   "slug": "language-learning-apps",
+   "category": "software-education-languages",
+   "text": "What are the best language learning apps?"
+  },
+  {
+   "slug": "free-budget-friendly-language-learning-apps",
+   "category": "software-education-languages",
+   "text": "What are the best free or budget-friendly language learning apps?"
+  },
+  {
+   "slug": "video-streaming-apps",
+   "category": "software-entertainment-videostreaming",
+   "text": "What are the best video streaming apps?"
+  },
+  {
+   "slug": "video-streaming-apps-offer-value-subscription-price",
+   "category": "software-entertainment-videostreaming",
+   "text": "Which video streaming apps offer the best value for the subscription price?"
+  },
+  {
+   "slug": "fitness-workout-apps",
+   "category": "software-health-fitness",
+   "text": "What are the best fitness and workout apps?"
+  },
+  {
+   "slug": "fitness-apps-beginners",
+   "category": "software-health-fitness",
+   "text": "Which fitness apps are best for beginners?"
+  },
+  {
+   "slug": "gym-chains-overall",
+   "category": "services-fitness-gyms",
+   "text": "Which gym chains are the best overall?"
+  },
+  {
+   "slug": "gyms-offer-value-memberships",
+   "category": "services-fitness-gyms",
+   "text": "Which gyms offer the best value memberships?"
+  },
+  {
+   "slug": "books-building-better-habits",
+   "category": "content-books-selfhelp",
+   "text": "What are the best books on building better habits?"
+  },
+  {
+   "slug": "self-help-books-personal-growth",
+   "category": "content-books-selfhelp",
+   "text": "What are the best self-help books for personal growth?"
+  },
+  {
+   "slug": "running-shoes",
+   "category": "products-sports-running",
+   "text": "What are the best running shoes?"
+  },
+  {
+   "slug": "running-shoes-beginners",
+   "category": "products-sports-running",
+   "text": "What are the best running shoes for beginners?"
+  }
+ ]
+}

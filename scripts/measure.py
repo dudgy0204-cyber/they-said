@@ -28,6 +28,7 @@ PAGES = [
     ("home", "/index.html"),
     ("library", "/library/index.html"),
     ("edition", "/w/2026-12/index.html"),
+    ("predict", "/predict/index.html"),
     ("about", "/about/index.html"),
     ("offline", "/offline/index.html"),
     ("question-sunscreens", "/q/sunscreens/index.html"),
