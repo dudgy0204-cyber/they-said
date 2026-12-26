@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "they-said" / "dataset.json"
 ASSETS = ROOT / "assets"
 DIST = ROOT / "dist"
-SITE_URL = os.environ.get("SITE_URL", "https://theysaid.vercel.app").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://dudgy0204-cyber.github.io/they-said").rstrip("/")
 BUILD_DATE = "2026-12-26"  # KST · 정적 기본 '오늘' (자바스크립트가 실제 오늘 날짜로 다시 계산)
 NO_OG = "--no-og" in sys.argv
 

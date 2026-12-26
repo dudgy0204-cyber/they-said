@@ -3,7 +3,7 @@
 > **아침 지하철 8시, 미국 AI가 진짜 쓴 영어 문장으로 3분 듣기.**
 > 미국판 GenRank.com **2026년 12월 에디션(2026-11-29 회차 · 월간)**의 AI 답변 원문(`response_text`)에서 2~4문장을 그대로 발췌해, 듣고 → 빈칸 채우기 → 뜻 확인 → 같은 카테고리의 한국판 1위 비교 코다(2026-12-20 주간)로 이어지는 정적 SSG 학습 사이트입니다.
 
-- 상태: **로컬 완료본** (`work/they-said-app/dist/`, 정적 HTML 96쪽). GitHub push·배포·YouTube 업로드·공모전 제출은 하지 않았습니다(사용자 확인 대기).
+- 상태: **공개 배포 중** — 라이브 <https://dudgy0204-cyber.github.io/they-said/> · GitHub <https://github.com/dudgy0204-cyber/they-said> (정적 HTML 96쪽 · GitHub Pages · GitHub Actions 배포 + 스포일러 감사 게이트 통과 후 배포).
 - 참가 번호 `0796` · **GenRank.com 개발·영상 공모전 2027** 개발 트랙 출품작「They said」.
 - 화면 미리보기: `docs/view-home-390.png`, `docs/view-question-390.png`, `docs/view-question-answered-390.png`
 
@@ -58,8 +58,8 @@ python3 scripts/fetch_genrank.py phase2   # 선택한 60질문의 /questions/res
 python3 scripts/derive_dataset.py
 
 # (3) 정적 SSG 빌드 → dist/
-python3 scripts/build.py                       # 기본 SITE_URL=https://theysaid.vercel.app
-SITE_URL="https://<실제 배포 도메인>" python3 scripts/build.py   # canonical·og:url·sitemap 주소를 배포 도메인으로
+python3 scripts/build.py                       # 기본 SITE_URL=https://dudgy0204-cyber.github.io/they-said (GitHub Pages 서브패스)
+SITE_URL="https://<다른 배포 도메인>" python3 scripts/build.py   # canonical·og:url·sitemap 주소를 다른 도메인으로
 
 # (3-1) 스포일러 전수 감사 (60문제: 빈칸 밖 정답 노출 0 · clips-spoiler 기본 접힘 · 키 접두사 0)
 python3 scripts/audit_spoiler.py --out docs/spoiler-audit.json
@@ -72,7 +72,7 @@ python3 -m http.server 8080 --directory dist   # http://localhost:8080/index.htm
 LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/measure.py
 ```
 
-- `SITE_URL` 은 `canonical` · `og:url` · `og:image` · `sitemap.xml` · `robots.txt` 에만 쓰입니다. **배포 직전에 실제 도메인으로 한 번 더 빌드**해야 합니다(현재 기본값 `https://theysaid.vercel.app` 은 후보 도메인).
+- `SITE_URL` 은 `canonical` · `og:url` · `og:image` · `sitemap.xml` · `robots.txt` 에만 쓰입니다. 기본값은 GitHub Pages 서브패스 `https://dudgy0204-cyber.github.io/they-said` 이고, 다른 도메인에 올릴 때만 `SITE_URL=…` 로 덮어씁니다. 페이지 안의 링크·자원은 전부 상대경로(`./`, `../`)라 `/they-said/` 서브패스에서 그대로 동작합니다(404.html 은 예외적으로 GitHub Pages 가 없는 경로 그대로서 서빙하므로 사이트 절대 URL 로 빌드됩니다).
 - 빌드 스크립트는 `dist/` 를 매번 새로 만듭니다. OG 이미지 91장(`dist/assets/og/`: 홈 1 · 문제 60 · 카테고리 30)을 Pillow로 생성합니다(`--no-og` 로 생략 가능).
 - `fetch_genrank.py` 는 파일이 이미 있으면 건너뜁니다(중단 후 재개). `X-RateLimit-*` · `X-Quota-*` 헤더를 읽고 429 `Retry-After` 를 따르며, 60초 창에 26요청까지만 보냅니다.
 
@@ -143,8 +143,8 @@ work/they-said-app/
 | **검색 노출** 10 | `dist/index.html` · `q/<slug>/index.html` ×60 · `c/<key>/index.html` ×30 · `sitemap.xml`(95 URL) · `robots.txt`(Allow) | 96쪽 모두 고유 `<title>`·`<meta name="description">`(중복 0)·`og:title`·`og:description`·`og:image`·`canonical`·JSON-LD. 첫 HTML에 본문·`<style>` 핵심 CSS 인라인 + `assets/style.css` 로드. JS 꺼짐 측정: `nojs_h1`·`nojs_script_lines=2`·`nojs_clip_rows=5`·`nojs_coda_links=14`·`nojs_has_source=True` (`docs/mobile-measure.json`) |
 | **GenRank.com 연결** 10 | 모든 문제 페이지의 **발췌 줄마다**(6곳 각각) `출처: GenRank.com 질문 원문` 링크 + `측정 주: 2026-11-29 회차 (12월 월간 에디션)` · 코다의 각 순위 줄마다 브랜드 페이지 링크 + 측정 주 · 카테고리 페이지 순위 줄마다 링크 + 측정 주 | `scripts/build.py::rank_rows` · `build_question`(clip-source) · 카테고리 페이지 · 화면 머리글·바닥글 `출처: GenRank.com`. 링크는 카드가 아닌 **자료 줄**에 배치. 회차 갱신: `fetch_genrank.py` → `derive_dataset.py` → `build.py` 재실행(주별 JSON 고정) |
 | **안정성** 10 | `offline/index.html`(API 오류 503 · 빈 결과 · 느린 응답 · 음성 미지원), `404.html`, 각 문제 페이지의 음성 오류 상태 문구 | 키 env만(저장소 내 키 접두사 검색 0건), `app.js::store` localStorage 차단 시 메모리 폴백, `speech` 미지원·`onError` 시 대본 복원+안내, 빈 필터 결과 시 전체 pool 폴백. README 이 문서 |
-| **확산: 써 본 사람** 10 | (아직 없음) GitHub 공개 저장소·스타·포크 | 배포·push 후 확보 — **사용자 확인 대기** |
-| **확산: 알린 글과 영상** 10 | (아직 없음) 시연 영상·소개 글 3곳 | 배포 후 — **사용자 확인 대기** |
+| **확산: 써 본 사람** 10 | (아직 없음) GitHub 공개 저장소·스타·포크 | 공개 저장소 <https://github.com/dudgy0204-cyber/they-said> · GitHub Pages <https://dudgy0204-cyber.github.io/they-said/> 배포 완료 (스타·포크는 아직 0) |
+| **확산: 알린 글과 영상** 10 | (아직 없음) 시연 영상·소개 글 3곳 | 배포 완료 · 영상·소개 글은 아직 |
 
 ### 상태별 안내 문구 (실제 화면)
 
@@ -230,16 +230,15 @@ work/they-said-app/
 2. **발췌 커버리지**: 60질문 × 6모델 = 360개 답변 중 **284편**만 발췌했습니다. 91개 답변이 마크다운 표 위주라 2~4문장 산문 발췌가 어려워 빠졌고, 일부 답변은 산문 구간만 폴백으로 발췌했습니다. 빠진 곳은 문제 페이지에 `N편 / 6곳` 으로 표시됩니다.
 3. **퀴즈 정답 정의**: 정답은 "이 발췌에서 AI가 가장 먼저 언급한 이름"입니다. 응답의 `entities` 1번과 표기가 조금 다른 경우(예: `Apple AirPods Pro 3` ↔ 본문 `Apple AirPods Pro`)가 있고, 보기 문구는 괄호 수식어를 뺀 표시 이름입니다(`scripts/derive_dataset.py::display_name`). 60문제 전수 자동 검증(정답∈보기·보기 3개·정답 문자 분포) 통과.
 4. **새 회차 갱신은 수동 실행**입니다. `fetch_genrank.py` → `derive_dataset.py` → `build.py`. 자동 스케줄(GitHub Actions 등)은 저장소 생성 후 붙여야 합니다. **일요일(KST)은 한도가 10/분·100/일이므로 갱신 작업을 월~토에 둡니다.**
-5. **`SITE_URL` 기본값**은 후보 도메인 `https://theysaid.vercel.app` 입니다. 실제 배포 도메인이 정해지면 `SITE_URL=… python3 scripts/build.py` 로 다시 빌드해야 canonical·og:url·sitemap이 맞습니다.
+5. **`SITE_URL` 기본값**은 GitHub Pages 서브패스 `https://dudgy0204-cyber.github.io/they-said` 입니다. 다른 도메인(예: Vercel)에 올릴 때는 `SITE_URL=… python3 scripts/build.py` 로 다시 빌드하면 canonical·og:url·sitemap이 그 도메인으로 맞춰집니다.
 6. **디자인 폰트**는 웹폰트 없이 기기 내장 세리프(영문 `Iowan Old Style`/`Palatino`/`Georgia`, 한글 시스템 산세리프)만 사용합니다. 기기에 따라 영문 세리프 모양이 조금 다를 수 있습니다.
 7. **정답 표기와 원문 표기가 다른 13문제**: 보기 정답(예: `Nongshim Shin Black`)이 대표 발췌 원문(`Nongshim Shin Ramyun Black`)에 문자열 그대로는 없어, 빈칸을 토큰 부분 일치(`Nongshim Shin`)로 만들고 공개 시 정답 표기로 채웁니다. 이 13문제는 빈칸 밖에 정답 문자열이 0건임을 감사로 확인했지만, 같은 브랜드 토큰이 다른 문장에 다시 나오는 경우(예: `vacuum-cleaners-overall` 의 `Shark PowerDetect Cordless`)까지 토큰 단위로 가리지는 않습니다. 정답 표기를 원문 표기와 맞추는 데이터 개선이 다음 단계입니다.
 
-## 배포·GitHub·제출 전에 필요한 사용자 확인 사항 (이번 작업 범위 밖 — 하지 않음)
+## 배포 완료 — 남은 확인 사항
 
-1. **GitHub 공개 저장소 생성·push**: 저장소 이름(예: `they-said`), 공개 범위, 커밋 작성자(이메일/이름) 확인. `work/they-said-app/` + `downloads/genrank-2027/data/they-said/` 를 커밋 후보로 정리(원본 API 덤프 전체 대신 파생 `data/they-said/`·`dist/` 만 올리는 것을 권장). `.gitignore` 와 `.github/workflows/pages.yml`(커밋된 `dist/` 를 GitHub Pages 로 올리는 워크플로우 · 감사 게이트 포함 · API 키 불필요)은 준비 완료 · 아직 push 하지 않음.
-2. **배포(Vercel/Cloudflare Pages/GitHub Pages)**: 계정 로그인·프로젝트 연결·도메인(`theysaid.vercel.app` 등) 확정 후 `SITE_URL` 재빌드. GitHub Pages 는 Settings → Pages → Source 를 "GitHub Actions" 로 고르면 `pages.yml` 이 그대로 동작.
-3. **자동 갱신**: GitHub Actions 주간 워크플로(월~토) + `GENRANK_API_KEY` Secret 등록 여부.
-4. **YouTube 시연 영상(30~60초)·소개 글 3곳**: 업로드·게시는 사용자 확인 후. 영상에도 `출처: GenRank.com` 과 질문 페이지 주소 표기.
-5. **공모전 제출(genrank.com)**: 배포 URL·공개 GitHub 커밋 URL·시연 영상 URL·설명 입력 및 최종 제출 버튼 — 대신 누르지 않음.
-6. **실기기 음성 확인**: 아이폰 Safari에서 1문제 재생해 영어 음성이 나오는지 확인(헤드리스에서 미검증).
-7. **확산(인기상) 일정**: 1/4~1/8 사이 영상·소개 글 공개, 인기상 집계 2027-01-15 18:00.
+0. **배포 완료(2026-12-26)**: GitHub 공개 저장소 <https://github.com/dudgy0204-cyber/they-said> · GitHub Pages <https://dudgy0204-cyber.github.io/they-said/> (Settings → Pages → Source: GitHub Actions, `pages.yml` 이 감사 게이트 통과 후 `dist/` 를 배포). `/they-said/` 서브패스 실측: HTTP 200 · 콘솔 오류 0 · 문제 1개(coffee-brands) 빈칸 2곳 · `clips-spoiler`/`coda-spoiler` 기본 접힘 → 정답 C 클릭 시 동시 공개 확인.
+1. **자동 갱신**: 아직 없음 — 새 회차 갱신은 `fetch_genrank.py` → `derive_dataset.py` → `build.py` 수동 실행 후 push. GitHub Actions 주간 워크플로(월~토) + `GENRANK_API_KEY` Secret 등록은 보류.
+2. **공모전 제출(genrank.com)**: 배포 URL·GitHub URL·시연 영상 URL·설명 입력 및 최종 제출 — 제출 화면 확인 후 진행.
+3. **YouTube 시연 영상(30~60초)·소개 글 3곳**: 업로드·게시는 사용자 확인 후. 영상에도 `출처: GenRank.com` 과 질문 페이지 주소 표기.
+4. **실기기 음성 확인**: 아이폰 Safari에서 1문제 재생해 영어 음성이 나오는지 확인(헤드리스에서 미검증).
+5. **확산(인기상) 일정**: 1/4~1/8 사이 영상·소개 글 공개, 인기상 집계 2027-01-15 18:00.
