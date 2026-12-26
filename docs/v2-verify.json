@@ -1,0 +1,90 @@
+{
+ "generated_at": "2026-12-26T20:49:15+09:00",
+ "base": "http://127.0.0.1:58683",
+ "checks": {
+  "static_index_genrank_links": 139,
+  "static_index_genrank_unique": 122,
+  "home_fact_cards": 5,
+  "home_contrast_cards": 3,
+  "home_cta_start": "지금 바로 시작: 오늘의 3문제 →",
+  "home_cta_review": "복습함 보기\n0",
+  "home_genrank_links_visible": 135,
+  "home_fact_ids": [
+   "fact-us_ko_overlap",
+   "fact-model_agreement",
+   "fact-model_sentence",
+   "fact-citation_domains",
+   "fact-volume_names"
+  ],
+  "home_fact_stats": [
+   "10곳 / 7개 주제",
+   "238 / 284편 (83.8%)",
+   "16.8 vs 24.4단어",
+   "42회 / 819회",
+   "14,769단어 · 약 96분"
+  ],
+  "home_console_errors": [],
+  "na_hidden_before_answer": true,
+  "na_answer_not_in_static_panel": true,
+  "na_visible_after_answer": true,
+  "na_items": [
+   "01 이 문제 복습함에 담기 오늘 틀린 문장과 함께 이 기기에 저장됩니다(로그인 없음). 복습함 열기 →",
+   "02 한·미 AI 1위 바로 비교 ↓ GenRank.com 미국판 카테고리 · 한국판 카테고리",
+   "03 같은 주제 다음 문제 →Which coffee brands offer the best value for money? 약점 난이도(A2) 연습 → 같은 주제의 다음 문제로 이어서 풀거나, 이 난이도 문제만 모아 ",
+   "04 표현 카드 복사 정답 문장·표현·출처(GenRank.com)를 한 번에 복사합니다."
+  ],
+  "na_bookmark_saved": [
+   "coffee-brands"
+  ],
+  "na_bookmark_label": "복습함에 담았습니다 ✓ (누르면 빼기)",
+  "na_bookmark_pressed": "true",
+  "na_status_after_bookmark": "복습함에 담았습니다. 홈의 복습함(#review-h)이나 전체 60문제의 복습함 필터에서 다시 볼 수 있습니다.",
+  "na_copy_status": "표현 카드를 복사했습니다. 메모·채팅에 붙여 넣어 보세요.",
+  "na_copy_text": "[They said 표현 카드] What are the best coffee brands?\n정답: La Colombe\n“Top coffee brands vary by roast style, brewing method, and budget, with standout picks including La Colombe, Stumptown, Intelligentsia, Counter Culture, Peet’s Coffee, and Café Bustelo.”\n표현: standout — 눈에 띄게 뛰어난 것 / reliable — 믿을 만한 / best overall — 전체 1위 / everyday — 매일 쓰는\n발췌: Google AI Overviews (Google) · 약 0:21\n측정 주: 미국판 2026-11-29 회차 (12월 월간 에디션) · 한국판 2026-12-20 주간\n출처: GenRank.com https://www.genrank.com/en-us/q/coffee-brands",
+  "na_copy_has_genrank": true,
+  "na_copy_has_answer": true,
+  "na_compare_opens_coda": true,
+  "na_genrank_links": [
+   "https://www.genrank.com/en-us/c/products-food-coffee",
+   "https://www.genrank.com/ko-kr/c/products-food-coffee",
+   "https://www.genrank.com/en-us/q/coffee-brands"
+  ],
+  "na_sibling_link": [
+   [
+    "같은 주제 다음 문제 →Which coffee brands offer the best value for money?",
+    "../../q/coffee-brands-offer-value-money/index.html"
+   ],
+   [
+    "약점 난이도(A2) 연습 →",
+    "../../library/index.html?level=A2"
+   ]
+  ],
+  "na_bookmark_after_toggle_off": 0,
+  "na_console_errors": [],
+  "lib_saved_filter_count": "60문제 중 1문제",
+  "lib_saved_visible_items": [
+   "coffee-brands"
+  ],
+  "lib_empty_count": "60문제 중 0문제",
+  "lib_empty_visible": true,
+  "lib_after_reset_count": "60문제 중 60문제",
+  "lib_after_reset_empty_hidden": true,
+  "lib_after_reset_saved_pressed": "false",
+  "lib_level_param_count": "60문제 중 11문제",
+  "lib_saved_param_count": "60문제 중 1문제",
+  "offline_banner_initial_hidden": true,
+  "offline_banner_shown": true,
+  "offline_banner_text": "오프라인 상태입니다.\n이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. 푼 문제·복습함은 이 기기에만 저장됩니다.",
+  "offline_banner_hidden_again": true,
+  "slow_banner_hidden_before_4s": true,
+  "slow_banner_shown_when_app_never_ready": true,
+  "slow_banner_text": "화면을 불러오는 데 평소보다 오래 걸리고 있습니다.\n잠시만 기다려 주세요.\n다시 시도\n자료 상태 안내",
+  "slow_banner_retry_link": "",
+  "slow_banner_hidden_after_normal_ready": true,
+  "data_error_visible_on_bad_json": true,
+  "data_error_text": "문제 목록을 불러오지 못했습니다",
+  "speech_waiting_status": "음성 목록을 불러오는 중… 잠시만 기다려 주세요. (네트워크가 느리면 몇 초 걸릴 수 있습니다)",
+  "speech_slow_status": "음성이 늦게 응답하고 있습니다. 대본을 보며 풀거나 [듣기]를 다시 눌러 보세요. (스크립트를 열었습니다)",
+  "speech_slow_script_revealed": true
+ }
+}

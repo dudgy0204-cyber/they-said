@@ -13,6 +13,23 @@
 
 ---
 
+## v2 업데이트 (2026-12-26 · 예선 심사평 4항목 반영)
+
+예선 AI 심사위원 6명이 짚은 감점 항목을 정면으로 반영한 v2입니다. (1차 47.3 / 80 → 재심사 제출)
+
+| 감점 항목 | v2에서 바꾼 것 | 보는 곳 |
+|---|---|---|
+| **데이터의 새 쓰임** (+5) | `scripts/discoveries.py`가 `dataset.json`에서 직접 계산한 **발견 사실 5개**를 홈 상단 `데이터에서 새로 찾은 사실` 카드로 게시 — ① 한·미 순위에 똑같은 영문 이름으로 오른 곳 10곳/7개 주제 ② 정답 이름 언급률 238/284편(83.8%)·문제당 평균 3.97곳 ③ 모델별 문장 길이 24.4단어 vs 16.8단어 ④ 인용 출처 1위 shopping.google.com 42/819회 ⑤ 284편=14,769단어·약 96분, 최다 언급 Google Translate(8편). 각 카드에 계산 근거 문장과 해당 문제·GenRank.com 링크 | `dist/index.html#facts` · `docs/v2-home-390.png` · `docs/v2-verify.json` |
+| **핵심 기능** (+5) | 정답 확인 직후 **`바로 해 보기`** 패널 — ① 이 문제 복습함에 담기(localStorage `ts:saved`, aria-pressed 토글) ② 한·미 AI 1위 바로 비교(코다 펼치고 이동 + GenRank.com 미국판·한국판 링크) ③ 같은 주제 다음 문제 / 약점 난이도(`?level=A2|B1`) 연습 ④ 표현 카드 복사(정답 문장·표현·출처 GenRank.com URL까지 한 번에). 홈에는 `지금 바로 시작: 오늘의 3문제`, `복습함 보기` CTA | `dist/q/<slug>/index.html#next-actions` · `docs/v2-answered-390.png` |
+| **GenRank.com 연결** (+5) | **정적 HTML(JS 실행 전)에 `https://www.genrank.com/...` 링크를 직접 삽입** — 홈(오늘의 3문제·발견 카드·대조 카드·주제 30개), 문제 60쪽, 카테고리 30쪽, 라이브러리, 에디션, 소개, 오프라인, 404 전 페이지. 홈 `dist/index.html` 정적 링크 **139개(고유 122개)** — 전부 dataset.json의 실제 `url_en`·`url_ko`(API 응답의 en-us/ko-kr 카테고리·질문·엔티티 URL)만 사용 | `grep -o 'https://www.genrank.com[^"]*' dist/index.html \| wc -l` |
+| **안정성** (+3) | ① 전체 60문제 빈 결과 안내 `#lib-empty` + `#lib-reset` 필터 초기화(검색·난이도·복습함 필터 모두 해제) ② Web Speech 음성 목록 로딩 중 안내(`onWaiting`)·3.5초 지연 시 대본 자동 공개+`onSlow` 안내 ③ `navigator.onLine` 오프라인 배너(`#offline-banner`, online/offline 이벤트) ④ 페이지 자료(JSON) 로드 실패 카드(`#data-error`)·4초 로딩 감시 배너(`#slow-banner`)·스크립트 오류 배너(`#error-banner`) + [다시 시도] ⑤ 상태 안내 페이지(`offline/`)가 실제 구현과 같은 5가지 상태를 설명 | `dist/offline/index.html` · `docs/v2-verify.json` |
+| **독창성** (+4.2 보너스) | 홈 첫 화면에 **`미국 AI vs 한국 AI — 같은 질문, 다른 1위`** 미니 대조 카드 3장(커피·오디오·스마트홈) — 미국판 1위·한국판 1위·점수·순위 이동(예: Apple AirPods Pro 3 미국판 2위→한국판 1위) | `dist/index.html#vs` |
+
+- 빌드: `python3 scripts/discoveries.py`(발견 계산) → `python3 scripts/build.py` → `python3 scripts/audit_spoiler.py` → `LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/measure.py` → `LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/verify_v2.py`
+- 검증: 스포일러 감사 3중 0/60 · 키 접두사 0 · 320/360/390/430/1280px 가로 넘침 0px · 콘솔 오류 0 · v2 기능 실측 50항목 `docs/v2-verify.json`
+
+---
+
 ## ① 무엇인지
 
 | 항목 | 내용 |

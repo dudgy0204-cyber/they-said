@@ -17,6 +17,12 @@ from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
+try:
+    from discoveries import compute_discoveries
+except ImportError:  # scripts/ 밖에서 import 할 때
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from discoveries import compute_discoveries
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "they-said" / "dataset.json"
 ASSETS = ROOT / "assets"
@@ -231,7 +237,7 @@ def masthead(depth, section, meta):
         f'  <a class="masthead-name" href="{r}index.html">THEY SAID</a>\n'
         '  <p class="masthead-sub">미국 AI가 진짜 쓴 영어 문장으로, 하루 3분 영어 듣기</p>\n'
         f'  <nav aria-label="주요 메뉴"><ul class="nav-list">{"".join(items)}</ul></nav>\n'
-        '  <p class="edition-strip"><strong>출처: GenRank.com</strong> · 미국판 2026년 12월 에디션'
+        '  <p class="edition-strip"><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> · 미국판 2026년 12월 에디션'
         f'(2026-11-29 회차 · 월간) · 한국판 2026-12-20 주간</p>\n'
         '</header>\n'
     )
@@ -248,13 +254,40 @@ def footer(depth, meta):
         f'<li><a href="{r}about/index.html">자료와 방법</a></li>'
         f'<li><a href="{r}offline/index.html">자료를 받지 못했을 때</a></li>'
         '</ul>\n'
-        '  <p><strong>출처: GenRank.com</strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 '
+        '  <p><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 '
         '한국판 2026-12-20 주간 순위를 사용했습니다. 답변은 AI가 생성한 원문이며 GenRank.com의 의견이나 '
-        '품질·판매 순위가 아닙니다.</p>\n'
+        '품질·판매 순위가 아닙니다. '
+        '<a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">미국판 사이트</a> · '
+        '<a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 사이트</a></p>\n'
         '  <p>They said는 GenRank.com과 별개의 학습 도구이며 GenRank.com의 보증이나 제휴를 받지 않습니다. '
         '제작 보조에 AI 도구를 사용했습니다. · 개인정보 수집·로그인·광고 없음</p>\n'
         '</footer>\n'
     )
+
+
+def sys_banners(depth):
+    """모든 페이지 공통 상태 배너(기본 hidden). app.js / 감시 스크립트가 상황에 맞게 노출한다."""
+    r = rel(depth)
+    return (
+        '<div id="offline-banner" class="sys-banner" role="status" hidden>'
+        '<strong>오프라인 상태입니다.</strong> 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. '
+        '푼 문제·복습함은 이 기기에만 저장됩니다.</div>\n'
+        '<div id="slow-banner" class="sys-banner" role="status" hidden>'
+        '<span class="spinner" aria-hidden="true"></span>'
+        '<strong>화면을 불러오는 데 평소보다 오래 걸리고 있습니다.</strong> 잠시만 기다려 주세요. '
+        '<a class="btn btn-sm" href="">다시 시도</a> '
+        f'<a href="{r}offline/index.html">자료 상태 안내</a></div>\n'
+        '<div id="error-banner" class="sys-banner is-error" role="alert" hidden>'
+        '<strong>일부 자료를 불러오지 못했습니다.</strong> '
+        '<a class="btn btn-sm" href="">다시 시도</a> '
+        f'<a href="{r}offline/index.html">자료 상태 안내</a></div>\n'
+    )
+
+
+SLOW_WATCHDOG = (
+    '<script>window.__tsReady=false;setTimeout(function(){if(!window.__tsReady){'
+    'var b=document.getElementById("slow-banner");if(b)b.hidden=false;}},4000);</script>\n'
+)
 
 
 def page_shell(*, title, desc, path, depth, section, meta, body, og_img,
@@ -263,10 +296,12 @@ def page_shell(*, title, desc, path, depth, section, meta, body, og_img,
         page_head(title=title, desc=desc, path=path, depth=depth, og_img=og_img,
                   og_type=og_type, extra_jsonld=extra_jsonld, extra_style=extra_style)
         + f'<body data-page="{page_id}"{body_data}>\n'
+        + sys_banners(depth)
         + masthead(depth, section, meta)
         + body
         + footer(depth, meta)
         + extra_scripts
+        + SLOW_WATCHDOG
         + f'<script src="{rel(depth)}assets/app.js" defer></script>\n'
         + "</body>\n</html>\n"
     )
@@ -303,7 +338,74 @@ def glossary_rows(glossary):
     return f"<dl>{rows}</dl>"
 
 
-def build_home(meta, categories, questions, qmeta, today_index_items, today_slugs):
+def _ext_link(href, label, internal=False, cls="fact-link"):
+    attrs = '' if internal else ' target="_blank" rel="noopener"'
+    return f'<a class="{cls}" href="{e(href)}"{attrs}>{e(label)}</a>'
+
+
+def render_fact_card(fact):
+    """홈 '데이터에서 새로 찾은 사실' 카드 1장 — 모든 숫자는 dataset.json 계산값."""
+    rows_html = ""
+    if fact.get("rows"):
+        items = []
+        for row in fact["rows"]:
+            links = "".join(_ext_link(l["href"], l["label"], l.get("internal", False)) for l in row.get("links", []))
+            items.append(
+                '<li class="fact-row">'
+                f'<span class="fact-row-main">{e(row["main"])}</span>'
+                f'<span class="fact-row-sub">{e(row["sub"])}</span>'
+                + (f'<span class="fact-row-links">{links}</span>' if links else '')
+                + '</li>'
+            )
+        rows_html = (
+            f'<p class="fact-rows-label">{e(fact["rows_label"])}</p>'
+            f'<ul class="fact-rows">{"".join(items)}</ul>'
+        )
+    local = "".join(_ext_link(l["href"], l["label"], True) for l in fact.get("local_links", []))
+    gr = "".join(_ext_link(l["href"], "GenRank.com 원문 → " + l["label"].replace("GenRank.com ", ""))
+                 for l in fact.get("genrank_links", []))
+    return (
+        f'<article class="fact-card" id="fact-{e(fact["id"])}">\n'
+        f'  <p class="fact-kicker">{e(fact["kicker"])}</p>\n'
+        f'  <p class="fact-stat">{e(fact["stat"])}</p>\n'
+        f'  <h3>{e(fact["title"])}</h3>\n'
+        f'  <p class="fact-body">{e(fact["body"])}</p>\n'
+        f'  <p class="fact-evidence">{e(fact["evidence"])}</p>\n'
+        f'  {rows_html}\n'
+        f'  <div class="fact-links">{local}{gr}</div>\n'
+        '</article>'
+    )
+
+
+def render_contrast_card(c):
+    move = ""
+    if c.get("ko_in_en") and c["ko_in_en"] > 1:
+        move = f'한국판 1위 {e(c["ko_name"])}은 미국판에서 {c["ko_in_en"]}위'
+    elif c.get("ko_in_en") == 1:
+        move = '미국판·한국판 1위가 같습니다'
+    else:
+        move = '미국판 5위 안에는 없는 이름'
+    q_link = (f'<a class="fact-link" href="q/{e(c["q_slug"])}/index.html">문제 풀기: {e(c["q_text"])} →</a>'
+              if c.get("q_slug") else '')
+    return (
+        f'<article class="vs-card">\n'
+        f'  <p class="vs-cat">{e(c["cat_name_ko"])} · <span lang="en">{e(c["cat_name_en"])}</span></p>\n'
+        '  <div class="vs-row vs-us"><span class="vs-flag">미국판 1위</span>'
+        f'<span class="vs-name" lang="en">{e(c["en_name"])}</span><span class="vs-score">점수 {c["en_score"]:.1f}</span></div>\n'
+        '  <div class="vs-row vs-ko"><span class="vs-flag">한국판 1위</span>'
+        f'<span class="vs-name">{e(c["ko_name"])}</span><span class="vs-score">점수 {c["ko_score"]:.1f}</span></div>\n'
+        f'  <p class="vs-move">{move}</p>\n'
+        '  <div class="fact-links">'
+        f'{q_link}'
+        f'<a class="fact-link" href="c/{e(c["cat_key"])}/index.html">카테고리 비교 →</a>'
+        f'<a class="fact-link" href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 →</a>'
+        f'<a class="fact-link" href="{e(c["url_ko"])}" target="_blank" rel="noopener">GenRank.com 한국판 →</a>'
+        '</div>\n'
+        '</article>'
+    )
+
+
+def build_home(meta, categories, questions, qmeta, today_index_items, today_slugs, discoveries=None):
     depth = 0
     r = rel(depth)
     themes = meta["themes"]
@@ -322,7 +424,8 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
             f'<div class="q-no">문제 {i + 1} / {len(today_slugs)}</div>'
             f'<div class="q-text">{e(q["text"])}</div>'
             f'<div class="q-meta">{e(q["category_name_ko"])} · {e(theme_name(meta, q["theme"]))} · '
-            f'<span class="tag level">{e(q["level"])}</span> · 약 {fmt_sec(f["seconds"])} · 미국판 {e(q["week_en"])} 회차</div>'
+            f'<span class="tag level">{e(q["level"])}</span> · 약 {fmt_sec(f["seconds"])} · 미국판 {e(q["week_en"])} 회차 · '
+            f'<a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a></div>'
             '<div class="today-actions">'
             f'<button class="btn js-play" type="button" data-slug="{e(slug)}" aria-pressed="false">{ICON_PLAY}<span class="js-play-label">듣기</span></button>'
             f'<a class="btn" href="{r}q/{e(slug)}/index.html">문제 풀기 →</a>'
@@ -344,16 +447,33 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
         cat_blocks.append(
             f'<div class="cat-block"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
             f'<span class="cat-ko">{e(c["name_ko"])}</span></h3>'
-            f'<ul class="q-link-list">{"".join(qlinks)}</ul></div>'
+            f'<ul class="q-link-list">{"".join(qlinks)}</ul>'
+            f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
+            f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판 {e(c["name_ko"])}</a> · '
+            f'<a href="{e(c["url_en"])}" target="_blank" rel="noopener">측정 주 2026-11-29</a></p></div>'
         )
 
+    facts = (discoveries or {}).get("facts") or []
+    contrast = (discoveries or {}).get("contrast") or []
+    facts_html = "\n".join(render_fact_card(x) for x in facts)
+    contrast_html = "\n".join(render_contrast_card(x) for x in contrast)
+
     body = f'''<main id="main" class="wrap">
+<div class="state-card state-error" id="data-error" hidden>
+  <span class="state-label">STATE · DATA_LOAD_FAILED</span>
+  <h3>문제 목록을 불러오지 못했습니다</h3>
+  <p>페이지에 담긴 자료를 읽지 못했습니다. 네트워크가 느리거나 파일이 일부만 열린 경우입니다. <a href="">다시 시도</a>하거나 <a href="offline/index.html">자료 상태 안내</a>를 확인하세요.</p>
+</div>
 <section class="hero">
   <p class="kicker">아침 지하철 8시 · 3분 영어 듣기</p>
   <h1>미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?</h1>
   <p class="one-line">아침 지하철 8시, 미국 AI가 진짜 쓴 영어 문장으로 3분 듣기.</p>
   <p class="hero-meta"><span>미국판 GenRank.com</span><span><strong>2026년 12월 에디션</strong> (2026-11-29 회차)</span><span>매일 다른 문제 3개</span></p>
   <p class="lede">미국 AI 6곳이 “What are the best…” 질문에 답한 영어 원문에서 2~4문장을 그대로 발췌했습니다. 듣고, 빈칸에 들어갈 이름을 고르고, 같은 카테고리의 한국판 1위와 비교하세요.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#today-h" id="cta-start">지금 바로 시작: 오늘의 3문제 →</a>
+    <a class="btn" href="#review-h" id="cta-review">복습함 보기 <span class="count-badge" id="cta-review-count">0</span></a>
+  </div>
   <div id="speech-banner" class="callout" hidden><p><strong>이 브라우저는 영어 음성 읽기를 지원하지 않습니다.</strong> 각 문제 페이지의 대본을 읽으며 풀 수 있습니다.</p></div>
   <div class="prefs">
     <div class="pref-group" id="pref-level" role="group" aria-label="난이도 선택">
@@ -367,6 +487,20 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
       {"".join(theme_chips)}
     </div>
   </div>
+</section>
+
+<section aria-labelledby="vs-h" class="rule-top" id="vs">
+  <div class="sec-head"><h2 id="vs-h">미국 AI vs 한국 AI — 같은 질문, 다른 1위</h2><span class="num">2026-11-29 vs 2026-12-20</span></div>
+  <p class="small">같은 카테고리라도 미국판 GenRank.com 1위와 한국판 1위는 다를 때가 많습니다. 미국판과 한국판은 서로 다른 지수이며, 아래 점수는 각 에디션의 카테고리 점수입니다.</p>
+  <div class="vs-grid">{contrast_html}</div>
+  <p class="tiny">출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판</a> 2026-11-29 회차(12월 월간 에디션) · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판</a> 2026-12-20 주간</p>
+</section>
+
+<section aria-labelledby="facts-h" class="rule-top" id="facts">
+  <div class="sec-head"><h2 id="facts-h">데이터에서 새로 찾은 사실</h2><span class="num">284편 · 60문제 실측</span></div>
+  <p class="lede">GenRank.com 2026년 12월 에디션 응답에서 They said가 직접 뽑은 284편 발췌와 30개 주제 순위를 코드로 세어 찾은 사실 5가지입니다. 추정 없이 dataset.json에서 계산했고, 각 사실마다 해당 문제와 GenRank.com 원문 링크를 붙였습니다.</p>
+  {facts_html}
+  <p class="tiny">모든 숫자는 화면에 쓰는 것과 같은 dataset.json(미국판 2026-11-29 회차 · 한국판 2026-12-20 주간 캐시)에서 scripts/discoveries.py가 계산합니다. 출처: GenRank.com</p>
 </section>
 
 <section aria-labelledby="today-h">
@@ -390,11 +524,11 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
   <p class="tiny" style="margin-top:8px">같은 60문제를 날짜마다 다른 순서로, 하루 3문제씩 냅니다. 이번 에디션은 2026년 12월 에디션(2026-11-29 회차)으로 고정되어 있습니다. 연속 일수 같은 스트릭은 두지 않았습니다.</p>
 </section>
 
-<section aria-labelledby="review-h" class="rule-top">
-  <div class="sec-head"><h2 id="review-h">틀린 문장 복습</h2><span class="num">이 기기에만 저장</span></div>
-  <p class="small">문제를 틀리면 정답 문장이 이 기기에 저장됩니다(로그인 없음). 복습 목록은 클립보드로 복사해 메모 앱에 붙여 넣을 수 있습니다.</p>
-  <ul class="clip-list" id="review-list"><li class="clip-row"><p class="clip-empty">틀린 문장이 아직 없습니다. 문제를 풀고 틀리면 여기에 담깁니다.</p></li></ul>
-  <div class="btn-row"><button class="btn btn-quiet" id="review-copy" type="button" disabled>복습 목록 복사</button></div>
+<section aria-labelledby="review-h" class="rule-top" id="review">
+  <div class="sec-head"><h2 id="review-h">복습함</h2><span class="num">이 기기에만 저장</span></div>
+  <p class="small">틀린 문제의 정답 문장과 문제 페이지에서 <strong>복습함에 담기</strong>로 저장한 문제가 이 기기에 쌓입니다(로그인 없음). 목록은 클립보드로 복사해 메모 앱에 붙여 넣을 수 있습니다.</p>
+  <ul class="clip-list" id="review-list"><li class="clip-row"><p class="clip-empty">틀린 문장과 저장한 문제가 아직 없습니다. 문제를 풀고 틀리거나 '복습함에 담기'를 누르면 여기에 담깁니다.</p></li></ul>
+  <div class="btn-row"><button class="btn btn-quiet" id="review-copy" type="button" disabled>복습함 목록 복사</button><a class="btn btn-quiet" href="library/index.html?saved=1">전체 문제에서 복습함만 보기 →</a></div>
 </section>
 
 <section aria-labelledby="cats-h" class="rule-top">
@@ -409,7 +543,7 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
             "id": q["id"], "slug": q["slug"], "text": q["text"], "cat_en": q["category_name_en"],
             "cat_ko": q["category_name_ko"], "theme": q["theme"], "theme_ko": theme_name(meta, q["theme"]),
             "level": q["level"], "seconds": q["clips"][q["featured"]]["seconds"], "week": q["week_en"],
-            "url": f"q/{q['slug']}/index.html",
+            "url": f"q/{q['slug']}/index.html", "url_en": q["url_en"],
         } for q in questions
     ]
     clips_payload = {}
@@ -424,7 +558,7 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
     title = "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션"
     desc = ("아침 지하철 8시, 미국 AI가 진짜 쓴 영어 문장으로 3분 듣기. 미국판 GenRank.com "
             "2026년 12월 에디션(2026-11-29 회차) AI 답변 원문 발췌 60문제. 매일 다른 문제 3개, "
-            "빈칸 채우기와 한국판 1위 비교 코다. 출처: GenRank.com")
+            "빈칸 채우기와 한국판 1위 비교 코다, 284편 데이터에서 새로 찾은 사실 5개, 정답 뒤 바로 해 보기. 출처: GenRank.com")
     jsonld = {
         "@context": "https://schema.org", "@type": "WebSite", "name": "They said",
         "url": SITE_URL + "/", "inLanguage": "ko",
@@ -450,7 +584,7 @@ def fmt_sec(sec):
     return f"{sec // 60}:{sec % 60:02d}"
 
 
-def build_question(meta, cat, q, idx, total, prev_q, next_q):
+def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
     depth = 2  # q/<slug>/index.html
     r = rel(depth)
     f = q["clips"][q["featured"]]
@@ -527,6 +661,50 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q):
                      '<span><span class="pn-label">다음 문제 →</span>'
                      f'<span class="pn-title">{e(next_q["text"])}</span></span></a>')
 
+    # 정답 확인 직후 '바로 해 보기' — 다음 행동 4가지 (정답 문구는 JS가 채운다)
+    if sibling_q:
+        sibling_html = (f'<a class="btn" href="{r}q/{e(sibling_q["slug"])}/index.html">'
+                        '<span><span class="pn-label">같은 주제 다음 문제 →</span>'
+                        f'<span class="pn-title">{e(sibling_q["text"])}</span></span></a>')
+    else:
+        sibling_html = (f'<a class="btn" href="{r}c/{e(cat["key"])}/index.html">같은 주제 카테고리 →</a>')
+    next_actions_html = f'''<section class="next-actions" id="next-actions" aria-labelledby="next-h" hidden>
+  <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동</span></div>
+  <ol class="next-list">
+    <li class="next-item">
+      <span class="next-no">01</span>
+      <div class="next-body">
+        <button class="btn btn-primary" id="na-bookmark" type="button" aria-pressed="false">이 문제 복습함에 담기</button>
+        <p class="small">오늘 틀린 문장과 함께 이 기기에 저장됩니다(로그인 없음). <a href="{r}index.html#review-h">복습함 열기 →</a></p>
+      </div>
+    </li>
+    <li class="next-item">
+      <span class="next-no">02</span>
+      <div class="next-body">
+        <button class="btn" id="na-compare" type="button">한·미 AI 1위 바로 비교 ↓</button>
+        <p class="small"><a href="{e(cat["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 카테고리</a> · <a href="{e(cat["url_ko"])}" target="_blank" rel="noopener">한국판 카테고리</a></p>
+      </div>
+    </li>
+    <li class="next-item">
+      <span class="next-no">03</span>
+      <div class="next-body">
+        <div class="next-btns">{sibling_html}<a class="btn btn-quiet" href="{r}library/index.html?level={e(q["level"])}">약점 난이도({e(q["level"])}) 연습 →</a></div>
+        <p class="small">같은 주제의 다음 문제로 이어서 풀거나, 이 난이도 문제만 모아 연습합니다.</p>
+      </div>
+    </li>
+    <li class="next-item">
+      <span class="next-no">04</span>
+      <div class="next-body">
+        <button class="btn" id="na-copy-card" type="button">표현 카드 복사</button>
+        <p class="small">정답 문장·표현·출처(GenRank.com)를 한 번에 복사합니다.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">위 버튼을 누르면 결과를 여기에 알려 드립니다.</p>
+  <p class="tiny">다음 행동은 모두 이 기기에서 바로 이어집니다. 원문은 <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>에서 확인할 수 있습니다.</p>
+</section>
+'''
+
     body = f'''<main id="main" class="wrap">
 <p class="breadcrumb"><a href="{r}index.html">오늘의 3문제</a> / <a href="{r}c/{e(cat["key"])}/index.html">{e(cat["name_ko"])}</a> / 문제 {q["id"]:02d}</p>
 <article>
@@ -539,6 +717,7 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q):
     <span class="tag">약 {fmt_sec(f["seconds"])}</span>
     <span class="tag">{f["words"]}단어</span>
     <span class="tag">미국판 2026-11-29 회차</span>
+    <a class="tag tag-link" href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문 →</a>
   </div>
 </header>
 
@@ -581,6 +760,8 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q):
     {glossary_rows(f["glossary"])}
   </div>
 </section>
+
+{next_actions_html}
 
 <section class="coda" aria-labelledby="coda-h">
   <p class="kicker">한국판 1위 비교 코다</p>
@@ -685,7 +866,8 @@ def build_category(meta, cat, qs_by_slug):
         f = q["clips"][q["featured"]]
         qrows.append(
             f'<li><a href="{r}q/{e(slug)}/index.html"><span class="q-en" lang="en">{e(q["text"])}</span>'
-            f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a></li>'
+            f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a>'
+            f'<p class="cat-src">출처: <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a></p></li>'
         )
     theme = theme_name(meta, cat["theme"])
     body = f'''<main id="main" class="wrap">
@@ -745,19 +927,21 @@ def build_library(meta, categories, questions):
             f = q["clips"][q["featured"]]
             search = f'{q["text"]} {c["name_ko"]} {c["name_en"]} {theme_name(meta, q["theme"])} {slug}'.lower()
             items.append(
-                f'<li class="q-item" data-level="{e(q["level"])}" data-search="{e(search)}">'
+                f'<li class="q-item" data-slug="{e(slug)}" data-level="{e(q["level"])}" data-search="{e(search)}">'
                 f'<a href="{r}q/{e(slug)}/index.html"><span class="q-en" lang="en">{e(q["text"])}</span>'
                 f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a></li>'
             )
         blocks.append(
-            f'<section class="cat-block"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
+            f'<section class="cat-block" data-cat="{e(c["key"])}"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
             f'<span class="cat-ko">{e(c["name_ko"])}</span></h3>'
-            f'<ul class="q-link-list">{"".join(items)}</ul></section>'
+            f'<ul class="q-link-list">{"".join(items)}</ul>'
+            f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
+            f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판</a></p></section>'
         )
     body = f'''<main id="main" class="wrap">
 <p class="kicker">에디션 전체</p>
 <h1>전체 60문제</h1>
-<p class="lede">30개 주제, 60문제. 모두 미국판 GenRank.com 2026-11-29 회차(12월 월간 에디션)의 AI 답변 원문 발췌입니다. 284편의 발췌가 각 문제 페이지에 있습니다.</p>
+<p class="lede">30개 주제, 60문제. 모두 미국판 <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a> 2026-11-29 회차(12월 월간 에디션)의 AI 답변 원문 발췌입니다. 284편의 발췌가 각 문제 페이지에 있고, 주제마다 GenRank.com 카테고리·질문 원문 링크를 붙였습니다.</p>
 <div class="search-box">
   <label for="lib-search">문제·주제 검색</label>
   <input id="lib-search" type="search" placeholder="예: coffee, 라면, 스마트폰" autocomplete="off">
@@ -767,9 +951,16 @@ def build_library(meta, categories, questions):
   <button class="chip lib-level" type="button" data-level="all" aria-pressed="true">전체</button>
   <button class="chip lib-level" type="button" data-level="A2" aria-pressed="false">A2</button>
   <button class="chip lib-level" type="button" data-level="B1" aria-pressed="false">B1</button>
+  <button class="chip lib-saved" type="button" data-saved="1" aria-pressed="false">복습함(저장)만</button>
 </div>
 <p class="list-count" id="lib-count">60문제 중 60문제</p>
 <div class="cat-grid" id="lib-list">{"".join(blocks)}</div>
+<div class="state-card state-empty" id="lib-empty" hidden>
+  <span class="state-label">STATE · EMPTY_RESULT</span>
+  <h3>이 조건에 맞는 문제가 없습니다</h3>
+  <p>검색어·난이도·복습함 필터를 함께 고르면 맞는 문제가 없을 수 있습니다. <strong>[필터 초기화]</strong>로 전체 60문제를 다시 보거나 다른 검색어를 넣어 보세요.</p>
+  <div class="btn-row"><button class="btn btn-red" id="lib-reset" type="button">필터 초기화</button><a class="btn btn-quiet" href="{r}index.html">오늘의 3문제로</a></div>
+</div>
 <p class="tiny">난이도(A2·B1)는 발췌 문장의 평균 길이·긴 단어 비율·숫자 개수로 규칙을 정해 붙인 자체 표시입니다. 출처: GenRank.com</p>
 </main>
 '''
@@ -803,14 +994,16 @@ def build_edition(meta, categories, questions):
         for name, (prov, w) in sorted(seen.items(), key=lambda kv: -kv[1][1])
     )
     catrows = "".join(
-        f'<li><a href="{r}c/{e(c["key"])}/index.html"><span class="q-en" lang="en">{e(c["name_en"])}</span>'
-        f'<span class="q-side">{e(c["name_ko"])} →</span></a></li>'
+        f'<li class="cat-row"><a href="{r}c/{e(c["key"])}/index.html"><span class="q-en" lang="en">{e(c["name_en"])}</span>'
+        f'<span class="q-side">{e(c["name_ko"])} →</span></a>'
+        f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
+        f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판 {e(c["name_ko"])}</a></p></li>'
         for c in categories
     )
     body = f'''<main id="main" class="wrap">
 <p class="kicker">에디션 기록</p>
 <h1>2026년 12월 에디션</h1>
-<p class="lede">미국판 GenRank.com의 2026-11-29 회차(월간) 답변 원문을 담은 에디션입니다. 한국판 코다는 2026-12-20 주간 순위를 씁니다.</p>
+<p class="lede">미국판 <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a>의 2026-11-29 회차(월간) 답변 원문을 담은 에디션입니다. 한국판 코다는 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 GenRank.com</a>의 2026-12-20 주간 순위를 씁니다. 30개 주제·60문제·284편 발췌에서 계산한 발견 5개는 <a href="{r}index.html#facts">홈의 '데이터에서 새로 찾은 사실'</a>에 있습니다.</p>
 
 <section>
   <div class="sec-head"><h2>회차 정보</h2><span class="num">2026-12</span></div>
@@ -830,8 +1023,9 @@ def build_edition(meta, categories, questions):
 </section>
 
 <section>
-  <div class="sec-head"><h2>이번 에디션 주제 30개</h2><span class="num">카테고리</span></div>
+  <div class="sec-head"><h2>이번 에디션 주제 30개</h2><span class="num">카테고리 · GenRank.com 링크</span></div>
   <ul class="q-link-list">{catrows}</ul>
+  <p class="tiny">줄마다 GenRank.com 미국판(2026-11-29 회차)·한국판(2026-12-20 주간) 카테고리 페이지로 가는 링크를 달았습니다. 출처: GenRank.com</p>
 </section>
 
 <p class="tiny">미국판 지수는 월간 에디션으로 운영됩니다. 새 에디션이 나오면 빌드 스크립트가 새 회차 JSON을 받아 다시 정적 생성합니다. 이 사이트의 런타임은 GenRank API를 호출하지 않습니다.</p>
@@ -849,15 +1043,22 @@ def build_edition(meta, categories, questions):
     (DIST / "w" / "2026-12" / "index.html").write_text(doc, encoding="utf-8")
 
 
-def build_about(meta, questions):
+def build_about(meta, questions, discoveries=None):
     depth = 1
     r = rel(depth)
     counts = meta["counts"]
+    facts = (discoveries or {}).get("facts") or []
+    facts_about = "".join(
+        f'<li class="about-fact"><a href="{r}index.html#fact-{e(x["id"])}"><strong>{e(x["title"])}</strong></a>'
+        f'<span class="about-fact-stat">{e(x["stat"])}</span>'
+        f'<span class="about-fact-src">근거: {e(x["evidence"])}</span></li>'
+        for x in facts
+    )
     body = f'''<main id="main" class="wrap">
 <p class="kicker">자료와 방법</p>
 <h1>They said는 무엇인가요</h1>
 <p class="one-line">미국 AI 6곳이 'best'를 말할 때 쓴 진짜 영어 문장으로, 하루 3분 듣기.</p>
-<p class="lede">미국판 GenRank.com(2026년 12월 에디션 · 2026-11-29 회차)에 올라온 “What are the best…” 질문과 AI 6곳의 답변 원문(response_text)에서 2~4문장을 그대로 발췌해, 듣고 빈칸을 고르고 한국판 1위와 비교하는 학습 쪽지입니다.</p>
+<p class="lede">미국판 <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a>(2026년 12월 에디션 · 2026-11-29 회차)에 올라온 “What are the best…” 질문과 AI 6곳의 답변 원문(response_text)에서 2~4문장을 그대로 발췌해, 듣고 빈칸을 고르고 한국판 1위와 비교하는 학습 쪽지입니다. 데이터를 보여 주는 곳마다 <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 질문·카테고리 원문</a> 링크를 답니다.</p>
 
 <section>
   <div class="sec-head"><h2>누가, 언제, 왜</h2><span class="num">01</span></div>
@@ -869,9 +1070,17 @@ def build_about(meta, questions):
 <section class="rule-top">
   <div class="sec-head"><h2>쓰는 법</h2><span class="num">02</span></div>
   <p><strong>1. 듣기.</strong> 문제 페이지에서 [듣기]를 누르면 대본이 가려지고 브라우저 영어 음성(en-US)이 대표 발췌를 읽습니다. 속도는 0.8× / 1.0×.</p>
-  <p><strong>2. 빈칸 고르기.</strong> 대본의 빈칸에 들어갈 이름을 보기 3개에서 고릅니다. 틀리면 정답 문장이 이 기기의 복습 목록에 담깁니다.</p>
-  <p><strong>3. 뜻과 코다.</strong> 발췌에 나온 표현의 짧은 뜻을 확인하고, 같은 카테고리의 한국판 GenRank.com 1위(2026-12-20 주간)와 비교합니다.</p>
-  <p>홈에서는 난이도(A2·B1)와 주제를 고르고, 날짜마다 다른 3문제를 받습니다. 오늘 푼 문제·틀린 문장은 기기(localStorage)에만 저장되며 로그인·서버 전송이 없습니다.</p>
+  <p><strong>2. 빈칸 고르기.</strong> 대본의 빈칸에 들어갈 이름을 보기 3개에서 고릅니다. 틀리면 정답 문장이 이 기기의 복습함에 담깁니다.</p>
+  <p><strong>3. 바로 해 보기.</strong> 정답을 고르면 <strong>바로 해 보기</strong> 패널이 열립니다 — 이 문제를 복습함에 담기, 한·미 1위 바로 비교, 같은 주제 다음 문제 / 이 난이도 연습, 표현 카드 복사 중에서 고르면 됩니다.</p>
+  <p><strong>4. 뜻과 코다.</strong> 발췌에 나온 표현의 짧은 뜻을 확인하고, 같은 카테고리의 한국판 GenRank.com 1위(2026-12-20 주간)와 비교합니다.</p>
+  <p>홈에서는 난이도(A2·B1)와 주제를 고르고, 날짜마다 다른 3문제를 받습니다. 오늘 푼 문제·틀린 문장·복습함에 담은 문제는 기기(localStorage)에만 저장되며 로그인·서버 전송이 없습니다.</p>
+</section>
+
+<section class="rule-top">
+  <div class="sec-head"><h2>데이터에서 새로 찾은 사실</h2><span class="num">02-B</span></div>
+  <p>같은 발췌와 순위 데이터에서 코드로 계산한 사실 5개를 <a href="{r}index.html#facts">홈 첫 화면</a>에 카드로 보여 줍니다. 각 카드에는 계산 근거와 해당 문제·GenRank.com 원문 링크가 붙어 있습니다.</p>
+  <ul class="about-facts">{facts_about}</ul>
+  <p class="tiny">계산 코드: <code>scripts/discoveries.py</code> — dataset.json 입력, 수기 입력 0건. 출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></p>
 </section>
 
 <section class="rule-top">
@@ -885,6 +1094,7 @@ def build_about(meta, questions):
     <tr><th>회차 확인</th><td>캐시해 둔 <code>/runs?language=en</code> · <code>/runs?language=ko</code> — 회차·방법론 버전 확인</td></tr>
   </table>
   <p class="small" style="margin-top:10px">Base URL: <code>https://www.genrank.com/api/v2</code> · 전부 GET · 인증은 빌드 환경변수(<code>GENRANK_API_KEY</code>). 빌드 스크립트(<code>scripts/fetch_genrank.py</code>)만 GenRank API를 부릅니다. API 키는 환경변수에서만 읽고 저장소·화면·빌드 결과에 남기지 않습니다. 완성된 정적 페이지는 런타임에 API를 호출하지 않습니다.</p>
+  <p class="small">화면에 보이는 데이터 원문: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판 2026년 12월 에디션</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 2026-12-20 주간</a> · <a href="https://www.genrank.com/en-us/q/coffee-brands" target="_blank" rel="noopener">질문 원문 예시</a> · <a href="https://www.genrank.com/en-us/c/products-food-coffee" target="_blank" rel="noopener">카테고리 순위 예시</a></p>
 </section>
 
 <section class="rule-top">
@@ -892,7 +1102,8 @@ def build_about(meta, questions):
   <p><strong>발췌(규칙 기반).</strong> 답변 원문을 마크다운에서 정리한 뒤, 동사가 있고 기호·링크가 없는 6~34단어 문장을 골라 2~4문장 연속 창을 만듭니다. 추천·비교 표현(best, but, however, depends, value 등)과 이름 언급, 숫자 밀도를 점수화해 대표 발췌를 고릅니다. 문장 자체는 손대지 않은 API 원문입니다.</p>
   <p><strong>난이도(A2·B1).</strong> 대표 발췌의 문장당 평균 단어 수 · 9글자 이상 긴 단어 비율 · 숫자 토큰 수로 정한 자체 표시입니다(공식 CEFR 판정 아님).</p>
   <p><strong>뜻풀이.</strong> 발췌에 등장한 표현만 미리 정리한 사전에서 최대 4개를 붙입니다.</p>
-  <p class="tiny">위 세 가지는 They said의 자체 계산이며, 출처: GenRank.com.</p>
+  <p><strong>발견 사실(discoveries.py).</strong> 30개 카테고리 순위 30×2개, 284편 발췌의 단어·문장·인용·엔티티 필드에서 5개 사실을 계산합니다. 모든 숫자는 <code>dataset.json</code>에서 나온 계산값입니다.</p>
+  <p class="tiny">위 네 가지는 They said의 자체 계산이며, 출처: GenRank.com.</p>
 </section>
 
 <section class="rule-top">
@@ -945,40 +1156,50 @@ def build_offline(meta):
 </section>
 
 <section>
-  <div class="sec-head"><h2>2. 검색·주제 결과가 비었을 때</h2><span class="num">빈 결과</span></div>
+  <div class="sec-head"><h2>2. 검색·주제 결과가 비었을 때</h2><span class="num">빈 결과 · 필터 초기화</span></div>
   <div class="state-card state-empty">
     <span class="state-label">STATE · EMPTY_RESULT</span>
     <h3>이 조건에 맞는 문제가 없습니다</h3>
-    <p>난이도와 주제를 함께 고르면 맞는 문제가 없을 수 있습니다. [전체]로 바꾸거나 다른 주제를 골라 보세요.</p>
-    <div class="btn-row"><a class="btn" href="{r}index.html">오늘의 3문제로 돌아가기 →</a><a class="btn btn-quiet" href="{r}library/index.html">전체 60문제 보기</a></div>
+    <p>전체 60문제 검색에서 검색어·난이도(A2·B1)·복습함 필터를 함께 고르면 맞는 문제가 없을 수 있습니다. 실제 화면에는 아래 안내와 <strong>[필터 초기화]</strong> 버튼이 나타나고, 누르면 검색어와 필터가 모두 풀려 60문제로 돌아갑니다.</p>
+    <div class="btn-row"><a class="btn btn-red" href="{r}library/index.html">전체 60문제에서 확인하기</a><a class="btn btn-quiet" href="{r}index.html">오늘의 3문제로 돌아가기 →</a></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>3. 응답이 느릴 때</h2><span class="num">느린 응답</span></div>
+  <div class="sec-head"><h2>3. 응답이 느릴 때</h2><span class="num">느린 응답 · 지연 안내</span></div>
   <div class="state-card state-slow">
     <span class="state-label">STATE · SLOW_RESPONSE</span>
     <h3>평소보다 늦게 응답하고 있습니다</h3>
-    <p><span class="spinner" aria-hidden="true"></span>자료를 확인하는 중… 잠시만 기다려 주세요. 10초가 넘으면 [다시 시도]를 눌러 주세요.</p>
-    <div class="btn-row"><a class="btn btn-quiet" href="{r}about/index.html">자료 안내 보기</a></div>
+    <p><span class="spinner" aria-hidden="true"></span>자료를 확인하는 중… 잠시만 기다려 주세요. 페이지가 4초 안에 준비되지 않으면 모든 화면 상단에 같은 안내와 <strong>[다시 시도]</strong> 버튼이 자동으로 나타납니다. 음성 목록이 늦게 오면 [듣기] 버튼 아래에 “음성 목록을 불러오는 중”이 표시되고, 3초 안에 오디오가 시작되지 않으면 [스크립트 보기]로 풀 수 있다고 안내합니다.</p>
+    <div class="btn-row"><a class="btn btn-quiet" href="{r}about/index.html">자료 안내 보기</a><a class="btn btn-quiet" href="{r}index.html">첫 화면으로</a></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>4. 음성 재생을 지원하지 않는 브라우저</h2><span class="num">TTS 없음</span></div>
+  <div class="sec-head"><h2>4. 음성 재생을 지원하지 않는 브라우저</h2><span class="num">TTS 없음 · 오류 · 지연</span></div>
   <div class="state-card">
     <span class="state-label">STATE · SPEECH_UNSUPPORTED</span>
     <h3>이 브라우저는 영어 음성 읽기를 지원하지 않습니다</h3>
-    <p>문제 페이지의 대본과 정답은 자바스크립트 없이도 그대로 읽을 수 있습니다. [정답과 해설 보기]를 펼쳐 확인하세요.</p>
+    <p>문제 페이지의 대본과 정답은 자바스크립트 없이도 그대로 읽을 수 있습니다. 실제 화면에서는 [듣기]를 누를 때 음성 엔진이 없거나 차단·타임아웃되면 대본이 자동으로 다시 보이고 “스크립트를 읽어 보세요” 안내가 표시됩니다.</p>
     <div class="btn-row"><a class="btn" href="{r}library/index.html">문제 골라 보기 →</a></div>
   </div>
 </section>
 
-<p class="tiny">위 화면은 정적 안내이며 실제 서비스에서도 같은 문구를 씁니다. 출처: GenRank.com</p>
+<section>
+  <div class="sec-head"><h2>5. 오프라인·자료 로드 실패</h2><span class="num">오프라인 · DATA_LOAD_FAILED</span></div>
+  <div class="state-card state-error">
+    <span class="state-label">STATE · OFFLINE / DATA_LOAD_FAILED</span>
+    <h3>오프라인 상태입니다 · 자료를 불러오지 못했습니다</h3>
+    <p>They said는 각 페이지 HTML 안에 자료를 담은 정적 사이트입니다. 인터넷이 끊겼을 때는 상단에 “오프라인 상태입니다. 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다” 안내가 뜨고, 이미 열린 페이지는 계속 풀 수 있습니다. 페이지의 자료(JSON)를 읽지 못하면 첫 화면·문제 페이지에 “문제 목록을 불러오지 못했습니다” 카드와 <strong>[다시 시도]</strong> 버튼이 나타나며, 마지막으로 받아 둔 2026년 12월 에디션(2026-11-29 회차)으로 돌아갈 수 있습니다.</p>
+    <div class="btn-row"><a class="btn btn-red" href="">다시 시도</a><a class="btn btn-quiet" href="{r}w/2026-12/index.html">마지막 회차 안내 →</a></div>
+  </div>
+</section>
+
+<p class="tiny">위 상태 문구는 실제 화면(app.js·build.py)과 같습니다. 자료 출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판(2026-11-29 회차)</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판(2026-12-20 주간)</a></p>
 </main>
 '''
     title = "자료를 받지 못했을 때 — They said"
-    desc = "They said의 API 오류(503), 빈 결과, 느린 응답, 음성 미지원 브라우저에서 보여 주는 안내 화면."
+    desc = "They said의 API 오류(503), 빈 결과(필터 초기화), 느린 응답, 음성 미지원·지연, 오프라인·자료 로드 실패에서 보여 주는 안내 화면."
     doc = page_shell(title=title, desc=desc, path="offline/index.html", depth=depth, section="about", meta=meta,
                      body=body, og_img="/assets/og/home.png", page_id="states")
     (DIST / "offline").mkdir(parents=True, exist_ok=True)
@@ -993,7 +1214,7 @@ def build_404(meta):
 <h1>페이지를 찾지 못했습니다</h1>
 <p class="lede">주소가 바뀌었거나 없는 문제입니다. 아래에서 다시 찾아가세요.</p>
 <div class="btn-row"><a class="btn" href="./index.html">오늘의 3문제 →</a><a class="btn btn-quiet" href="./library/index.html">전체 60문제</a></div>
-<p class="tiny" style="margin-top:16px">출처: GenRank.com</p>
+<p class="tiny" style="margin-top:16px">출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></p>
 </main>
 '''
     doc = page_shell(title="페이지를 찾지 못했습니다 — They said", desc="They said 404 페이지.", path="404.html",
@@ -1150,10 +1371,11 @@ def main():
     today = pick_today(index_items, BUILD_DATE, "all", "all", 0)
     today_slugs = [t["slug"] for t in today]
 
-    build_home(meta, categories, questions, qs_by_slug, index_items, today_slugs)
+    discoveries = compute_discoveries(ds)
+    build_home(meta, categories, questions, qs_by_slug, index_items, today_slugs, discoveries=discoveries)
     build_library(meta, categories, questions)
     build_edition(meta, categories, questions)
-    build_about(meta, questions)
+    build_about(meta, questions, discoveries=discoveries)
     build_offline(meta)
     build_404(meta)
 
@@ -1162,7 +1384,9 @@ def main():
     for i, q in enumerate(ordered):
         prev_q = ordered[i - 1] if i > 0 else None
         next_q = ordered[i + 1] if i + 1 < len(ordered) else None
-        build_question(meta, cat_by_key[q["category"]], q, i + 1, len(ordered), prev_q, next_q)
+        sibs = [s for s in cat_by_key[q["category"]]["questions"] if s != q["slug"]]
+        sibling_q = qs_by_slug[sibs[0]] if sibs else None
+        build_question(meta, cat_by_key[q["category"]], q, i + 1, len(ordered), prev_q, next_q, sibling_q=sibling_q)
     for c in categories:
         build_category(meta, c, qs_by_slug)
     build_sitemap(meta, categories, questions)

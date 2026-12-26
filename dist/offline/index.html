@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자료를 받지 못했을 때 — They said</title>
-<meta name="description" content="They said의 API 오류(503), 빈 결과, 느린 응답, 음성 미지원 브라우저에서 보여 주는 안내 화면.">
+<meta name="description" content="They said의 API 오류(503), 빈 결과(필터 초기화), 느린 응답, 음성 미지원·지연, 오프라인·자료 로드 실패에서 보여 주는 안내 화면.">
 <link rel="canonical" href="https://dudgy0204-cyber.github.io/they-said/offline/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="They said">
 <meta property="og:title" content="자료를 받지 못했을 때 — They said">
-<meta property="og:description" content="They said의 API 오류(503), 빈 결과, 느린 응답, 음성 미지원 브라우저에서 보여 주는 안내 화면.">
+<meta property="og:description" content="They said의 API 오류(503), 빈 결과(필터 초기화), 느린 응답, 음성 미지원·지연, 오프라인·자료 로드 실패에서 보여 주는 안내 화면.">
 <meta property="og:url" content="https://dudgy0204-cyber.github.io/they-said/offline/index.html">
 <meta property="og:image" content="https://dudgy0204-cyber.github.io/they-said/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -22,13 +22,16 @@
 <style>body{margin:0;background:#F4EFE3;color:#17150F;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;line-height:1.65}.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}.masthead-name{display:block;text-align:center;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:700;letter-spacing:.16em;font-size:clamp(1.9rem,8vw,2.9rem);line-height:1.1;border-top:3px double #17150F;border-bottom:1px solid #17150F;text-decoration:none;color:#17150F;padding:6px 0 8px}h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;line-height:1.22;margin:0}.hero .one-line{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;border-left:4px solid #B23A2A;padding-left:12px;font-weight:700;font-size:clamp(1.25rem,5.2vw,1.62rem);line-height:1.35;margin:0 0 12px}a{color:#17150F;text-underline-offset:3px}.kicker{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#B23A2A}</style>
 </head>
 <body data-page="states">
+<div id="offline-banner" class="sys-banner" role="status" hidden><strong>오프라인 상태입니다.</strong> 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. 푼 문제·복습함은 이 기기에만 저장됩니다.</div>
+<div id="slow-banner" class="sys-banner" role="status" hidden><span class="spinner" aria-hidden="true"></span><strong>화면을 불러오는 데 평소보다 오래 걸리고 있습니다.</strong> 잠시만 기다려 주세요. <a class="btn btn-sm" href="">다시 시도</a> <a href="../offline/index.html">자료 상태 안내</a></div>
+<div id="error-banner" class="sys-banner is-error" role="alert" hidden><strong>일부 자료를 불러오지 못했습니다.</strong> <a class="btn btn-sm" href="">다시 시도</a> <a href="../offline/index.html">자료 상태 안내</a></div>
 <a class="skip" href="#main">본문으로</a>
 <header class="masthead wrap">
   <div class="masthead-top"><span>미국판 GenRank.com · AI 답변 원문</span><span>2026년 12월 에디션 · 2026-11-29 회차</span></div>
   <a class="masthead-name" href="../index.html">THEY SAID</a>
   <p class="masthead-sub">미국 AI가 진짜 쓴 영어 문장으로, 하루 3분 영어 듣기</p>
   <nav aria-label="주요 메뉴"><ul class="nav-list"><li><a href="../index.html">오늘의 3문제</a></li><li><a href="../library/index.html">전체 60문제</a></li><li><a href="../w/2026-12/index.html">12월 에디션</a></li><li><a href="../about/index.html" aria-current="page">안내</a></li></ul></nav>
-  <p class="edition-strip"><strong>출처: GenRank.com</strong> · 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간) · 한국판 2026-12-20 주간</p>
+  <p class="edition-strip"><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> · 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간) · 한국판 2026-12-20 주간</p>
 </header>
 <main id="main" class="wrap">
 <p class="kicker">자료 상태 안내</p>
@@ -47,42 +50,53 @@
 </section>
 
 <section>
-  <div class="sec-head"><h2>2. 검색·주제 결과가 비었을 때</h2><span class="num">빈 결과</span></div>
+  <div class="sec-head"><h2>2. 검색·주제 결과가 비었을 때</h2><span class="num">빈 결과 · 필터 초기화</span></div>
   <div class="state-card state-empty">
     <span class="state-label">STATE · EMPTY_RESULT</span>
     <h3>이 조건에 맞는 문제가 없습니다</h3>
-    <p>난이도와 주제를 함께 고르면 맞는 문제가 없을 수 있습니다. [전체]로 바꾸거나 다른 주제를 골라 보세요.</p>
-    <div class="btn-row"><a class="btn" href="../index.html">오늘의 3문제로 돌아가기 →</a><a class="btn btn-quiet" href="../library/index.html">전체 60문제 보기</a></div>
+    <p>전체 60문제 검색에서 검색어·난이도(A2·B1)·복습함 필터를 함께 고르면 맞는 문제가 없을 수 있습니다. 실제 화면에는 아래 안내와 <strong>[필터 초기화]</strong> 버튼이 나타나고, 누르면 검색어와 필터가 모두 풀려 60문제로 돌아갑니다.</p>
+    <div class="btn-row"><a class="btn btn-red" href="../library/index.html">전체 60문제에서 확인하기</a><a class="btn btn-quiet" href="../index.html">오늘의 3문제로 돌아가기 →</a></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>3. 응답이 느릴 때</h2><span class="num">느린 응답</span></div>
+  <div class="sec-head"><h2>3. 응답이 느릴 때</h2><span class="num">느린 응답 · 지연 안내</span></div>
   <div class="state-card state-slow">
     <span class="state-label">STATE · SLOW_RESPONSE</span>
     <h3>평소보다 늦게 응답하고 있습니다</h3>
-    <p><span class="spinner" aria-hidden="true"></span>자료를 확인하는 중… 잠시만 기다려 주세요. 10초가 넘으면 [다시 시도]를 눌러 주세요.</p>
-    <div class="btn-row"><a class="btn btn-quiet" href="../about/index.html">자료 안내 보기</a></div>
+    <p><span class="spinner" aria-hidden="true"></span>자료를 확인하는 중… 잠시만 기다려 주세요. 페이지가 4초 안에 준비되지 않으면 모든 화면 상단에 같은 안내와 <strong>[다시 시도]</strong> 버튼이 자동으로 나타납니다. 음성 목록이 늦게 오면 [듣기] 버튼 아래에 “음성 목록을 불러오는 중”이 표시되고, 3초 안에 오디오가 시작되지 않으면 [스크립트 보기]로 풀 수 있다고 안내합니다.</p>
+    <div class="btn-row"><a class="btn btn-quiet" href="../about/index.html">자료 안내 보기</a><a class="btn btn-quiet" href="../index.html">첫 화면으로</a></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>4. 음성 재생을 지원하지 않는 브라우저</h2><span class="num">TTS 없음</span></div>
+  <div class="sec-head"><h2>4. 음성 재생을 지원하지 않는 브라우저</h2><span class="num">TTS 없음 · 오류 · 지연</span></div>
   <div class="state-card">
     <span class="state-label">STATE · SPEECH_UNSUPPORTED</span>
     <h3>이 브라우저는 영어 음성 읽기를 지원하지 않습니다</h3>
-    <p>문제 페이지의 대본과 정답은 자바스크립트 없이도 그대로 읽을 수 있습니다. [정답과 해설 보기]를 펼쳐 확인하세요.</p>
+    <p>문제 페이지의 대본과 정답은 자바스크립트 없이도 그대로 읽을 수 있습니다. 실제 화면에서는 [듣기]를 누를 때 음성 엔진이 없거나 차단·타임아웃되면 대본이 자동으로 다시 보이고 “스크립트를 읽어 보세요” 안내가 표시됩니다.</p>
     <div class="btn-row"><a class="btn" href="../library/index.html">문제 골라 보기 →</a></div>
   </div>
 </section>
 
-<p class="tiny">위 화면은 정적 안내이며 실제 서비스에서도 같은 문구를 씁니다. 출처: GenRank.com</p>
+<section>
+  <div class="sec-head"><h2>5. 오프라인·자료 로드 실패</h2><span class="num">오프라인 · DATA_LOAD_FAILED</span></div>
+  <div class="state-card state-error">
+    <span class="state-label">STATE · OFFLINE / DATA_LOAD_FAILED</span>
+    <h3>오프라인 상태입니다 · 자료를 불러오지 못했습니다</h3>
+    <p>They said는 각 페이지 HTML 안에 자료를 담은 정적 사이트입니다. 인터넷이 끊겼을 때는 상단에 “오프라인 상태입니다. 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다” 안내가 뜨고, 이미 열린 페이지는 계속 풀 수 있습니다. 페이지의 자료(JSON)를 읽지 못하면 첫 화면·문제 페이지에 “문제 목록을 불러오지 못했습니다” 카드와 <strong>[다시 시도]</strong> 버튼이 나타나며, 마지막으로 받아 둔 2026년 12월 에디션(2026-11-29 회차)으로 돌아갈 수 있습니다.</p>
+    <div class="btn-row"><a class="btn btn-red" href="">다시 시도</a><a class="btn btn-quiet" href="../w/2026-12/index.html">마지막 회차 안내 →</a></div>
+  </div>
+</section>
+
+<p class="tiny">위 상태 문구는 실제 화면(app.js·build.py)과 같습니다. 자료 출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판(2026-11-29 회차)</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판(2026-12-20 주간)</a></p>
 </main>
 <footer class="site-footer wrap">
   <ul class="footer-nav"><li><a href="../index.html">오늘의 3문제</a></li><li><a href="../library/index.html">전체 60문제</a></li><li><a href="../w/2026-12/index.html">12월 에디션</a></li><li><a href="../about/index.html">자료와 방법</a></li><li><a href="../offline/index.html">자료를 받지 못했을 때</a></li></ul>
-  <p><strong>출처: GenRank.com</strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 한국판 2026-12-20 주간 순위를 사용했습니다. 답변은 AI가 생성한 원문이며 GenRank.com의 의견이나 품질·판매 순위가 아닙니다.</p>
+  <p><strong>출처: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com</a></strong> — 미국판 2026년 12월 에디션(2026-11-29 회차 · 월간)과 한국판 2026-12-20 주간 순위를 사용했습니다. 답변은 AI가 생성한 원문이며 GenRank.com의 의견이나 품질·판매 순위가 아닙니다. <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">미국판 사이트</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 사이트</a></p>
   <p>They said는 GenRank.com과 별개의 학습 도구이며 GenRank.com의 보증이나 제휴를 받지 않습니다. 제작 보조에 AI 도구를 사용했습니다. · 개인정보 수집·로그인·광고 없음</p>
 </footer>
+<script>window.__tsReady=false;setTimeout(function(){if(!window.__tsReady){var b=document.getElementById("slow-banner");if(b)b.hidden=false;}},4000);</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

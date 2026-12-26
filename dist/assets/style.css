@@ -355,3 +355,81 @@ summary { min-height: 44px; display: inline-flex; align-items: center; cursor: p
   .masthead nav, .player, .btn, .prev-next, .footer-nav { display: none; }
   body { background: #fff; }
 }
+
+/* ═════════════════ v2: 발견 사실 · 대조 카드 · 바로 해 보기 · 상태 배너 ═════════════════ */
+[hidden] { display: none !important; }
+
+.sys-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;
+  padding: 8px 14px; background: var(--paper-deep); border-bottom: 1px solid var(--rule-strong);
+  font-size: 0.82rem; line-height: 1.45; text-align: center;
+}
+.sys-banner.is-error { background: #F5E4DF; border-bottom-color: var(--red); color: var(--red); }
+.sys-banner a { font-weight: 700; }
+.sys-banner a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.btn-sm { min-height: 44px; padding: 4px 10px; font-size: 0.8rem; }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.cta-row .btn-primary { flex: 1 1 240px; }
+.count-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.6em; padding: 0 5px;
+  background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+}
+
+.q-meta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.tag-link { text-decoration: none; }
+.badge-line .tag-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 8px; font-weight: 700; }
+.cat-src { margin: 4px 0 0; font-size: 0.74rem; color: var(--ink-soft); }
+.cat-src a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.cat-row { padding-bottom: 2px; }
+.cat-row > a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; text-decoration: none; }
+.cat-row .q-en { font-family: var(--serif); font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+.cat-row .q-side { flex: 0 0 auto; font-size: 0.76rem; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+
+.fact-card { border-top: 1px solid var(--rule); padding: 16px 0 12px; }
+.fact-kicker { margin: 0 0 2px; font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--red); }
+.fact-stat { font-family: var(--serif); font-size: clamp(1.65rem, 7vw, 2.15rem); font-weight: 700; line-height: 1.15; margin: 0 0 4px; overflow-wrap: anywhere; }
+.fact-card h3 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 6px; }
+.fact-body { font-size: 0.92rem; margin: 0 0 6px; }
+.fact-evidence { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); margin: 0 0 8px; overflow-wrap: anywhere; }
+.fact-rows-label { font-size: 0.76rem; font-weight: 800; color: var(--ink-soft); margin: 8px 0 2px; }
+.fact-rows { list-style: none; margin: 0; padding: 0; }
+.fact-row { border-top: 1px dotted var(--rule); padding: 6px 0; display: flex; flex-direction: column; gap: 1px; }
+.fact-row-main { font-weight: 700; font-size: 0.9rem; line-height: 1.4; }
+.fact-row-sub { font-size: 0.76rem; color: var(--ink-soft); }
+.fact-row-links, .fact-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.fact-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8rem; font-weight: 700; }
+.fact-links a[href^="https://www.genrank.com"], .fact-row-links a[href^="https://www.genrank.com"] { text-decoration-thickness: 1.5px; }
+.fact-links { margin-top: 4px; }
+
+.vs-grid { display: grid; gap: 12px; margin-top: 12px; }
+.vs-card { border: 1.5px solid var(--ink); padding: 12px; min-width: 0; }
+.vs-cat { font-size: 0.8rem; font-weight: 800; margin: 0 0 8px; color: var(--ink-soft); }
+.vs-row { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding: 5px 0; }
+.vs-flag { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; color: var(--red); letter-spacing: 0.04em; }
+.vs-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.vs-ko .vs-name { font-family: var(--sans); }
+.vs-score { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-soft); }
+.vs-move { font-size: 0.78rem; margin: 8px 0 4px; font-weight: 700; }
+
+.next-actions { margin-top: 22px; border: 1.5px solid var(--ink); padding: 14px; }
+.next-actions h2 { font-size: 1.28rem; }
+.next-list { list-style: none; margin: 0; padding: 0; }
+.next-item { display: flex; gap: 10px; border-top: 1px solid var(--rule); padding: 12px 0; align-items: flex-start; }
+.next-item:first-child { border-top: 0; }
+.next-no { flex: 0 0 1.8rem; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--red); padding-top: 12px; }
+.next-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.next-body .small { margin: 0; }
+.next-btns { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.next-btns .btn { flex: 1 1 200px; }
+
+.about-facts { list-style: none; margin: 8px 0 0; padding: 0; }
+.about-fact { border-top: 1px solid var(--rule); padding: 8px 0; display: flex; flex-direction: column; gap: 2px; }
+.about-fact a { display: inline-flex; align-items: center; min-height: 44px; }
+.about-fact-stat { font-family: var(--mono); font-size: 0.78rem; color: var(--red); font-weight: 700; }
+.about-fact-src { font-size: 0.72rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+@media (min-width: 560px) {
+  .vs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.next-status { border-top: 1px solid var(--rule); padding-top: 10px; margin: 4px 0 6px; font-weight: 700; }

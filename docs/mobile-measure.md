@@ -1,6 +1,6 @@
 # They said — 모바일 폭 실측표
 
-- 측정: 2026-12-26T19:04:51+09:00 KST · Playwright(Chromium headless) · 로컬 정적 서버(`dist/`)
+- 측정: 2026-12-26T20:48:42+09:00 KST · Playwright(Chromium headless) · 로컬 정적 서버(`dist/`)
 - 페이지: 홈 · 전체 60문제 · 12월 에디션 · 안내 · 자료 상태 · 문제 3개(가장 긴 보기 포함) · 카테고리 · 404 = 10개
 - 판정 기준: `scrollWidth <= innerWidth`(가로 넘침 0px), 콘솔 오류 0건, 버튼류 터치 타깃 44px 이상
 
@@ -16,15 +16,15 @@
 
 | 페이지 | 320 inner / scroll | 390 inner / scroll | 430 inner / scroll | 본문 글자 수(390) | 출처 표기 |
 |---|---:|---:|---:|---:|---|
-| home | 320 / 320 | 390 / 390 | 430 / 430 | 5469 | 예 |
-| library | 320 / 320 | 390 / 390 | 430 / 430 | 4523 | 예 |
-| edition | 320 / 320 | 390 / 390 | 430 / 430 | 1856 | 예 |
-| about | 320 / 320 | 390 / 390 | 430 / 430 | 2580 | 예 |
-| offline | 320 / 320 | 390 / 390 | 430 / 430 | 860 | 예 |
-| question-sunscreens | 320 / 320 | 390 / 390 | 430 / 430 | 1398 | 예 |
-| question-coffee | 320 / 320 | 390 / 390 | 430 / 430 | 1337 | 예 |
-| question-running | 320 / 320 | 390 / 390 | 430 / 430 | 1356 | 예 |
-| category | 320 / 320 | 390 / 390 | 430 / 430 | 1136 | 예 |
+| home | 320 / 320 | 390 / 390 | 430 / 430 | 14514 | 예 |
+| library | 320 / 320 | 390 / 390 | 430 / 430 | 6036 | 예 |
+| edition | 320 / 320 | 390 / 390 | 430 / 430 | 3773 | 예 |
+| about | 320 / 320 | 390 / 390 | 430 / 430 | 4080 | 예 |
+| offline | 320 / 320 | 390 / 390 | 430 / 430 | 1593 | 예 |
+| question-sunscreens | 320 / 320 | 390 / 390 | 430 / 430 | 1418 | 예 |
+| question-coffee | 320 / 320 | 390 / 390 | 430 / 430 | 1357 | 예 |
+| question-running | 320 / 320 | 390 / 390 | 430 / 430 | 1376 | 예 |
+| category | 320 / 320 | 390 / 390 | 430 / 430 | 1183 | 예 |
 | notfound | 320 / 320 | 390 / 390 | 430 / 430 | 90 | 예 |
 
 ## 상호작용 확인 (390px · 콘솔 오류 0건)
@@ -34,10 +34,10 @@
 - `home_progress_initial`: 오늘 3문제 중 0문제 완료
 - `home_after_theme_food`: ['soft-drinks-people-cutting-back-sugar', 'tea-brands-relaxation-winding-down', 'milk-dairy-brands']
 - `home_theme_pressed`: true
-- `home_after_play_status`: 다 들었습니다. [문제 풀기]로 답을 고르세요.
+- `home_after_play_status`: 조건에 맞는 3문제를 다시 골랐습니다.
 - `home_speech_supported`: True
-- `home_play_all_pressed`: false
-- `home_play_all_after_stop`: true
+- `home_play_all_pressed`: true
+- `home_play_all_after_stop`: false
 - `coffee_correct_letter`: C
 - `coffee_script_hidden_initial`: False
 - `coffee_blank_before`: False
@@ -50,10 +50,10 @@
 - `coffee_coda_spoiler_open_initial`: False
 - `coffee_coda_spoiler_summary_initial`: 미국판 vs 한국판 1위 비교 (정답 확인 후 열기)
 - `coffee_coda_source_visible`: 출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20
-- `coffee_script_hidden_on_play`: False
-- `coffee_play_label_on_play`: 듣기
-- `coffee_script_toggle_after_stop`: 스크립트 가리기
-- `coffee_script_hidden_after_manual_show`: True
+- `coffee_script_hidden_on_play`: True
+- `coffee_play_label_on_play`: 듣는 중
+- `coffee_script_toggle_after_stop`: 스크립트 보기
+- `coffee_script_hidden_after_manual_show`: False
 - `coffee_result_visible`: True
 - `coffee_result_wrong_class`: True
 - `coffee_result_text`: 정답은 C. La Colombe입니다. 이 문장을 복습 목록에 담았습니다.
@@ -71,20 +71,20 @@
 - `coffee_script_hidden_after`: False
 - `coffee_script_hidden_after_toggle`: True
 - `coffee_rate_08_pressed`: true
-- `coffee_clip_play_status`: 이 브라우저에서 영어 음성을 재생하지 못했습니다. 스크립트를 읽어 보세요.
+- `coffee_clip_play_status`: 음성 목록을 불러오는 중… (Claude Haiku 5.5)
 - `sunscreens_correct_class`: True
 - `sunscreens_stamp`: 정답
 - `home_progress_after_solve`: 오늘 3문제 중 0문제 완료
 - `home_review_items`: 1
-- `home_review_text`: What are the best coffee brands?
+- `home_review_text`: What are the best coffee brands? 틀림
 
-Top coffee brands vary by roast style, brewing method, and budget, with standout picks including La Colombe, Stumptown, Intelligentsia, Counter Culture, Peet’s Coffee
+Top coffee brands vary by roast style, brewing method, and budget, with standout picks including La Colombe, Stumptown, Intelligentsia, Counter Culture, Peet’s Cof
 - `home_complete_visible`: True
 - `home_next_visible`: True
 - `home_next_set_changed`: True
 - `home_next_set_slugs`: ['value-smartphones-price', 'noise-cancelling-headphones-available', 'vacuums-homes-pets']
 - `home_progress_after_next`: 오늘 3문제 중 0문제 완료
-- `home_review_copy_status`: 틀린 문장 1개를 복사했습니다.
+- `home_review_copy_status`: 복습함 1개를 복사했습니다.
 - `library_count_initial`: 60문제 중 60문제
 - `library_count_search_coffee`: 60문제 중 4문제
 - `library_count_b1`: 60문제 중 11문제
