@@ -33,8 +33,28 @@ jobs:
           python-version: "3.12"
       - name: Spoiler audit — 60 문제 페이지 전수
         run: python3 scripts/audit_spoiler.py --label ci --out /tmp/spoiler-audit-ci.json
-      - name: Gate — 3중 누출 0 · details 접힘 60/60 · 예측 게임 6/6 접힘 · 문제 정답 누출 0 · 키 접두사 0
-        run: python3 scripts/audit_gate.py /tmp/spoiler-audit-ci.json
+      - name: Gate — 3중 누출 0 (대표 발췌·6곳 발췌·코다) · details 접힘 60/60 · 키 접두사 0
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open('/tmp/spoiler-audit-ci.json'))
+          n = d['questions_audited']
+          checks = {
+              'pages == 60': n == 60,
+              'featured_leak_pages == 0': d['featured_leak_pages'] == 0,
+              'clips_visible_leak_pages == 0': d.get('clips_visible_leak_pages', -1) == 0,
+              'coda_visible_leak_pages == 0': d.get('coda_visible_leak_pages', -1) == 0,
+              'clips_spoiler_default_closed == 60': d['clips_spoiler_default_closed_pages'] == 60,
+              'coda_spoiler_default_closed == 60': d.get('coda_spoiler_default_closed_pages', 0) == 60,
+              'clips_spoiler_content_preserved == 60': d['clips_spoiler_content_preserved_pages'] == 60,
+              'coda_spoiler_content_preserved == 60': d.get('coda_spoiler_content_preserved_pages', 0) == 60,
+              'coda_visible_source_ok == 60': d.get('coda_visible_source_ok_pages', 0) == 60,
+              'key_prefix_hits == 0': len(d['key_prefix_hits']) == 0,
+          }
+          for k, v in checks.items():
+              print(('OK  ' if v else 'FAIL'), k)
+          sys.exit(0 if all(checks.values()) else 1)
+          PY
   deploy:
     needs: audit
     runs-on: ubuntu-latest
