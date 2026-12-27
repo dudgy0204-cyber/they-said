@@ -1,0 +1,223 @@
+{
+ "source_name": "GenRank.com",
+ "language": "ko",
+ "week_start": "2026-12-27",
+ "previous_week": "2026-12-20",
+ "methodology_version": "7.3",
+ "generated_at_kst": "2026-12-27T12:00:42+09:00",
+ "category": {
+  "key": "products-food-instant",
+  "name_ko": "라면 및 간편식",
+  "name_en": "Instant Noodles & Ready Meals",
+  "url": "https://www.genrank.com/ko-kr/c/products-food-instant",
+  "api": "GET /categories/products-food-instant/rankings?language=ko&week=2026-12-27&limit=3"
+ },
+ "ranking_rows": [
+  {
+   "rank": 1,
+   "name": "농심 신라면",
+   "score": 120.2292,
+   "previous_rank": 1,
+   "previous_score": 118.7111,
+   "score_delta": 1.5181,
+   "rank_change": "1위 유지",
+   "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EC%8B%AC-%EC%8B%A0%EB%9D%BC%EB%A9%B4"
+  },
+  {
+   "rank": 2,
+   "name": "불닭볶음면",
+   "score": 116.4627,
+   "previous_rank": 2,
+   "previous_score": 116.555,
+   "score_delta": -0.0923,
+   "rank_change": "2위 유지",
+   "url": "https://www.genrank.com/ko-kr/e/%EB%B6%88%EB%8B%AD%EB%B3%B6%EC%9D%8C%EB%A9%B4"
+  },
+  {
+   "rank": 3,
+   "name": "햇반",
+   "score": 93.0001,
+   "previous_rank": 4,
+   "previous_score": null,
+   "score_delta": null,
+   "rank_change": "4위 → 3위 (▲1)",
+   "url": "https://www.genrank.com/ko-kr/e/%ED%96%87%EB%B0%98"
+  },
+  {
+   "rank": 4,
+   "name": "오뚜기밥",
+   "score": 78.8071,
+   "previous_rank": 5,
+   "previous_score": null,
+   "score_delta": null,
+   "rank_change": "5위 → 4위 (▲1)",
+   "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%9A%9C%EA%B8%B0%EB%B0%A5"
+  },
+  {
+   "rank": 5,
+   "name": "CJ제일제당",
+   "score": 77.5501,
+   "previous_rank": 6,
+   "previous_score": null,
+   "score_delta": null,
+   "rank_change": "6위 → 5위 (▲1)",
+   "url": "https://www.genrank.com/ko-kr/e/cj%EC%A0%9C%EC%9D%BC%EC%A0%9C%EB%8B%B9"
+  }
+ ],
+ "movers": [
+  {
+   "name": "노브랜드",
+   "rank": 7,
+   "previous_rank": 3,
+   "score": 63.4772,
+   "previous_score": 74.593,
+   "rank_change": "3위 → 7위 (▼4)",
+   "move": -4,
+   "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C"
+  },
+  {
+   "name": "CU",
+   "rank": 8,
+   "previous_rank": 12,
+   "score": 56.1051,
+   "previous_score": null,
+   "rank_change": "12위 → 8위 (▲4)",
+   "move": 4,
+   "url": "https://www.genrank.com/ko-kr/e/cu"
+  },
+  {
+   "name": "팔도 틈새라면 빨계떡",
+   "rank": 10,
+   "previous_rank": 8,
+   "score": 50.3042,
+   "previous_score": null,
+   "rank_change": "8위 → 10위 (▼2)",
+   "move": -2,
+   "url": "https://www.genrank.com/ko-kr/e/%ED%8C%94%EB%8F%84-%ED%8B%88%EC%83%88%EB%9D%BC%EB%A9%B4-%EB%B9%A8%EA%B3%84%EB%96%A1"
+  },
+  {
+   "name": "햇반",
+   "rank": 3,
+   "previous_rank": 4,
+   "score": 93.0001,
+   "previous_score": null,
+   "rank_change": "4위 → 3위 (▲1)",
+   "move": 1,
+   "url": "https://www.genrank.com/ko-kr/e/%ED%96%87%EB%B0%98"
+  },
+  {
+   "name": "오뚜기밥",
+   "rank": 4,
+   "previous_rank": 5,
+   "score": 78.8071,
+   "previous_score": null,
+   "rank_change": "5위 → 4위 (▲1)",
+   "move": 1,
+   "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%9A%9C%EA%B8%B0%EB%B0%A5"
+  },
+  {
+   "name": "CJ제일제당",
+   "rank": 5,
+   "previous_rank": 6,
+   "score": 77.5501,
+   "previous_score": null,
+   "rank_change": "6위 → 5위 (▲1)",
+   "move": 1,
+   "url": "https://www.genrank.com/ko-kr/e/cj%EC%A0%9C%EC%9D%BC%EC%A0%9C%EB%8B%B9"
+  },
+  {
+   "name": "GS25",
+   "rank": 6,
+   "previous_rank": 7,
+   "score": 72.38,
+   "previous_score": null,
+   "rank_change": "7위 → 6위 (▲1)",
+   "move": 1,
+   "url": "https://www.genrank.com/ko-kr/e/gs25"
+  }
+ ],
+ "question_check": {
+  "questions": 3,
+  "responses_total": 18,
+  "sodium_mg_responses": 2,
+  "sodium_mg_models": [
+   "Google AI Overviews"
+  ],
+  "other_models_sodium_mg_zero": [
+   "Claude Haiku 5.5",
+   "Gemini 3.5 Flash-Lite",
+   "GPT-6 Luna",
+   "Naver AI Tab",
+   "Naver AI Briefing"
+  ],
+  "sodium_word_responses": 6,
+  "sodium_mg_details": [
+   {
+    "question": "food-instant-best-spicy-ramen",
+    "question_ko": "요즘 제일 인기 많은 매운 라면 추천해 줘",
+    "model": "Google AI Overviews",
+    "matches": [
+     "나트륨 함량이 하루 기준치에 육박하거나 넘길 수 있으므로(신라면 더레드 기준 2,080mg"
+    ],
+    "snippet": "나트륨 함량이 하루 기준치에 육박하거나 넘길 수 있으므로(신라면 더레드 기준 2,080mg"
+   },
+   {
+    "question": "food-instant-best-diet-meal",
+    "question_ko": "다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘",
+    "model": "Google AI Overviews",
+    "matches": [
+     "나트륨 1,790mg",
+     "나트륨 1,620mg",
+     "나트륨 1,710mg",
+     "나트륨 640mg",
+     "나트륨 700mg"
+    ],
+    "snippet": "나트륨 1,790mg"
+   }
+  ],
+  "question_rows": [
+   {
+    "slug": "instant-noodles-ready-meals-ko",
+    "text": "가장 맛있는 라면과 간편식은?",
+    "responses": 6,
+    "sodium_mg_responses": 0
+   },
+   {
+    "slug": "food-instant-best-spicy-ramen",
+    "text": "요즘 제일 인기 많은 매운 라면 추천해 줘",
+    "responses": 6,
+    "sodium_mg_responses": 1
+   },
+   {
+    "slug": "food-instant-best-diet-meal",
+    "text": "다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘",
+    "responses": 6,
+    "sodium_mg_responses": 1
+   }
+  ],
+  "models": [
+   "Claude Haiku 5.5",
+   "Gemini 3.5 Flash-Lite",
+   "GPT-6 Luna",
+   "Google AI Overviews",
+   "Naver AI Tab",
+   "Naver AI Briefing"
+  ],
+  "other_models_response_count": 15,
+  "responses_by_model": {
+   "Claude Haiku 5.5": 3,
+   "Gemini 3.5 Flash-Lite": 3,
+   "GPT-6 Luna": 3,
+   "Google AI Overviews": 3,
+   "Naver AI Tab": 3,
+   "Naver AI Briefing": 3
+  }
+ },
+ "source_files": [
+  "ramen_ko_rankings.json",
+  "instant-noodles-ready-meals-ko.json",
+  "food-instant-best-spicy-ramen.json",
+  "food-instant-best-diet-meal.json"
+ ],
+ "note": "2026-12-27 주간은 일요일 기본 한도 때문에 이미 받아 둔 라면·간편식 순위 1개와 라면 질문 3개 응답만으로 계산했습니다. 30개 주제 전체 갱신은 다음 자동 갱신에서 반영됩니다."
+}

@@ -15,7 +15,7 @@ import shutil
 import sys
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 try:
     from discoveries import compute_discoveries
@@ -28,10 +28,10 @@ DATA_FILE = ROOT / "data" / "they-said" / "dataset.json"
 ASSETS = ROOT / "assets"
 DIST = ROOT / "dist"
 SITE_URL = os.environ.get("SITE_URL", "https://dudgy0204-cyber.github.io/they-said").rstrip("/")
-BUILD_DATE = "2026-12-26"  # KST · 정적 기본 '오늘' (자바스크립트가 실제 오늘 날짜로 다시 계산)
-NO_OG = "--no-og" in sys.argv
-
 KST = timezone(timedelta(hours=9))
+BUILD_DATE = datetime.now(KST).strftime("%Y-%m-%d")  # KST · 빌드일 기준 정적 '오늘' (자바스크립트가 실제 오늘 날짜로 다시 계산)
+NO_OG = "--no-og" in sys.argv
+WEEKLY_UPDATE_FILE = ROOT / "data" / "they-said" / "weekly-update.json"
 
 CRITICAL_CSS = (
     "body{margin:0;background:#F4EFE3;color:#17150F;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;line-height:1.65}"
@@ -49,6 +49,22 @@ ICON_STOP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8v8H2z"/>
 
 def e(s):
     return html.escape(str(s), quote=True)
+
+
+def gr_visible(url):
+    """GenRank.com 링크를 출처 표기용 주소로: genrank.com/en-us/c/... (한글 퍼센트 인코딩은 읽히게 되돌림)"""
+    s = str(url).replace("https://www.", "").replace("http://www.", "").replace("https://", "")
+    return unquote(s)
+
+
+def gr_cite(url, week=None, label=None):
+    """데이터 바로 옆에 붙이는 <cite> 출처 링크. href 는 실제 GenRank.com URL,
+    화면에는 genrank.com/... 주소를 그대로 보여 준다(측정 주도 함께)."""
+    if not url:
+        return ""
+    w = f' · <span class="gr-week">측정 주 {e(week)}</span>' if week else ""
+    return (f'<cite class="gr-cite" data-genrank-source="{e(url)}">'
+            f'<a href="{e(url)}" target="_blank" rel="noopener">{e(label or gr_visible(url))}</a></cite>{w}')
 
 
 def rel(depth):
@@ -294,28 +310,13 @@ def footer(depth, meta):
 
 
 def sys_banners(depth):
-    """모든 페이지 공통 상태 배너(기본 hidden). app.js / 감시 스크립트가 상황에 맞게 노출한다."""
-    r = rel(depth)
-    return (
-        '<div id="offline-banner" class="sys-banner" role="status" hidden>'
-        '<strong>오프라인 상태입니다.</strong> 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. '
-        '푼 문제·복습함은 이 기기에만 저장됩니다.</div>\n'
-        '<div id="slow-banner" class="sys-banner" role="status" hidden>'
-        '<span class="spinner" aria-hidden="true"></span>'
-        '<strong>화면을 불러오는 데 평소보다 오래 걸리고 있습니다.</strong> 잠시만 기다려 주세요. '
-        '<a class="btn btn-sm" href="">다시 시도</a> '
-        f'<a href="{r}offline/index.html">자료 상태 안내</a></div>\n'
-        '<div id="error-banner" class="sys-banner is-error" role="alert" hidden>'
-        '<strong>일부 자료를 불러오지 못했습니다.</strong> '
-        '<a class="btn btn-sm" href="">다시 시도</a> '
-        f'<a href="{r}offline/index.html">자료 상태 안내</a></div>\n'
-    )
+    """v4: 정적 HTML 에 오류·오프라인·지연 안내 문구를 미리 넣지 않는다.
+    실제로 fetch 실패·오프라인·스크립트 오류가 났을 때만 app.js 가 배너를 동적으로 만든다."""
+    return '<div id="sys-banners"></div>\n\n'
 
 
-SLOW_WATCHDOG = (
-    '<script>window.__tsReady=false;setTimeout(function(){if(!window.__tsReady){'
-    'var b=document.getElementById("slow-banner");if(b)b.hidden=false;}},4000);</script>\n'
-)
+# v4: 4초 지연 감시도 app.js 안에서 한다(정적 HTML·별도 인라인 스크립트에 안내 문구 없음).
+SLOW_WATCHDOG = ""
 
 
 def page_shell(*, title, desc, path, depth, section, meta, body, og_img,
@@ -329,7 +330,6 @@ def page_shell(*, title, desc, path, depth, section, meta, body, og_img,
         + body
         + footer(depth, meta)
         + extra_scripts
-        + SLOW_WATCHDOG
         + f'<script src="{rel(depth)}assets/app.js" defer></script>\n'
         + "</body>\n</html>\n"
     )
@@ -347,13 +347,13 @@ def rank_rows(rankings, week_label, lang):
     out = []
     for x in rankings:
         out.append(
-            '<li class="rank-item">'
+            f'<li class="rank-item" data-genrank-source="{e(x["url"])}">'
             f'<span class="rank-num">{x["rank"]}</span>'
             '<div class="rank-body">'
             f'<div class="rank-name"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}</a></div>'
             '<div class="rank-meta">'
             f'<span class="rank-score">점수 {x["score"]:.1f}</span>'
-            f'<span>출처: <a href="{e(x["url"])}" target="_blank" rel="noopener">GenRank.com</a> · {e(week_label)}</span>'
+            f'<span class="rank-src">출처: {gr_cite(x["url"], week_label)}</span>'
             '</div></div></li>'
         )
     return "".join(out)
@@ -371,17 +371,28 @@ def _ext_link(href, label, internal=False, cls="fact-link"):
     return f'<a class="{cls}" href="{e(href)}"{attrs}>{e(label)}</a>'
 
 
+def _week_for_url(url):
+    return "2026-12-20 주간" if "/ko-kr/" in str(url) else "2026-11-29 회차"
+
+
 def render_fact_card(fact):
-    """홈 '데이터에서 새로 찾은 사실' 카드 1장 — 모든 숫자는 dataset.json 계산값."""
+    """홈 '데이터에서 새로 찾은 사실' 카드 1장 — 모든 숫자는 dataset.json 계산값.
+    v4: 카드 통계·각 데이터 줄 바로 옆에 <cite> 로 실제 GenRank.com 원문 주소와 측정 주를 붙인다."""
     rows_html = ""
     if fact.get("rows"):
         items = []
         for row in fact["rows"]:
             links = "".join(_ext_link(l["href"], l["label"], l.get("internal", False)) for l in row.get("links", []))
+            src = ""
+            if row.get("src_url"):
+                src = gr_cite(row["src_url"], _week_for_url(row["src_url"]))
+            if row.get("src_url_ko"):
+                src += (" · " if src else "") + gr_cite(row["src_url_ko"], _week_for_url(row["src_url_ko"]))
             items.append(
-                '<li class="fact-row">'
+                f'<li class="fact-row" data-genrank-source="{e(row.get("src_url") or row.get("src_url_ko") or "")}">'
                 f'<span class="fact-row-main">{e(row["main"])}</span>'
                 f'<span class="fact-row-sub">{e(row["sub"])}</span>'
+                + (f'<span class="fact-row-src">출처: {src}</span>' if src else '')
                 + (f'<span class="fact-row-links">{links}</span>' if links else '')
                 + '</li>'
             )
@@ -390,13 +401,18 @@ def render_fact_card(fact):
             f'<ul class="fact-rows">{"".join(items)}</ul>'
         )
     local = "".join(_ext_link(l["href"], l["label"], True) for l in fact.get("local_links", []))
+    glinks = fact.get("genrank_links", [])
     gr = "".join(_ext_link(l["href"], "GenRank.com 원문 → " + l["label"].replace("GenRank.com ", ""))
-                 for l in fact.get("genrank_links", []))
+                 for l in glinks)
+    # 큰 통계 숫자 바로 밑에 원문 출처 cite 를 둔다(카드 하단 링크와 별개로 데이터 옆 인정).
+    top_cites = " · ".join(gr_cite(l["href"], _week_for_url(l["href"])) for l in glinks[:2])
+    first_url = glinks[0]["href"] if glinks else ""
     return (
-        f'<article class="fact-card" id="fact-{e(fact["id"])}">\n'
+        f'<article class="fact-card" id="fact-{e(fact["id"])}" data-genrank-source="{e(first_url)}">\n'
         f'  <p class="fact-kicker">{e(fact["kicker"])}</p>\n'
         f'  <p class="fact-stat">{e(fact["stat"])}</p>\n'
-        f'  <h3>{e(fact["title"])}</h3>\n'
+        + (f'  <p class="fact-cite">근거 데이터: {top_cites}</p>\n' if top_cites else '')
+        + f'  <h3>{e(fact["title"])}</h3>\n'
         f'  <p class="fact-body">{e(fact["body"])}</p>\n'
         f'  <p class="fact-evidence">{e(fact["evidence"])}</p>\n'
         f'  {rows_html}\n'
@@ -416,12 +432,14 @@ def render_contrast_card(c):
     q_link = (f'<a class="fact-link" href="q/{e(c["q_slug"])}/index.html">문제 풀기: {e(c["q_text"])} →</a>'
               if c.get("q_slug") else '')
     return (
-        f'<article class="vs-card">\n'
+        f'<article class="vs-card" data-genrank-source="{e(c["url_en"])}">\n'
         f'  <p class="vs-cat">{e(c["cat_name_ko"])} · <span lang="en">{e(c["cat_name_en"])}</span></p>\n'
-        '  <div class="vs-row vs-us"><span class="vs-flag">미국판 1위</span>'
-        f'<span class="vs-name" lang="en">{e(c["en_name"])}</span><span class="vs-score">점수 {c["en_score"]:.1f}</span></div>\n'
-        '  <div class="vs-row vs-ko"><span class="vs-flag">한국판 1위</span>'
-        f'<span class="vs-name">{e(c["ko_name"])}</span><span class="vs-score">점수 {c["ko_score"]:.1f}</span></div>\n'
+        f'  <div class="vs-row vs-us" data-genrank-source="{e(c["url_en"])}"><span class="vs-flag">미국판 1위</span>'
+        f'<span class="vs-name" lang="en">{e(c["en_name"])}</span><span class="vs-score">점수 {c["en_score"]:.1f}</span>'
+        f'<span class="vs-src">출처: {gr_cite(c["url_en"], "2026-11-29 회차")}</span></div>\n'
+        f'  <div class="vs-row vs-ko" data-genrank-source="{e(c["url_ko"])}"><span class="vs-flag">한국판 1위</span>'
+        f'<span class="vs-name">{e(c["ko_name"])}</span><span class="vs-score">점수 {c["ko_score"]:.1f}</span>'
+        f'<span class="vs-src">출처: {gr_cite(c["url_ko"], "2026-12-20 주간")}</span></div>\n'
         f'  <p class="vs-move">{move}</p>\n'
         '  <div class="fact-links">'
         f'{q_link}'
@@ -433,7 +451,110 @@ def render_contrast_card(c):
     )
 
 
-def build_home(meta, categories, questions, qmeta, today_index_items, today_slugs, discoveries=None):
+def render_weekly_band(weekly):
+    """v4: 저장된 2026-12-27 주간 응답에서 계산한 '이번 주 실제 변화' 카드.
+    데이터가 실제로 있을 때만(weekly JSON) 표시한다."""
+    if not weekly:
+        return ""
+    cat = weekly["category"]
+    week = weekly["week_start"]
+    prev_week = weekly["previous_week"]
+    rows = weekly.get("ranking_rows") or []
+    movers = (weekly.get("movers") or [])[:3]
+    qc = weekly.get("question_check") or {}
+    wk_label = f"{week} 주간"
+    prev_label = f"{prev_week} 주간"
+    rows_html = []
+    for r in rows[:3]:
+        if r.get("previous_score") is not None:
+            score_txt = f'{r["previous_score"]:.1f} → {r["score"]:.1f} ({r["score_delta"]:+.1f})'
+        else:
+            score_txt = f'{r["score"]:.1f} · {r["rank_change"]}'
+        rows_html.append(
+            f'<li class="wk-row" data-genrank-source="{e(r["url"])}">'
+            f'<span class="wk-rank">{r["rank"]}</span>'
+            f'<span class="wk-name">{e(r["name"])}</span>'
+            f'<span class="wk-score">{e(score_txt)}</span>'
+            f'<span class="wk-src">{gr_cite(r["url"], wk_label)}</span></li>'
+        )
+    movers_html = "".join(
+        f'<li data-genrank-source="{e(m["url"])}"><strong>{e(m["name"])}</strong> {e(m["rank_change"])} '
+        f'<span class="wk-src">{gr_cite(m["url"], wk_label)}</span></li>'
+        for m in movers
+    )
+    qc_html = ""
+    if qc and qc.get("responses_total"):
+        models = ", ".join(qc.get("sodium_mg_models") or [])
+        others = ", ".join(qc.get("other_models_sodium_mg_zero") or [])
+        qc_html = (
+            f'<p class="wk-finding"><strong>같은 주 라면 질문 {qc.get("questions")}개 × AI 6곳 = {qc.get("responses_total")}답변</strong> 가운데 '
+            f'<strong>나트륨 mg 숫자를 적은 답은 {qc.get("sodium_mg_responses")}개</strong>였고 모두 {e(models)} 몫입니다. '
+            f'나머지 {e(others)} {qc.get("other_models_response_count")}답변에는 나트륨 mg 숫자가 없었습니다 '
+            f'("나트륨"이라는 단어만 쓴 답은 {qc.get("sodium_word_responses")}개).</p>'
+        )
+    sources = [
+        gr_cite(cat["url"], wk_label),
+        gr_cite("https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko", wk_label),
+        gr_cite("https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal", wk_label),
+    ]
+    return f'''<section class="weekly-band" id="weekly-update" aria-labelledby="weekly-h" data-genrank-source="{e(cat["url"])}">
+  <p class="kicker">이번 주 새 데이터 · {e(prev_week)} → {e(week)} · 한국판 주간</p>
+  <h2 id="weekly-h">라면·간편식 3위가 바뀌었습니다 — 노브랜드 → 햇반</h2>
+  <p class="small">GenRank 한국판 <strong>{e(week)} 주간</strong>(방법론 v{e(weekly.get("methodology_version") or "-")})이 완료되어, 이미 받아 둔 API 응답으로 확인한 실제 변화입니다. 라면·간편식 1개 주제 순위와 라면 질문 {qc.get("questions", 3)}개 응답만 먼저 반영했고, 30개 주제 전체 갱신은 다음 자동 갱신(월요일 12:00 KST)에서 이어집니다.</p>
+  <ol class="wk-list">{"".join(rows_html)}</ol>
+  <p class="wk-sub">순위가 크게 움직인 곳 ({e(prev_label)} → {e(wk_label)})</p>
+  <ul class="wk-movers">{movers_html}</ul>
+  {qc_html}
+  <p class="tiny">출처: {" · ".join(sources)} · 카테고리 API: <code>{e(cat["api"])}</code></p>
+</section>'''
+
+
+def build_example_preview(meta, questions, today_slugs):
+    """v4: 자바스크립트가 없어도 첫 HTML에서 실제 문제의 발췌·보기·정답·풀이 결과를 보여 주는 미리보기.
+    오늘의 3문제와 겹치지 않는 문제를 고른다(스포일러 0)."""
+    pool = [q for q in questions if q["slug"] not in set(today_slugs)]
+    if not pool:
+        return ""
+    def _has_verbatim(x):
+        rx0 = answer_regex(x["quiz"]["answer"])
+        return bool(rx0 and any(rx0.search(s) for s in x["clips"][x["featured"]]["sentences"]))
+    # 정답이 대표 발췌에 글자 그대로 나와야 형광 강조가 온전히 보인다 → 그런 A2 문제를 우선 고른다.
+    q = (next((x for x in pool if x.get("level") == "A2" and _has_verbatim(x)), None)
+         or next((x for x in pool if _has_verbatim(x)), None)
+         or next((x for x in pool if x.get("level") == "A2"), pool[0]))
+    f = q["clips"][q["featured"]]
+    ans = q["quiz"]["answer"]
+    rx = answer_regex(ans)
+    quote_html = []
+    for s in f["sentences"]:
+        out, pos = [], 0
+        if rx:
+            for m in rx.finditer(s):
+                out.append(e(s[pos:m.start()]))
+                out.append(f'<mark class="demo-fill">{e(m.group(0))}</mark>')
+                pos = m.end()
+        out.append(e(s[pos:]))
+        quote_html.append(f'<p lang="en">{"".join(out)}</p>')
+    opts_html = []
+    for letter, opt in zip("ABC", q["quiz"]["options"]):
+        cls = "option-btn is-correct" if letter == q["quiz"]["correct_letter"] else "option-btn"
+        opts_html.append(
+            f'<li class="{cls}"><span class="letter" aria-hidden="true">{letter}</span><span>{e(opt)}</span></li>'
+        )
+    return f'''<section class="preview-card rule-top" id="example-preview" aria-labelledby="preview-h" data-genrank-source="{e(q["url_en"])}">
+  <div class="sec-head"><h2 id="preview-h">예시 풀이 미리보기</h2><span class="num">JS 없이도 보임 · 실제 문제 {q["id"]:02d}</span></div>
+  <p class="small">실제 문제 화면에서 이렇게 풉니다. 오늘의 3문제와 겹치지 않는 문제로 먼저 보여 드립니다.</p>
+  <p class="kicker">QUESTION {q["id"]:02d} / 60 · {e(q["category_name_ko"])} · {e(q["level"])} · 약 {fmt_sec(f["seconds"])} · 2026-11-29 회차</p>
+  <h3 lang="en">{e(q["text"])}</h3>
+  <blockquote class="preview-quote">{"".join(quote_html)}</blockquote>
+  <ul class="preview-options" aria-label="보기 (정답 표시 예시)">{"".join(opts_html)}</ul>
+  <p class="preview-result"><span class="result-stamp">정답</span> {q["quiz"]["correct_letter"]}. {e(ans)} — 이 발췌에서 AI가 가장 먼저 언급한 이름입니다.</p>
+  <p class="small">문제 페이지에서는 [듣기]로 대본을 가린 뒤 빈칸을 고르고, 정답 뒤에 <strong>다음 1문제</strong>·<strong>오답 복습</strong>·<strong>AI 6곳 답변 나란히 비교</strong>가 이어집니다.</p>
+  <p class="tiny">출처: {gr_cite(q["url_en"], "2026-11-29 회차")} · <a href="q/{e(q["slug"])}/index.html">이 문제 풀어보기 →</a></p>
+</section>'''
+
+
+def build_home(meta, categories, questions, qmeta, today_index_items, today_slugs, discoveries=None, weekly=None):
     depth = 0
     r = rel(depth)
     themes = meta["themes"]
@@ -448,12 +569,12 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
         q = by_slug[slug]
         f = q["clips"][q["featured"]]
         today_items_html.append(
-            f'<li class="today-item" data-slug="{e(slug)}">'
+            f'<li class="today-item" data-slug="{e(slug)}" data-genrank-source="{e(q["url_en"])}">'
             f'<div class="q-no">문제 {i + 1} / {len(today_slugs)}</div>'
             f'<div class="q-text">{e(q["text"])}</div>'
             f'<div class="q-meta">{e(q["category_name_ko"])} · {e(theme_name(meta, q["theme"]))} · '
             f'<span class="tag level">{e(q["level"])}</span> · 약 {fmt_sec(f["seconds"])} · 미국판 {e(q["week_en"])} 회차 · '
-            f'<a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a></div>'
+            f'{gr_cite(q["url_en"], "2026-11-29 회차")}</div>'
             '<div class="today-actions">'
             f'<button class="btn js-play" type="button" data-slug="{e(slug)}" aria-pressed="false">{ICON_PLAY}<span class="js-play-label">듣기</span></button>'
             f'<a class="btn" href="{r}q/{e(slug)}/index.html">문제 풀기 →</a>'
@@ -469,16 +590,15 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
             q = by_slug[slug]
             f = q["clips"][q["featured"]]
             qlinks.append(
-                f'<li><a href="{r}q/{e(slug)}/index.html"><span class="q-en">{e(q["text"])}</span>'
-                f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a></li>'
+                f'<li data-genrank-source="{e(q["url_en"])}"><a href="{r}q/{e(slug)}/index.html"><span class="q-en">{e(q["text"])}</span>'
+                f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a>'
+                f'<span class="q-src">출처: {gr_cite(q["url_en"], "2026-11-29 회차")}</span></li>'
             )
         cat_blocks.append(
-            f'<div class="cat-block"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
+            f'<div class="cat-block" data-genrank-source="{e(c["url_en"])}"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
             f'<span class="cat-ko">{e(c["name_ko"])}</span></h3>'
             f'<ul class="q-link-list">{"".join(qlinks)}</ul>'
-            f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
-            f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판 {e(c["name_ko"])}</a> · '
-            f'<a href="{e(c["url_en"])}" target="_blank" rel="noopener">측정 주 2026-11-29</a></p></div>'
+            f'<p class="cat-src">출처: {gr_cite(c["url_en"], "2026-11-29 회차")} · {gr_cite(c["url_ko"], "2026-12-20 주간")}</p></div>'
         )
 
     facts = (discoveries or {}).get("facts") or []
@@ -486,12 +606,9 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
     facts_html = "\n".join(render_fact_card(x) for x in facts)
     contrast_html = "\n".join(render_contrast_card(x) for x in contrast)
 
+    example_html = build_example_preview(meta, questions, today_slugs)
+    weekly_html = render_weekly_band(weekly)
     body = f'''<main id="main" class="wrap">
-<div class="state-card state-error" id="data-error" hidden>
-  <span class="state-label">STATE · DATA_LOAD_FAILED</span>
-  <h3>문제 목록을 불러오지 못했습니다</h3>
-  <p>페이지에 담긴 자료를 읽지 못했습니다. 네트워크가 느리거나 파일이 일부만 열린 경우입니다. <a href="">다시 시도</a>하거나 <a href="offline/index.html">자료 상태 안내</a>를 확인하세요.</p>
-</div>
 <section class="hero">
   <p class="kicker">아침 지하철 8시 · 3분 영어 듣기</p>
   <h1>미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?</h1>
@@ -502,7 +619,6 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
     <a class="btn btn-primary" href="#today-h" id="cta-start">지금 바로 시작: 오늘의 3문제 →</a>
     <a class="btn" href="#review-h" id="cta-review">복습함 보기 <span class="count-badge" id="cta-review-count">0</span></a>
   </div>
-  <div id="speech-banner" class="callout" hidden><p><strong>이 브라우저는 영어 음성 읽기를 지원하지 않습니다.</strong> 각 문제 페이지의 대본을 읽으며 풀 수 있습니다.</p></div>
   <div class="prefs">
     <div class="pref-group" id="pref-level" role="group" aria-label="난이도 선택">
       <span class="pref-label">난이도</span>
@@ -516,6 +632,10 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
     </div>
   </div>
 </section>
+
+{example_html}
+
+{weekly_html}
 
 <section class="predict-band" aria-labelledby="predict-h" id="predict">
   <p class="kicker">30초 예측 게임 · 새 형식</p>
@@ -548,7 +668,7 @@ def build_home(meta, categories, questions, qmeta, today_index_items, today_slug
   </div>
   <p class="small" id="today-progress" style="margin-top:10px">오늘 3문제 중 0문제 완료</p>
   <ol class="today-list" id="today-list">{"".join(today_items_html)}</ol>
-  <noscript><p class="small">자바스크립트가 꺼져 있어 빌드 날짜(2026-12-26) 기준 3문제를 보여 드립니다. 날짜별 회전과 채점은 자바스크립트로 동작하며, 문제 페이지는 자바스크립트 없이도 대본과 정답을 읽을 수 있습니다.</p></noscript>
+  <noscript><p class="small">자바스크립트가 꺼져 있어 빌드 날짜({BUILD_DATE}) 기준 3문제를 보여 드립니다. 날짜별 회전과 채점은 자바스크립트로 동작하며, 문제 페이지는 자바스크립트 없이도 대본과 정답을 읽을 수 있습니다.</p></noscript>
   <div class="btn-row" style="margin-top:12px">
     <button class="btn btn-quiet" id="today-copy" type="button">오늘의 3문제 복사</button>
   </div>
@@ -619,7 +739,7 @@ def fmt_sec(sec):
     return f"{sec // 60}:{sec % 60:02d}"
 
 
-def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
+def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None, first_q=None):
     depth = 2  # q/<slug>/index.html
     r = rel(depth)
     f = q["clips"][q["featured"]]
@@ -668,22 +788,35 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
     ko_rows = rank_rows(detail["rankings_ko"], "2026-12-20 주간", "ko")
 
     clip_rows = []
+    compare_rows = []
     for ci, c in enumerate(q["clips"]):
         w = c.get("weight")
         wtxt = f" · 가중치 {round(w * 100)}%" if isinstance(w, (int, float)) else ""
         paras = "".join(f'<p lang="en">{e(s)}</p>' for s in c["sentences"])
+        first_name = ((c.get("answer_entity") or {}).get("name") or "—")
+        compare_rows.append(
+            f'<tr data-genrank-source="{e(c["source_url"])}"><th scope="row">{e(c["model_name"])}</th>'
+            f'<td data-label="먼저 꼽은 이름">{e(first_name)}</td><td data-label="분량">{c["words"]}단어 · {fmt_sec(c["seconds"])}</td>'
+            f'<td data-label="원문">{gr_cite(c["source_url"], "2026-11-29 회차")}</td></tr>'
+        )
         clip_rows.append(
-            f'<li class="clip-row" id="clip-{ci}">'
+            f'<li class="clip-row" id="clip-{ci}" data-genrank-source="{e(c["source_url"])}">'
             f'<div class="clip-head"><span class="clip-model">{e(c["model_name"])}</span>'
             f'<span class="clip-provider">{e(c["provider"])}{wtxt}</span></div>'
             f'<blockquote class="clip-quote">{paras}</blockquote>'
             f'<div class="clip-actions"><button class="btn btn-quiet clip-play" type="button" data-clip="{ci}" aria-pressed="false">{ICON_PLAY}이 발췌 듣기</button></div>'
             '<div class="clip-source">'
-            f'<span>출처: <a href="{e(c["source_url"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a></span>'
+            f'<span>출처: {gr_cite(c["source_url"])}</span>'
             f'<span>측정 주: 2026-11-29 회차 (12월 월간 에디션)</span>'
             f'<span>약 {fmt_sec(c["seconds"])}</span>'
             '</div></li>'
         )
+    clip_compare = (
+        '<div class="clip-compare">'
+        '<p class="fact-rows-label">AI 6곳 답변 나란히 비교 (첫 이름 · 분량 · GenRank.com 원문)</p>'
+        '<table class="data-table"><thead><tr><th>AI 모델</th><th>답변에서 먼저 꼽은 이름</th><th>분량</th><th>원문</th></tr></thead>'
+        f'<tbody>{"".join(compare_rows)}</tbody></table></div>'
+    )
 
     prev_html = ""
     next_html = ""
@@ -695,6 +828,11 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
         next_html = (f'<a class="btn" href="{r}q/{e(next_q["slug"])}/index.html">'
                      '<span><span class="pn-label">다음 문제 →</span>'
                      f'<span class="pn-title">{e(next_q["text"])}</span></span></a>')
+    next_one = next_q or first_q
+    if next_one:
+        next_one_href = f'{r}q/{e(next_one["slug"])}/index.html'
+    else:
+        next_one_href = f'{r}library/index.html'
 
     # '바로 해 보기' — 정답 전에는 미리보기(잠금) 상태로 정적 HTML에 보이고, 정답을 고르면 바로 켜진다.
     if sibling_q:
@@ -703,7 +841,7 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
                         f'<span class="pn-title">{e(sibling_q["text"])}</span></span></a>')
     else:
         sibling_html = (f'<a class="btn" aria-disabled="true" href="{r}c/{e(cat["key"])}/index.html">같은 주제 카테고리 →</a>')
-    next_actions_html = f'''<section class="next-actions" id="next-actions" aria-labelledby="next-h" data-locked="true">
+    next_actions_html = f'''<section class="next-actions" id="next-actions" aria-labelledby="next-h" data-locked="true" data-genrank-source="{e(q["url_en"])}">
   <div class="sec-head"><h2 id="next-h">바로 해 보기</h2><span class="num">정답 확인 후 다음 행동 4가지</span></div>
   <p class="na-lock" id="na-lock"><span class="lock-badge">미리보기 · 잠금</span> 정답을 고르기 전에도 이 문제에서 이어지는 4가지를 미리 보여 드립니다. <strong>빈칸 보기에서 정답을 고르면 아래 버튼이 바로 켜집니다.</strong></p>
   <ol class="next-list">
@@ -724,8 +862,8 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
     <li class="next-item">
       <span class="next-no">03</span>
       <div class="next-body">
-        <div class="next-btns">{sibling_html}<a class="btn btn-quiet" aria-disabled="true" href="{r}library/index.html?level={e(q["level"])}">약점 난이도({e(q["level"])}) 연습 →</a></div>
-        <p class="small">같은 주제의 다음 문제로 이어서 풀거나, 이 난이도 문제만 모아 연습합니다.</p>
+        <div class="next-btns"><a class="btn btn-primary" id="na-next" aria-disabled="true" href="{next_one_href}">다음 1문제 바로 풀기 →</a>{sibling_html}<a class="btn btn-quiet" aria-disabled="true" href="{r}library/index.html?level={e(q["level"])}">약점 난이도({e(q["level"])}) 연습 →</a></div>
+        <p class="small">정답 직후 다음 1문제로 이어서 풀거나, 같은 주제·이 난이도 문제만 모아 연습합니다.</p>
       </div>
     </li>
     <li class="next-item">
@@ -737,7 +875,7 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
     </li>
   </ol>
   <p class="small next-status" id="na-copy-status" role="status" aria-live="polite">정답을 고르면 위 4가지 버튼이 켜지고, 누른 결과를 여기에 알려 드립니다.</p>
-  <p class="tiny">다음 행동은 모두 이 기기에서 바로 이어집니다. 원문은 <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>에서 확인할 수 있습니다.</p>
+  <p class="tiny">다음 행동은 모두 이 기기에서 바로 이어집니다. 원문: {gr_cite(q["url_en"], "2026-11-29 회차")}</p>
 </section>
 '''
 
@@ -769,13 +907,13 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
   <p class="player-status" id="q-status" role="status" aria-live="polite">[듣기]를 누르면 대본이 가려지고 영어 음성이 읽어 줍니다. 필요하면 [스크립트 보기]로 대본을 볼 수 있습니다.</p>
 </div>
 
-<div class="script" id="script">
+<div class="script" id="script" data-genrank-source="{e(q["url_en"])}">
   <p class="reveal-note">듣는 중에는 대본을 가렸습니다. 필요하면 위의 [스크립트 보기]를 누르세요.</p>
   <div class="script-head"><span class="script-label">대표 발췌 · {e(f["model_name"])} ({e(f["provider"])}) · {f["words"]}단어 · 빈칸 {total_blanks}개</span></div>
   <ol class="script-lines">
     {"".join(lines_html)}
   </ol>
-  <p class="tiny" style="margin-top:8px">출처: <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a> · 측정 주: 2026-11-29 회차 (12월 월간 에디션) · AI가 생성한 답변 원문 발췌</p>
+  <p class="tiny" style="margin-top:8px">출처: {gr_cite(q["url_en"], "2026-11-29 회차 (12월 월간 에디션)")} · AI가 생성한 답변 원문 발췌</p>
 </div>
 
 <section class="quiz" aria-labelledby="quiz-h">
@@ -784,7 +922,7 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
   <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-prompt">{options_html}</div>
   <div class="result" id="quiz-result" hidden>
     <span class="result-stamp"></span><span class="result-body"></span>
-    <div class="btn-row"><button class="btn" id="result-play" type="button">{ICON_PLAY}정답 문장 다시 듣기</button></div>
+    <div class="btn-row" id="result-actions"><a class="btn btn-primary" id="result-next" href="{next_one_href}">다음 1문제 바로 풀기 →</a><a class="btn" id="result-review" href="{r}index.html#review-h" hidden>오답 복습 →</a><button class="btn" id="result-play" type="button">{ICON_PLAY}정답 문장 다시 듣기</button></div>
   </div>
   <details class="nojs-answer">
     <summary>정답과 해설 보기 (자바스크립트 없이도)</summary>
@@ -803,8 +941,8 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
   <p class="kicker">한국판 1위 비교 코다</p>
   <h2 id="coda-h">같은 카테고리, 한국 AI가 꼽은 1위는?</h2>
   <p class="coda-lead">미국판 1위와 한국판 1위가 다를 때가 있습니다. 두 순위 모두 각 에디션의 카테고리 순위입니다.</p>
-  <p class="coda-source">출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20</p>
-  <details class="coda-spoiler" id="coda-spoiler">
+  <p class="coda-source">출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20 · {gr_cite(cat["url_en"], "2026-11-29 회차")} · {gr_cite(cat["url_ko"], "2026-12-20 주간")}</p>
+  <details class="coda-spoiler" id="coda-spoiler" data-genrank-source="{e(cat["url_en"])}">
     <summary>미국판 vs 한국판 1위 비교 (정답 확인 후 열기)</summary>
     <div class="coda-versus">
       <div class="coda-side">
@@ -820,15 +958,17 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
         <ol class="rank-list">{ko_rows}</ol>
       </div>
     </div>
-    <p class="coda-note">미국판과 한국판은 서로 다른 지수입니다. 한국판은 같은 카테고리의 2026-12-20(일) 주간 순위이며, 질문별 한국어 답변 대조가 아닙니다. · <a href="{e(cat["url_ko"])}" target="_blank" rel="noopener">한국판 카테고리 페이지</a> · <a href="{e(cat["url_en"])}" target="_blank" rel="noopener">미국판 카테고리 페이지</a></p>
+    <p class="coda-note">미국판과 한국판은 서로 다른 지수입니다. 한국판은 같은 카테고리의 2026-12-20(일) 주간 순위이며, 질문별 한국어 답변 대조가 아닙니다. · {gr_cite(cat["url_ko"], "2026-12-20 주간")} · {gr_cite(cat["url_en"], "2026-11-29 회차")}</p>
   </details>
 </section>
 
 <section class="rule-top" aria-labelledby="clips-h">
-  <div class="sec-head"><h2 id="clips-h">이 질문에 답한 AI 6곳 발췌</h2><span class="num">{len(q["clips"])}편 / {q["clips_total"]}곳</span></div>
+  <div class="sec-head"><h2 id="clips-h">AI 6곳 답변 나란히 비교</h2><span class="num">{len(q["clips"])}편 / {q["clips_total"]}곳</span></div>
+  <p class="tiny">출처: GenRank.com · {gr_cite(q["url_en"], "2026-11-29 회차")} — 발췌 원문은 아래 접힌 상자 안에 있습니다.</p>
   <details class="clips-spoiler" id="clips-spoiler">
-    <summary>AI 6곳 원문 발췌 모두 보기 (정답 확인 후 열기 권장)</summary>
+    <summary>AI 6곳 답변 나란히 비교 (정답 확인 후 열기 권장)</summary>
     <p class="clips-spoiler-note">다른 AI의 답에는 정답 이름이 그대로 나올 수 있습니다. 보기를 고른 뒤 펼쳐 보세요.</p>
+    {clip_compare}
     <ul class="clip-list">{"".join(clip_rows)}</ul>
     <p class="tiny">문장은 API가 돌려준 response_text 원문에서 규칙으로 고른 2~4문장 발췌입니다. 표 형식 등으로 쓰인 일부 답은 발췌하지 못해 빠졌습니다. 발췌마다 GenRank.com 질문 페이지 링크와 측정 주를 붙였습니다.</p>
   </details>
@@ -891,7 +1031,7 @@ def build_question(meta, cat, q, idx, total, prev_q, next_q, sibling_q=None):
     out.write_text(doc, encoding="utf-8")
 
 
-def build_category(meta, cat, qs_by_slug):
+def build_category(meta, cat, qs_by_slug, weekly=None):
     depth = 2  # c/<key>/index.html
     r = rel(depth)
     en_rows = rank_rows(cat["rankings_en"], "2026-11-29 회차 (12월 월간 에디션)", "en")
@@ -901,10 +1041,26 @@ def build_category(meta, cat, qs_by_slug):
         q = qs_by_slug[slug]
         f = q["clips"][q["featured"]]
         qrows.append(
-            f'<li><a href="{r}q/{e(slug)}/index.html"><span class="q-en" lang="en">{e(q["text"])}</span>'
+            f'<li data-genrank-source="{e(q["url_en"])}"><a href="{r}q/{e(slug)}/index.html"><span class="q-en" lang="en">{e(q["text"])}</span>'
             f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a>'
-            f'<p class="cat-src">출처: <a href="{e(q["url_en"])}" target="_blank" rel="noopener">GenRank.com 질문 원문</a></p></li>'
+            f'<span class="q-src">출처: {gr_cite(q["url_en"], "2026-11-29 회차")}</span></li>'
         )
+    weekly_cat = ""
+    if weekly and (weekly.get("category") or {}).get("key") == cat["key"]:
+        wk = weekly["week_start"]
+        wk_rows = "".join(
+            f'<li class="rank-item" data-genrank-source="{e(x["url"])}"><span class="rank-num">{x["rank"]}</span>'
+            f'<div class="rank-body"><div class="rank-name"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}</a></div>'
+            f'<div class="rank-meta"><span class="rank-score">점수 {x["score"]:.1f}</span>'
+            f'<span class="rank-src">{x["rank_change"]} · 출처: {gr_cite(x["url"], wk + " 주간")}</span></div></div></li>'
+            for x in (weekly.get("ranking_rows") or [])[:3]
+        )
+        weekly_cat = f'''<section aria-labelledby="rk-new" class="weekly-cat">
+  <div class="sec-head"><h2 id="rk-new">이번 주 새 순위 미리보기</h2><span class="num">{e(wk)} 주간 · 방법론 v{e(weekly.get("methodology_version") or "-")}</span></div>
+  <p class="small">이 주제는 <strong>{e(wk)} 주간</strong> 응답을 이미 받아 두어 새 순위를 먼저 보여 드립니다. 아래 미국판·한국판 비교 순위는 이번 에디션 기준({e(weekly.get("previous_week"))} 주간)입니다.</p>
+  <ol class="rank-list">{wk_rows}</ol>
+  <p class="tiny">출처: {gr_cite(weekly["category"]["url"], wk + " 주간")} · {gr_cite("https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko", wk + " 주간")}</p>
+</section>'''
     theme = theme_name(meta, cat["theme"])
     body = f'''<main id="main" class="wrap">
 <p class="breadcrumb"><a href="{r}index.html">오늘의 3문제</a> / 주제</p>
@@ -915,14 +1071,16 @@ def build_category(meta, cat, qs_by_slug):
 <section aria-labelledby="rk-en">
   <div class="sec-head"><h2 id="rk-en">미국판 카테고리 순위</h2><span class="num">2026-11-29 회차</span></div>
   <ol class="rank-list">{en_rows}</ol>
-  <p class="tiny">측정 주: 2026-11-29 회차 (12월 월간 에디션) · <a href="{e(cat["url_en"])}" target="_blank" rel="noopener">GenRank.com 카테고리 페이지</a> · 출처: GenRank.com</p>
+  <p class="tiny">측정 주: 2026-11-29 회차 (12월 월간 에디션) · 출처: {gr_cite(cat["url_en"], "2026-11-29 회차")}</p>
 </section>
 
 <section aria-labelledby="rk-ko">
   <div class="sec-head"><h2 id="rk-ko">한국판 카테고리 순위</h2><span class="num">2026-12-20 주간</span></div>
   <ol class="rank-list">{ko_rows}</ol>
-  <p class="tiny">측정 주: 2026-12-20 주간 · <a href="{e(cat["url_ko"])}" target="_blank" rel="noopener">GenRank.com 한국판 카테고리 페이지</a> · 출처: GenRank.com</p>
+  <p class="tiny">측정 주: 2026-12-20 주간 · 출처: {gr_cite(cat["url_ko"], "2026-12-20 주간")}</p>
 </section>
+
+{weekly_cat}
 
 <section aria-labelledby="qs-h">
   <div class="sec-head"><h2 id="qs-h">이 주제의 영어 듣기 문제</h2><span class="num">{len(cat["questions"])}문제</span></div>
@@ -1023,7 +1181,7 @@ def build_predict(meta, categories, questions):
     <summary>{e(reveal_summary)}</summary>
     <p class="pg-answer">정답: <strong>{e(ans)}</strong> — {e(side)} 1위 · {other_note}</p>
     <ol class="rank-list">{rank_html}</ol>
-    <p class="tiny">출처: <a href="{e(side_url)}" target="_blank" rel="noopener">GenRank.com {side} 카테고리</a> · 측정 주: {e(week_label)}</p>
+    <p class="tiny">출처: {gr_cite(side_url, week_label)}</p>
   </details>
 </div>''')
         qlinks = " · ".join(
@@ -1033,7 +1191,7 @@ def build_predict(meta, categories, questions):
   <div class="sec-head"><h2 id="pg-h-{ri}">ROUND {ri} · {e(c["name_ko"])}</h2><span class="num">{e(c["name_en"])}</span></div>
   {stages_html[0]}
   {stages_html[1]}
-  <p class="pg-round-links"><a href="{r}c/{e(c["key"])}/index.html">카테고리 비교 →</a> · <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판</a> · <a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판</a>{(" · " + qlinks) if qlinks else ""}</p>
+  <p class="pg-round-links"><a href="{r}c/{e(c["key"])}/index.html">카테고리 비교 →</a> · {gr_cite(c["url_en"], "2026-11-29 회차")} · {gr_cite(c["url_ko"], "2026-12-20 주간")}{(" · " + qlinks) if qlinks else ""}</p>
 </section>''')
 
     body = f'''<main id="main" class="wrap">
@@ -1078,16 +1236,16 @@ def build_library(meta, categories, questions):
             f = q["clips"][q["featured"]]
             search = f'{q["text"]} {c["name_ko"]} {c["name_en"]} {theme_name(meta, q["theme"])} {slug}'.lower()
             items.append(
-                f'<li class="q-item" data-slug="{e(slug)}" data-level="{e(q["level"])}" data-search="{e(search)}">'
+                f'<li class="q-item" data-slug="{e(slug)}" data-level="{e(q["level"])}" data-search="{e(search)}" data-genrank-source="{e(q["url_en"])}">'
                 f'<a href="{r}q/{e(slug)}/index.html"><span class="q-en" lang="en">{e(q["text"])}</span>'
-                f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a></li>'
+                f'<span class="q-side"><span class="tag level">{e(q["level"])}</span> {fmt_sec(f["seconds"])} →</span></a>'
+                f'<span class="q-src">출처: {gr_cite(q["url_en"], "2026-11-29 회차")}</span></li>'
             )
         blocks.append(
             f'<section class="cat-block" data-cat="{e(c["key"])}"><h3><a href="{r}c/{e(c["key"])}/index.html">{e(c["name_en"])}</a>'
             f'<span class="cat-ko">{e(c["name_ko"])}</span></h3>'
             f'<ul class="q-link-list">{"".join(items)}</ul>'
-            f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
-            f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판</a></p></section>'
+            f'<p class="cat-src">출처: {gr_cite(c["url_en"], "2026-11-29 회차")} · {gr_cite(c["url_ko"], "2026-12-20 주간")}</p></section>'
         )
     body = f'''<main id="main" class="wrap">
 <p class="kicker">에디션 전체</p>
@@ -1106,13 +1264,7 @@ def build_library(meta, categories, questions):
 </div>
 <p class="list-count" id="lib-count">60문제 중 60문제</p>
 <div class="cat-grid" id="lib-list">{"".join(blocks)}</div>
-<div class="state-card state-empty" id="lib-empty" hidden>
-  <span class="state-label">STATE · EMPTY_RESULT</span>
-  <h3>이 조건에 맞는 문제가 없습니다</h3>
-  <p>검색어·난이도·복습함 필터를 함께 고르면 맞는 문제가 없을 수 있습니다. <strong>[필터 초기화]</strong>로 전체 60문제를 다시 보거나 다른 검색어를 넣어 보세요.</p>
-  <div class="btn-row"><button class="btn btn-red" id="lib-reset" type="button">필터 초기화</button><a class="btn btn-quiet" href="{r}index.html">오늘의 3문제로</a></div>
-</div>
-<p class="tiny">난이도(A2·B1)는 발췌 문장의 평균 길이·긴 단어 비율·숫자 개수로 규칙을 정해 붙인 자체 표시입니다. 출처: GenRank.com</p>
+<p class="tiny">난이도(A2·B1)는 발췌 문장의 평균 길이·긴 단어 비율·숫자 개수로 규칙을 정해 붙인 자체 표시입니다. 빈 결과 안내는 필터 결과가 0개일 때만 app.js가 화면에 만듭니다. 출처: GenRank.com</p>
 </main>
 '''
     title = "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기"
@@ -1127,7 +1279,7 @@ def build_library(meta, categories, questions):
     (DIST / "library" / "index.html").write_text(doc, encoding="utf-8")
 
 
-def build_edition(meta, categories, questions):
+def build_edition(meta, categories, questions, weekly=None):
     depth = 2  # w/2026-12/index.html
     r = rel(depth)
     counts = meta["counts"]
@@ -1145,12 +1297,24 @@ def build_edition(meta, categories, questions):
         for name, (prov, w) in sorted(seen.items(), key=lambda kv: -kv[1][1])
     )
     catrows = "".join(
-        f'<li class="cat-row"><a href="{r}c/{e(c["key"])}/index.html"><span class="q-en" lang="en">{e(c["name_en"])}</span>'
+        f'<li class="cat-row" data-genrank-source="{e(c["url_en"])}"><a href="{r}c/{e(c["key"])}/index.html"><span class="q-en" lang="en">{e(c["name_en"])}</span>'
         f'<span class="q-side">{e(c["name_ko"])} →</span></a>'
-        f'<p class="cat-src">출처: <a href="{e(c["url_en"])}" target="_blank" rel="noopener">GenRank.com 미국판 {e(c["name_en"])}</a> · '
-        f'<a href="{e(c["url_ko"])}" target="_blank" rel="noopener">한국판 {e(c["name_ko"])}</a></p></li>'
+        f'<p class="cat-src">출처: {gr_cite(c["url_en"], "2026-11-29 회차")} · {gr_cite(c["url_ko"], "2026-12-20 주간")}</p></li>'
         for c in categories
     )
+    weekly_edition = ""
+    if weekly:
+        w_rows = "".join(
+            f'<li data-genrank-source="{e(x["url"])}"><strong>{x["rank"]}위 {e(x["name"])}</strong> '
+            f'({x["score"]:.1f} · {e(x["rank_change"])}) · {gr_cite(x["url"], weekly["week_start"] + " 주간")}</li>'
+            for x in (weekly.get("ranking_rows") or [])[:3]
+        )
+        weekly_edition = f'''<section>
+  <div class="sec-head"><h2>이번 주 실제 변화 ({e(weekly["previous_week"])} → {e(weekly["week_start"])})</h2><span class="num">한국판 주간 · 방법론 v{e(weekly.get("methodology_version") or "-")}</span></div>
+  <p class="small">새 주간 회차에서 이미 받아 둔 API 응답으로 확인한 변화입니다. 30개 주제 전체 갱신은 다음 자동 갱신에서 반영됩니다.</p>
+  <ul class="wk-movers">{w_rows}</ul>
+  <p class="tiny">출처: {gr_cite(weekly["category"]["url"], weekly["week_start"] + " 주간")}</p>
+</section>'''
     body = f'''<main id="main" class="wrap">
 <p class="kicker">에디션 기록</p>
 <h1>2026년 12월 에디션</h1>
@@ -1179,7 +1343,9 @@ def build_edition(meta, categories, questions):
   <p class="tiny">줄마다 GenRank.com 미국판(2026-11-29 회차)·한국판(2026-12-20 주간) 카테고리 페이지로 가는 링크를 달았습니다. 출처: GenRank.com</p>
 </section>
 
-<p class="tiny">미국판 지수는 월간 에디션으로 운영됩니다. 새 에디션이 나오면 빌드 스크립트가 새 회차 JSON을 받아 다시 정적 생성합니다. 이 사이트의 런타임은 GenRank API를 호출하지 않습니다.</p>
+{weekly_edition}
+
+<p class="tiny">미국판 지수는 월간 에디션으로 운영됩니다. 새 에디션이 나오면 빌드 스크립트가 회차별 캐시(<code>weeks/{{week}}/</code>)를 받아 다시 정적 생성합니다. 이 사이트의 런타임은 GenRank API를 호출하지 않습니다.</p>
 </main>
 '''
     title = "2026년 12월 에디션 (2026-11-29 회차) — They said"
@@ -1194,7 +1360,7 @@ def build_edition(meta, categories, questions):
     (DIST / "w" / "2026-12" / "index.html").write_text(doc, encoding="utf-8")
 
 
-def build_about(meta, questions, discoveries=None):
+def build_about(meta, questions, discoveries=None, weekly=None):
     depth = 1
     r = rel(depth)
     counts = meta["counts"]
@@ -1222,7 +1388,7 @@ def build_about(meta, questions, discoveries=None):
   <div class="sec-head"><h2>쓰는 법</h2><span class="num">02</span></div>
   <p><strong>1. 듣기.</strong> 문제 페이지에서 [듣기]를 누르면 대본이 가려지고 브라우저 영어 음성(en-US)이 대표 발췌를 읽습니다. 속도는 0.8× / 1.0×.</p>
   <p><strong>2. 빈칸 고르기.</strong> 대본의 빈칸에 들어갈 이름을 보기 3개에서 고릅니다. 틀리면 정답 문장이 이 기기의 복습함에 담깁니다.</p>
-  <p><strong>3. 바로 해 보기.</strong> 정답을 고르면 <strong>바로 해 보기</strong> 패널이 열립니다 — 이 문제를 복습함에 담기, 한·미 1위 바로 비교, 같은 주제 다음 문제 / 이 난이도 연습, 표현 카드 복사 중에서 고르면 됩니다.</p>
+  <p><strong>3. 바로 해 보기.</strong> 정답을 고르면 결과 줄에 <strong>다음 1문제 바로 풀기</strong>·(틀렸을 때) <strong>오답 복습</strong>이 바로 붙고, <strong>바로 해 보기</strong> 패널이 열립니다 — 이 문제를 복습함에 담기, 한·미 1위 바로 비교, 다음 1문제 / 같은 주제·이 난이도 연습, 표현 카드 복사 중에서 고르면 됩니다. 아래 <strong>AI 6곳 답변 나란히 비교</strong> 표에서 각 AI가 먼저 꼽은 이름·분량·GenRank.com 원문을 한눈에 비교합니다.</p>
   <p><strong>4. 뜻과 코다.</strong> 발췌에 나온 표현의 짧은 뜻을 확인하고, 같은 카테고리의 한국판 GenRank.com 1위(2026-12-20 주간)와 비교합니다. 정답 직후의 <strong>바로 해 보기</strong>(복습함 저장 · 한·미 1위 비교 · 다음 문제/난이도 연습 · 표현 카드 복사)는 정답 전에는 잠금 미리보기로 보이고, 정답을 고르면 켜집니다.</p>
   <p><strong>5. 30초 예측 게임.</strong> <a href="{r}predict/index.html">누가 1위라 말했을까?</a>에서 미국 AI와 한국 AI가 같은 주제(선케어 · 스낵 · 수면 용품)에서 1위로 꼽은 이름을 4지선다로 6번 예측합니다. 정답과 순위는 접힌 상자에 있고 보기를 고르면 바로 열립니다. 게임 주제 3개는 듣기 문제 60개의 정답 이름과 겹치지 않는 주제만 골랐습니다.</p>
   <p>홈에서는 난이도(A2·B1)와 주제를 고르고, 날짜마다 다른 3문제를 받습니다. 오늘 푼 문제·틀린 문장·복습함에 담은 문제는 기기(localStorage)에만 저장되며 로그인·서버 전송이 없습니다.</p>
@@ -1236,6 +1402,12 @@ def build_about(meta, questions, discoveries=None):
 </section>
 
 <section class="rule-top">
+  <div class="sec-head"><h2>이번 주 실제 변화 (v4)</h2><span class="num">02-C</span></div>
+  <p>한국판 <strong>2026-12-27 주간</strong>(방법론 v7.3)이 완료되어, 이미 저장해 둔 API 응답으로 확인한 변화를 홈·라면 카테고리·에디션 페이지에 먼저 보여 줍니다(라면·간편식 순위 1개 주제 + 라면 질문 3개 응답). 30개 주제 전체는 다음 자동 갱신에서 반영됩니다.</p>
+  <p class="small">계산 코드: <code>scripts/derive_weekly_update.py</code> → <code>data/they-said/weekly-update.json</code>. 출처: <a href="https://www.genrank.com/ko-kr/c/products-food-instant" target="_blank" rel="noopener">GenRank.com 한국판 라면 및 간편식</a> · <a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal" target="_blank" rel="noopener">라면 질문 원문</a></p>
+</section>
+
+<section class="rule-top">
   <div class="sec-head"><h2>데이터와 방법</h2><span class="num">03</span></div>
   <table class="data-table">
     <tr><th>API</th><td><code>GET /categories?language=en · ko</code> (limit=1000) — 카테고리 key 확인 (캐시 재사용)</td></tr>
@@ -1246,7 +1418,7 @@ def build_about(meta, questions, discoveries=None):
     <tr><th>회차 확인</th><td>캐시해 둔 <code>/runs?language=en</code> · <code>/runs?language=ko</code> — 회차·방법론 버전 확인</td></tr>
   </table>
   <p class="small" style="margin-top:10px">Base URL: <code>https://www.genrank.com/api/v2</code> · 전부 GET · 인증은 빌드 환경변수(<code>GENRANK_API_KEY</code>). 빌드 스크립트(<code>scripts/fetch_genrank.py</code>)만 GenRank API를 부릅니다. API 키는 환경변수에서만 읽고 저장소·화면·빌드 결과에 남기지 않습니다. 완성된 정적 페이지는 런타임에 API를 호출하지 않습니다.</p>
-  <p class="small"><strong>자동 갱신:</strong> GitHub Actions <code>.github/workflows/refresh-data.yml</code> — 매주 월요일 03:00 UTC(12:00 KST)와 수동 실행(<code>workflow_dispatch</code>) 때 <code>secrets.GENRANK_API_KEY</code>가 설정돼 있으면 새 회차 캐시를 받고 <code>derive_dataset.py</code> → <code>build.py</code> → 스포일러 감사 게이트 → 커밋·배포를 실행합니다. 키가 없으면 실패하지 않고 기존 자료를 그대로 두며 안내 로그만 남깁니다. 일요일 KST는 API 한도가 10/분·100/일이라 151건이 드는 전체 수집을 할 수 없고 새 한국판 회차도 일요일 밤~월요일에 완료되므로 월요일 12:00 KST에 돌립니다.</p>
+  <p class="small"><strong>자동 갱신:</strong> GitHub Actions <code>.github/workflows/refresh-data.yml</code> — 매주 월요일 03:00 UTC(12:00 KST)와 수동 실행(<code>workflow_dispatch</code>) 때 <code>secrets.GENRANK_API_KEY</code>가 설정돼 있으면 <code>/runs</code>로 새 회차를 확인하고, 회차별 캐시(<code>weeks/{{week_start}}/{{lang}}/...</code>)에 <strong>새 회차 폴더로 받아</strong> <code>derive_dataset.py</code> → <code>build.py</code> → 스포일러 감사 게이트 → 커밋·배포를 실행합니다. <code>fetch_genrank.py</code>는 같은 회차 파일만 재사용하고 회차가 다르면 새로 받습니다(<code>--latest</code>·<code>--week-start</code>·<code>--force</code> 지원). 키가 없으면 실패하지 않고 기존 자료를 그대로 두며 안내 로그만 남깁니다. 일요일 KST는 API 한도가 10/분·100/일이라 151건이 드는 전체 수집을 할 수 없고 새 한국판 회차도 일요일 밤~월요일에 완료되므로 월요일 12:00 KST에 돌립니다.</p>
   <p class="small">화면에 보이는 데이터 원문: <a href="https://www.genrank.com/en-us" target="_blank" rel="noopener">GenRank.com 미국판 2026년 12월 에디션</a> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">한국판 2026-12-20 주간</a> · <a href="https://www.genrank.com/en-us/q/coffee-brands" target="_blank" rel="noopener">질문 원문 예시</a> · <a href="https://www.genrank.com/en-us/c/products-food-coffee" target="_blank" rel="noopener">카테고리 순위 예시</a></p>
 </section>
 
@@ -1343,7 +1515,7 @@ def build_offline(meta):
   <div class="state-card state-error">
     <span class="state-label">STATE · OFFLINE / DATA_LOAD_FAILED</span>
     <h3>오프라인 상태입니다 · 자료를 불러오지 못했습니다</h3>
-    <p>They said는 각 페이지 HTML 안에 자료를 담은 정적 사이트입니다. 인터넷이 끊겼을 때는 상단에 “오프라인 상태입니다. 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다” 안내가 뜨고, 이미 열린 페이지는 계속 풀 수 있습니다. 페이지의 자료(JSON)를 읽지 못하면 첫 화면·문제 페이지에 “문제 목록을 불러오지 못했습니다” 카드와 <strong>[다시 시도]</strong> 버튼이 나타나며, 마지막으로 받아 둔 2026년 12월 에디션(2026-11-29 회차)으로 돌아갈 수 있습니다.</p>
+    <p>They said는 각 페이지 HTML 안에 자료를 담은 정적 사이트입니다. <strong>정상 상태의 첫 HTML에는 오류 안내 문구를 넣지 않았습니다.</strong> 실제로 자료(JSON)를 읽지 못했을 때만 app.js가 오류 카드를 동적으로 만들고, 인터넷이 끊겼을 때는 오프라인 이벤트가 발생했을 때만 상단 배너를 만듭니다. 이미 열린 페이지는 계속 풀 수 있으며, 마지막으로 받아 둔 2026년 12월 에디션(2026-11-29 회차)으로 돌아갈 수 있습니다.</p>
     <div class="btn-row"><a class="btn btn-red" href="">다시 시도</a><a class="btn btn-quiet" href="{r}w/2026-12/index.html">마지막 회차 안내 →</a></div>
   </div>
 </section>
@@ -1387,7 +1559,7 @@ def build_sitemap(meta, categories, questions):
     rows = []
     for path, pr, freq in urls:
         rows.append(
-            f'  <url><loc>{e(canon(path))}</loc><lastmod>2026-12-26</lastmod>'
+            f'  <url><loc>{e(canon(path))}</loc><lastmod>{BUILD_DATE}</lastmod>'
             f'<changefreq>{freq}</changefreq><priority>{pr}</priority></url>'
         )
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1529,11 +1701,17 @@ def main():
     today_slugs = [t["slug"] for t in today]
 
     discoveries = compute_discoveries(ds)
-    build_home(meta, categories, questions, qs_by_slug, index_items, today_slugs, discoveries=discoveries)
+    weekly = None
+    if WEEKLY_UPDATE_FILE.exists():
+        try:
+            weekly = json.loads(WEEKLY_UPDATE_FILE.read_text(encoding="utf-8"))
+        except Exception as ex:
+            print("weekly-update.json 읽기 실패:", ex, file=sys.stderr)
+    build_home(meta, categories, questions, qs_by_slug, index_items, today_slugs, discoveries=discoveries, weekly=weekly)
     build_predict(meta, categories, questions)
     build_library(meta, categories, questions)
-    build_edition(meta, categories, questions)
-    build_about(meta, questions, discoveries=discoveries)
+    build_edition(meta, categories, questions, weekly=weekly)
+    build_about(meta, questions, discoveries=discoveries, weekly=weekly)
     build_offline(meta)
     build_404(meta)
 
@@ -1544,9 +1722,9 @@ def main():
         next_q = ordered[i + 1] if i + 1 < len(ordered) else None
         sibs = [s for s in cat_by_key[q["category"]]["questions"] if s != q["slug"]]
         sibling_q = qs_by_slug[sibs[0]] if sibs else None
-        build_question(meta, cat_by_key[q["category"]], q, i + 1, len(ordered), prev_q, next_q, sibling_q=sibling_q)
+        build_question(meta, cat_by_key[q["category"]], q, i + 1, len(ordered), prev_q, next_q, sibling_q=sibling_q, first_q=ordered[0])
     for c in categories:
-        build_category(meta, c, qs_by_slug)
+        build_category(meta, c, qs_by_slug, weekly=weekly)
     build_sitemap(meta, categories, questions)
 
     if not NO_OG:

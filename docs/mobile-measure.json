@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T21:20:45+09:00",
+ "generated_at": "2026-12-27T12:07:22+09:00",
  "base": "local static server (dist/)",
  "widths": {
   "320": {
@@ -19,12 +19,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 316,
+     "targets": 421,
      "smallCount": 0,
      "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
      "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
      "hasSource": true,
-     "bodyTextLen": 17890
+     "bodyTextLen": 31003
     },
     {
      "page": "library",
@@ -35,12 +35,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 173,
+     "targets": 233,
      "smallCount": 0,
      "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
      "h1": "전체 60문제",
      "hasSource": true,
-     "bodyTextLen": 6036
+     "bodyTextLen": 13133
     },
     {
      "page": "edition",
@@ -51,12 +51,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 110,
+     "targets": 114,
      "smallCount": 0,
      "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
      "h1": "2026년 12월 에디션",
      "hasSource": true,
-     "bodyTextLen": 3773
+     "bodyTextLen": 6720
     },
     {
      "page": "predict",
@@ -72,7 +72,7 @@
      "title": "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said",
      "h1": "누가 1위라 말했을까?",
      "hasSource": true,
-     "bodyTextLen": 2351
+     "bodyTextLen": 2671
     },
     {
      "page": "about",
@@ -83,12 +83,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 32,
+     "targets": 34,
      "smallCount": 0,
      "title": "소개와 자료 안내 — They said",
      "h1": "They said는 무엇인가요",
      "hasSource": true,
-     "bodyTextLen": 4986
+     "bodyTextLen": 5530
     },
     {
      "page": "offline",
@@ -104,7 +104,7 @@
      "title": "자료를 받지 못했을 때 — They said",
      "h1": "자료를 받지 못했을 때",
      "hasSource": true,
-     "bodyTextLen": 1593
+     "bodyTextLen": 1572
     },
     {
      "page": "question-sunscreens",
@@ -115,12 +115,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best sunscreens?",
      "hasSource": true,
-     "bodyTextLen": 1932
+     "bodyTextLen": 2213
     },
     {
      "page": "question-coffee",
@@ -131,12 +131,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best coffee brands?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2158
     },
     {
      "page": "question-running",
@@ -147,12 +147,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 64,
+     "targets": 73,
      "smallCount": 0,
      "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best running shoes for beginners?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2194
     },
     {
      "page": "category",
@@ -168,7 +168,7 @@
      "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
      "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
      "hasSource": true,
-     "bodyTextLen": 1183
+     "bodyTextLen": 1606
     },
     {
      "page": "notfound",
@@ -205,12 +205,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 316,
+     "targets": 421,
      "smallCount": 0,
      "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
      "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
      "hasSource": true,
-     "bodyTextLen": 17890
+     "bodyTextLen": 31003
     },
     {
      "page": "library",
@@ -221,12 +221,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 173,
+     "targets": 233,
      "smallCount": 0,
      "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
      "h1": "전체 60문제",
      "hasSource": true,
-     "bodyTextLen": 6036
+     "bodyTextLen": 13133
     },
     {
      "page": "edition",
@@ -237,12 +237,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 110,
+     "targets": 114,
      "smallCount": 0,
      "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
      "h1": "2026년 12월 에디션",
      "hasSource": true,
-     "bodyTextLen": 3773
+     "bodyTextLen": 6720
     },
     {
      "page": "predict",
@@ -258,7 +258,7 @@
      "title": "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said",
      "h1": "누가 1위라 말했을까?",
      "hasSource": true,
-     "bodyTextLen": 2351
+     "bodyTextLen": 2671
     },
     {
      "page": "about",
@@ -269,12 +269,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 32,
+     "targets": 34,
      "smallCount": 0,
      "title": "소개와 자료 안내 — They said",
      "h1": "They said는 무엇인가요",
      "hasSource": true,
-     "bodyTextLen": 4986
+     "bodyTextLen": 5530
     },
     {
      "page": "offline",
@@ -290,7 +290,7 @@
      "title": "자료를 받지 못했을 때 — They said",
      "h1": "자료를 받지 못했을 때",
      "hasSource": true,
-     "bodyTextLen": 1593
+     "bodyTextLen": 1572
     },
     {
      "page": "question-sunscreens",
@@ -301,12 +301,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best sunscreens?",
      "hasSource": true,
-     "bodyTextLen": 1932
+     "bodyTextLen": 2213
     },
     {
      "page": "question-coffee",
@@ -317,12 +317,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best coffee brands?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2158
     },
     {
      "page": "question-running",
@@ -333,12 +333,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 64,
+     "targets": 73,
      "smallCount": 0,
      "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best running shoes for beginners?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2194
     },
     {
      "page": "category",
@@ -354,7 +354,7 @@
      "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
      "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
      "hasSource": true,
-     "bodyTextLen": 1183
+     "bodyTextLen": 1606
     },
     {
      "page": "notfound",
@@ -391,12 +391,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 316,
+     "targets": 421,
      "smallCount": 0,
      "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
      "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
      "hasSource": true,
-     "bodyTextLen": 17890
+     "bodyTextLen": 31003
     },
     {
      "page": "library",
@@ -407,12 +407,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 173,
+     "targets": 233,
      "smallCount": 0,
      "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
      "h1": "전체 60문제",
      "hasSource": true,
-     "bodyTextLen": 6036
+     "bodyTextLen": 13133
     },
     {
      "page": "edition",
@@ -423,12 +423,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 110,
+     "targets": 114,
      "smallCount": 0,
      "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
      "h1": "2026년 12월 에디션",
      "hasSource": true,
-     "bodyTextLen": 3773
+     "bodyTextLen": 6720
     },
     {
      "page": "predict",
@@ -444,7 +444,7 @@
      "title": "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said",
      "h1": "누가 1위라 말했을까?",
      "hasSource": true,
-     "bodyTextLen": 2351
+     "bodyTextLen": 2671
     },
     {
      "page": "about",
@@ -455,12 +455,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 32,
+     "targets": 34,
      "smallCount": 0,
      "title": "소개와 자료 안내 — They said",
      "h1": "They said는 무엇인가요",
      "hasSource": true,
-     "bodyTextLen": 4986
+     "bodyTextLen": 5530
     },
     {
      "page": "offline",
@@ -476,7 +476,7 @@
      "title": "자료를 받지 못했을 때 — They said",
      "h1": "자료를 받지 못했을 때",
      "hasSource": true,
-     "bodyTextLen": 1593
+     "bodyTextLen": 1572
     },
     {
      "page": "question-sunscreens",
@@ -487,12 +487,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best sunscreens?",
      "hasSource": true,
-     "bodyTextLen": 1932
+     "bodyTextLen": 2213
     },
     {
      "page": "question-coffee",
@@ -503,12 +503,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best coffee brands?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2158
     },
     {
      "page": "question-running",
@@ -519,12 +519,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 64,
+     "targets": 73,
      "smallCount": 0,
      "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best running shoes for beginners?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2194
     },
     {
      "page": "category",
@@ -540,7 +540,7 @@
      "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
      "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
      "hasSource": true,
-     "bodyTextLen": 1183
+     "bodyTextLen": 1606
     },
     {
      "page": "notfound",
@@ -577,12 +577,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 316,
+     "targets": 421,
      "smallCount": 0,
      "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
      "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
      "hasSource": true,
-     "bodyTextLen": 17890
+     "bodyTextLen": 31003
     },
     {
      "page": "library",
@@ -593,12 +593,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 173,
+     "targets": 233,
      "smallCount": 0,
      "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
      "h1": "전체 60문제",
      "hasSource": true,
-     "bodyTextLen": 6036
+     "bodyTextLen": 13133
     },
     {
      "page": "edition",
@@ -609,12 +609,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 110,
+     "targets": 114,
      "smallCount": 0,
      "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
      "h1": "2026년 12월 에디션",
      "hasSource": true,
-     "bodyTextLen": 3773
+     "bodyTextLen": 6720
     },
     {
      "page": "predict",
@@ -630,7 +630,7 @@
      "title": "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said",
      "h1": "누가 1위라 말했을까?",
      "hasSource": true,
-     "bodyTextLen": 2351
+     "bodyTextLen": 2671
     },
     {
      "page": "about",
@@ -641,12 +641,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 32,
+     "targets": 34,
      "smallCount": 0,
      "title": "소개와 자료 안내 — They said",
      "h1": "They said는 무엇인가요",
      "hasSource": true,
-     "bodyTextLen": 4986
+     "bodyTextLen": 5530
     },
     {
      "page": "offline",
@@ -662,7 +662,7 @@
      "title": "자료를 받지 못했을 때 — They said",
      "h1": "자료를 받지 못했을 때",
      "hasSource": true,
-     "bodyTextLen": 1593
+     "bodyTextLen": 1572
     },
     {
      "page": "question-sunscreens",
@@ -673,12 +673,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best sunscreens?",
      "hasSource": true,
-     "bodyTextLen": 1932
+     "bodyTextLen": 2213
     },
     {
      "page": "question-coffee",
@@ -689,12 +689,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best coffee brands?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2158
     },
     {
      "page": "question-running",
@@ -705,12 +705,12 @@
      "overflowEls": [
       "a.skip right=-9912"
      ],
-     "targets": 64,
+     "targets": 73,
      "smallCount": 0,
      "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best running shoes for beginners?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2194
     },
     {
      "page": "category",
@@ -726,7 +726,7 @@
      "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
      "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
      "hasSource": true,
-     "bodyTextLen": 1183
+     "bodyTextLen": 1606
     },
     {
      "page": "notfound",
@@ -763,12 +763,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 316,
+     "targets": 421,
      "smallCount": 0,
      "title": "They said — 미국 AI 답변 원문으로 3분 영어 듣기 | GenRank.com 2026년 12월 에디션",
      "h1": "미국 AI가 'best'라고 말할 때, 어떤 영어를 쓸까?",
      "hasSource": true,
-     "bodyTextLen": 17890
+     "bodyTextLen": 31003
     },
     {
      "page": "library",
@@ -779,12 +779,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 173,
+     "targets": 233,
      "smallCount": 0,
      "title": "전체 60문제 — They said | GenRank.com 미국판 AI 답변 원문 영어 듣기",
      "h1": "전체 60문제",
      "hasSource": true,
-     "bodyTextLen": 6036
+     "bodyTextLen": 13133
     },
     {
      "page": "edition",
@@ -795,12 +795,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 110,
+     "targets": 114,
      "smallCount": 0,
      "title": "2026년 12월 에디션 (2026-11-29 회차) — They said",
      "h1": "2026년 12월 에디션",
      "hasSource": true,
-     "bodyTextLen": 3773
+     "bodyTextLen": 6720
     },
     {
      "page": "predict",
@@ -816,7 +816,7 @@
      "title": "누가 1위라 말했을까? — 미국 AI vs 한국 AI 1위 예측 게임 | They said",
      "h1": "누가 1위라 말했을까?",
      "hasSource": true,
-     "bodyTextLen": 2351
+     "bodyTextLen": 2671
     },
     {
      "page": "about",
@@ -827,12 +827,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 32,
+     "targets": 34,
      "smallCount": 0,
      "title": "소개와 자료 안내 — They said",
      "h1": "They said는 무엇인가요",
      "hasSource": true,
-     "bodyTextLen": 4986
+     "bodyTextLen": 5530
     },
     {
      "page": "offline",
@@ -848,7 +848,7 @@
      "title": "자료를 받지 못했을 때 — They said",
      "h1": "자료를 받지 못했을 때",
      "hasSource": true,
-     "bodyTextLen": 1593
+     "bodyTextLen": 1572
     },
     {
      "page": "question-sunscreens",
@@ -859,12 +859,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best sunscreens? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best sunscreens?",
      "hasSource": true,
-     "bodyTextLen": 1932
+     "bodyTextLen": 2213
     },
     {
      "page": "question-coffee",
@@ -875,12 +875,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 65,
+     "targets": 74,
      "smallCount": 0,
      "title": "What are the best coffee brands? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best coffee brands?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2158
     },
     {
      "page": "question-running",
@@ -891,12 +891,12 @@
      "overflowEls": [
       "a.skip right=-9911"
      ],
-     "targets": 64,
+     "targets": 73,
      "smallCount": 0,
      "title": "What are the best running shoes for beginners? — They said | 미국 AI 답변 원문 듣기 · 2026년 12월 에디션",
      "h1": "What are the best running shoes for beginners?",
      "hasSource": true,
-     "bodyTextLen": 1874
+     "bodyTextLen": 2194
     },
     {
      "page": "category",
@@ -912,7 +912,7 @@
      "title": "Keyboards, Mice & Peripherals (키보드, 마우스 및 주변기기) — They said | GenRank.com 2026년 12월 에디션",
      "h1": "Keyboards, Mice & Peripherals키보드, 마우스 및 주변기기",
      "hasSource": true,
-     "bodyTextLen": 1183
+     "bodyTextLen": 1606
     },
     {
      "page": "notfound",
@@ -936,15 +936,15 @@
  "interactions": {
   "home_initial_items": 3,
   "home_initial_slugs": [
-   "travel-booking-sites-offer-deals",
-   "smart-speakers-capable-reliable",
-   "products-better-sleep"
+   "coffee-brands-offer-value-money",
+   "travel-booking-platforms-trusted",
+   "smartwatches-everyday-use"
   ],
   "home_progress_initial": "오늘 3문제 중 0문제 완료",
   "home_after_theme_food": [
-   "soft-drinks-people-cutting-back-sugar",
-   "tea-brands-relaxation-winding-down",
-   "milk-dairy-brands"
+   "tea-brands",
+   "milk-dairy-brands",
+   "coffee-brands"
   ],
   "home_theme_pressed": "true",
   "home_after_play_status": "조건에 맞는 3문제를 다시 골랐습니다.",
@@ -958,11 +958,11 @@
   "coffee_extra_blanks_total": 1,
   "coffee_clips_spoiler_present": 1,
   "coffee_clips_spoiler_open_initial": false,
-  "coffee_clips_spoiler_summary_initial": "AI 6곳 원문 발췌 모두 보기 (정답 확인 후 열기 권장)",
+  "coffee_clips_spoiler_summary_initial": "AI 6곳 답변 나란히 비교 (정답 확인 후 열기 권장)",
   "coffee_coda_spoiler_present": 1,
   "coffee_coda_spoiler_open_initial": false,
   "coffee_coda_spoiler_summary_initial": "미국판 vs 한국판 1위 비교 (정답 확인 후 열기)",
-  "coffee_coda_source_visible": "출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20",
+  "coffee_coda_source_visible": "출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20 · genrank.com/en-us/c/products-food-coffee · 측정 주 2026-11-29 회차 · genrank.com/ko-kr/c/products-food-coffee · 측정 주 2026-12-20 주간",
   "coffee_script_hidden_on_play": true,
   "coffee_play_label_on_play": "듣는 중",
   "coffee_script_toggle_after_stop": "스크립트 보기",
@@ -987,7 +987,7 @@
    ]
   ],
   "coffee_clips_spoiler_open_after": true,
-  "coffee_clips_spoiler_summary_after": "AI 6곳 원문 발췌 모두 보기 (정답 공개됨)",
+  "coffee_clips_spoiler_summary_after": "AI 6곳 답변 나란히 비교 (정답 공개됨)",
   "coffee_coda_spoiler_open_after": true,
   "coffee_coda_spoiler_summary_after": "미국판 vs 한국판 1위 비교 (정답 공개됨)",
   "coffee_coda_rank_items": 6,
@@ -1010,9 +1010,9 @@
   "home_next_visible": true,
   "home_next_set_changed": true,
   "home_next_set_slugs": [
-   "value-smartphones-price",
-   "noise-cancelling-headphones-available",
-   "vacuums-homes-pets"
+   "hotel-chains",
+   "fitness-workout-apps",
+   "self-help-books-personal-growth"
   ],
   "home_progress_after_next": "오늘 3문제 중 0문제 완료",
   "home_review_copy_status": "복습함 1개를 복사했습니다.",
@@ -1029,14 +1029,14 @@
   "nojs_clip_rows": 5,
   "nojs_clips_spoiler_present": 1,
   "nojs_clips_spoiler_open": false,
-  "nojs_clips_spoiler_text_len": 2471,
+  "nojs_clips_spoiler_text_len": 3090,
   "nojs_blanks": 2,
   "nojs_coda_spoiler_present": 1,
   "nojs_coda_spoiler_open": false,
-  "nojs_coda_details_text_len": 680,
+  "nojs_coda_details_text_len": 927,
   "nojs_coda_rank_items": 6,
   "nojs_has_source": true,
-  "nojs_coda_links": 14
+  "nojs_coda_links": 16
  },
  "console_errors": [],
  "interaction_console_errors": [],

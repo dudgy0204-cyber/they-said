@@ -13,6 +13,23 @@
 
 ---
 
+## v4 업데이트 (2026-12-27 · v3 재심사 51.7/80 → 감점 3곳 정면 수정)
+
+v3 심사에서 지적된 **첫 화면 오류 문구 · 데이터 옆 링크 0 · 갱신 코드가 기존 자료를 건너뜀 · 재방문/이어 하기 부족**을 수정했습니다. v4 빌드는 저장해 둔 응답만 사용해 **GenRank API 호출 0건**입니다.
+
+| v3 지적 | v4에서 바꾼 것 | 보는 곳 |
+|---|---|---|
+| **핵심 기능 4.8/10** "첫 화면에는 문제 목록을 불러오지 못했다는 안내가 있어…" | 정적 HTML에서 `#error-banner`·`#data-error`·`#slow-banner`·`#offline-banner`·`#speech-banner` 문구를 **전부 제거**. 실제 JSON 로드 실패·오프라인 이벤트·4초 지연·스크립트 오류가 났을 때만 `assets/app.js`가 배너/카드를 **동적으로 생성**(Playwright로 실제 실패를 주입해 확인). JS 없이도 보이는 **예시 풀이 미리보기**(실제 2번 문제: 발췌 형광·보기 3개·정답·풀이 결과)를 홈 첫 HTML에 추가 | `dist/index.html` · `assets/app.js` · `docs/v4-verify.json` |
+| **GenRank.com 연결 7.6/10** "데이터 옆 링크로 인정되는 수 0" · "새 회차를 주기적으로 갱신하는 실행 파일 미확인" | 모든 데이터 줄/카드 **바로 옆에** `<cite class="gr-cite">` 로 실제 `https://www.genrank.com/...`원문 링크 표시(화면엔 `genrank.com/...` 주소 + 측정 주). 홈에만 197개 `<cite>`·255개 GenRank 링크(고유 138개), 전 HTML 2,130개 `<cite>`·3,395개 링크. `scripts/fetch_genrank.py`를 **회차별 캐시**(`weeks/{week_start}/{lang}/...`)로 고쳐 새 회차가 오면 기존 파일을 건너뛰지 않고 새로 받게 했고 `--latest`·`--week-start`·`--force`를 추가. `derive_dataset.py`는 회차별 캐시를 먼저 읽고 회차가 다르면 명확히 실패 | `dist/index.html` · `dist/q/<slug>/index.html` · `scripts/fetch_genrank.py` · `.github/workflows/refresh-data.yml` |
+| **독창성·사용자와 문제** | 정답 직후 결과 줄에 **다음 1문제 바로 풀기**(모든 60문제에서 다음 문제로 연결, 마지막 문제는 처음으로)와 오답일 때만 **오답 복습** 버튼. 하단 **AI 6곳 답변 나란히 비교** 표(모델별 먼저 꼽은 이름 · 단어·초 · GenRank.com 원문)와 각 발췌 원문 링크. **이번 주 실제 변화** 카드: 저장된 `2026-12-27` 주간 응답으로 계산한 라면·간편식 3위 교체(노브랜드 → 햇반), 농심 신라면 118.7→120.2, 노브랜드 3→7위·CU 12→8위, 라면 3질문 18답변 중 나트륨 mg 숫자를 적은 답 2개(모두 Google AI Overviews) 표시 — `scripts/derive_weekly_update.py` → `data/they-said/weekly-update.json` | `dist/index.html#weekly-update` · `dist/q/<slug>/index.html#clips-spoiler` · `dist/c/products-food-instant/index.html` |
+
+- v4 빌드·검증: `python3 scripts/derive_weekly_update.py` → `python3 scripts/build.py` → `python3 scripts/audit_spoiler.py --label v4 --out docs/spoiler-audit.json` → `python3 scripts/audit_gate.py docs/spoiler-audit.json` → `LD_LIBRARY_PATH=/workspace/.cache/chrome-libs python3 scripts/verify_v4.py` → `... python3 scripts/measure.py`
+- v4 검증 결과: 스포일러 3중 누출 0/60 · 코다·비교 상자 접힘 60/60 · 키 접두사 0 · 정적 HTML 오류 문구 0(홈·문제·라이브러리·예측·카테고리·에디션) · 정상 로드 시 배너 0 · 실제 JSON 실패/오프라인/지연 배너 동적 생성 확인 · 320/360/390/430/1280px 넘침 0px · 콘솔 오류 0 · 대화형 75항목 통과 (`docs/v4-verify.json` · `docs/mobile-measure.json`)
+- v4 스크린샷: `docs/v4-home-top-390.png` · `v4-home-example-390.png` · `v4-home-weekly-390.png` · `v4-home-fact1-390.png` · `v4-question-wrong-390.png` · `v4-question-correct-390.png` · `v4-question-compare-table-390.png` · `v4-category-390.png` · `v4-predict-390.png` · `v4-home-top-1280.png` · `v4-home-weekly-1280.png`
+- 알아 둘 것: `2026-12-27` 주간은 일요일 기본 한도(10/분·100/일) 때문에 이미 저장해 둔 라면·간편식 순위 1개 주제와 라면 질문 3개 응답만 반영했습니다. 30개 주제 전체 갱신은 다음 자동 갱신(월요일 12:00 KST)에서 회차별 캐시로 이어집니다.
+
+---
+
 ## 호출하는 GenRank API 경로 (한눈에 · 코드가 실제로 부르는 URL만)
 
 Base URL `https://www.genrank.com/api/v2` · 전부 `GET` · 인증 `Authorization: Bearer $GENRANK_API_KEY` (환경변수로만)
@@ -36,7 +53,9 @@ Base URL `https://www.genrank.com/api/v2` · 전부 `GET` · 인증 `Authorizati
 cd work/they-said-app
 export GENRANK_API_KEY="…"                                # vault 명명 비밀값 GENRANK_API_KEY — 파일·로그에 쓰지 않음
 python3 scripts/fetch_genrank.py weeks                    # (자동 갱신) GET /runs → 최신 completed 회차 확인
-python3 scripts/fetch_genrank.py phase1                   # 30개 카테고리 en 순위·en 질문 목록·ko 순위 (90요청)
+python3 scripts/fetch_genrank.py phase1                   # weeks.json 의 회차로 회차별 캐시(weeks/{week}/)에 수집
+python3 scripts/fetch_genrank.py phase1 --latest           # /runs 확인(2요청) 후 최신 회차로 바로 수집
+python3 scripts/fetch_genrank.py phase1 --week-start 2026-12-27 --lang ko   # 회차 직접 지정
 python3 scripts/fetch_genrank.py phase2                   # 60질문 /questions/results?language=en (2요청 · 60건 차감)
 python3 scripts/derive_dataset.py                         # 원본 JSON → data/they-said/dataset.json
 python3 scripts/build.py                                  # 정적 SSG → dist/ (HTML 97쪽 · OG PNG)

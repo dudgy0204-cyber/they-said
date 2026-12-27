@@ -1,6 +1,6 @@
 # They said — 모바일 폭 실측표
 
-- 측정: 2026-12-26T21:20:45+09:00 KST · Playwright(Chromium headless) · 로컬 정적 서버(`dist/`)
+- 측정: 2026-12-27T12:07:22+09:00 KST · Playwright(Chromium headless) · 로컬 정적 서버(`dist/`)
 - 페이지: 홈 · 전체 60문제 · 12월 에디션 · 안내 · 자료 상태 · 문제 3개(가장 긴 보기 포함) · 카테고리 · 404 = 11개
 - 판정 기준: `scrollWidth <= innerWidth`(가로 넘침 0px), 콘솔 오류 0건, 버튼류 터치 타깃 44px 이상
 
@@ -16,24 +16,24 @@
 
 | 페이지 | 320 inner / scroll | 390 inner / scroll | 430 inner / scroll | 본문 글자 수(390) | 출처 표기 |
 |---|---:|---:|---:|---:|---|
-| home | 320 / 320 | 390 / 390 | 430 / 430 | 17890 | 예 |
-| library | 320 / 320 | 390 / 390 | 430 / 430 | 6036 | 예 |
-| edition | 320 / 320 | 390 / 390 | 430 / 430 | 3773 | 예 |
-| predict | 320 / 320 | 390 / 390 | 430 / 430 | 2351 | 예 |
-| about | 320 / 320 | 390 / 390 | 430 / 430 | 4986 | 예 |
-| offline | 320 / 320 | 390 / 390 | 430 / 430 | 1593 | 예 |
-| question-sunscreens | 320 / 320 | 390 / 390 | 430 / 430 | 1932 | 예 |
-| question-coffee | 320 / 320 | 390 / 390 | 430 / 430 | 1874 | 예 |
-| question-running | 320 / 320 | 390 / 390 | 430 / 430 | 1874 | 예 |
-| category | 320 / 320 | 390 / 390 | 430 / 430 | 1183 | 예 |
+| home | 320 / 320 | 390 / 390 | 430 / 430 | 31003 | 예 |
+| library | 320 / 320 | 390 / 390 | 430 / 430 | 13133 | 예 |
+| edition | 320 / 320 | 390 / 390 | 430 / 430 | 6720 | 예 |
+| predict | 320 / 320 | 390 / 390 | 430 / 430 | 2671 | 예 |
+| about | 320 / 320 | 390 / 390 | 430 / 430 | 5530 | 예 |
+| offline | 320 / 320 | 390 / 390 | 430 / 430 | 1572 | 예 |
+| question-sunscreens | 320 / 320 | 390 / 390 | 430 / 430 | 2213 | 예 |
+| question-coffee | 320 / 320 | 390 / 390 | 430 / 430 | 2158 | 예 |
+| question-running | 320 / 320 | 390 / 390 | 430 / 430 | 2194 | 예 |
+| category | 320 / 320 | 390 / 390 | 430 / 430 | 1606 | 예 |
 | notfound | 320 / 320 | 390 / 390 | 430 / 430 | 90 | 예 |
 
 ## 상호작용 확인 (390px · 콘솔 오류 0건)
 
 - `home_initial_items`: 3
-- `home_initial_slugs`: ['travel-booking-sites-offer-deals', 'smart-speakers-capable-reliable', 'products-better-sleep']
+- `home_initial_slugs`: ['coffee-brands-offer-value-money', 'travel-booking-platforms-trusted', 'smartwatches-everyday-use']
 - `home_progress_initial`: 오늘 3문제 중 0문제 완료
-- `home_after_theme_food`: ['soft-drinks-people-cutting-back-sugar', 'tea-brands-relaxation-winding-down', 'milk-dairy-brands']
+- `home_after_theme_food`: ['tea-brands', 'milk-dairy-brands', 'coffee-brands']
 - `home_theme_pressed`: true
 - `home_after_play_status`: 조건에 맞는 3문제를 다시 골랐습니다.
 - `home_speech_supported`: True
@@ -46,11 +46,11 @@
 - `coffee_extra_blanks_total`: 1
 - `coffee_clips_spoiler_present`: 1
 - `coffee_clips_spoiler_open_initial`: False
-- `coffee_clips_spoiler_summary_initial`: AI 6곳 원문 발췌 모두 보기 (정답 확인 후 열기 권장)
+- `coffee_clips_spoiler_summary_initial`: AI 6곳 답변 나란히 비교 (정답 확인 후 열기 권장)
 - `coffee_coda_spoiler_present`: 1
 - `coffee_coda_spoiler_open_initial`: False
 - `coffee_coda_spoiler_summary_initial`: 미국판 vs 한국판 1위 비교 (정답 확인 후 열기)
-- `coffee_coda_source_visible`: 출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20
+- `coffee_coda_source_visible`: 출처: GenRank.com · 측정 주: 2026-11-29 / 2026-12-20 · genrank.com/en-us/c/products-food-coffee · 측정 주 2026-11-29 회차 · genrank.com/ko-kr/c/products-food-coffee · 측정 주 2026-12-20 주간
 - `coffee_script_hidden_on_play`: True
 - `coffee_play_label_on_play`: 듣는 중
 - `coffee_script_toggle_after_stop`: 스크립트 보기
@@ -61,7 +61,7 @@
 - `coffee_blank_after`: [True, 'La Colombe']
 - `coffee_blanks_all_filled`: [['blank filled', True, 'La Colombe'], ['blank blank-extra filled', True, 'La Colombe']]
 - `coffee_clips_spoiler_open_after`: True
-- `coffee_clips_spoiler_summary_after`: AI 6곳 원문 발췌 모두 보기 (정답 공개됨)
+- `coffee_clips_spoiler_summary_after`: AI 6곳 답변 나란히 비교 (정답 공개됨)
 - `coffee_coda_spoiler_open_after`: True
 - `coffee_coda_spoiler_summary_after`: 미국판 vs 한국판 1위 비교 (정답 공개됨)
 - `coffee_coda_rank_items`: 6
@@ -83,7 +83,7 @@ Top coffee brands vary by roast style, brewing method, and budget, with standout
 - `home_complete_visible`: True
 - `home_next_visible`: True
 - `home_next_set_changed`: True
-- `home_next_set_slugs`: ['value-smartphones-price', 'noise-cancelling-headphones-available', 'vacuums-homes-pets']
+- `home_next_set_slugs`: ['hotel-chains', 'fitness-workout-apps', 'self-help-books-personal-growth']
 - `home_progress_after_next`: 오늘 3문제 중 0문제 완료
 - `home_review_copy_status`: 복습함 1개를 복사했습니다.
 - `library_count_initial`: 60문제 중 60문제
@@ -99,14 +99,14 @@ Top coffee brands vary by roast style, brewing method, and budget, with standout
 - `nojs_clip_rows`: 5
 - `nojs_clips_spoiler_present`: 1
 - `nojs_clips_spoiler_open`: False
-- `nojs_clips_spoiler_text_len`: 2471
+- `nojs_clips_spoiler_text_len`: 3090
 - `nojs_blanks`: 2
 - `nojs_coda_spoiler_present`: 1
 - `nojs_coda_spoiler_open`: False
-- `nojs_coda_details_text_len`: 680
+- `nojs_coda_details_text_len`: 927
 - `nojs_coda_rank_items`: 6
 - `nojs_has_source`: True
-- `nojs_coda_links`: 14
+- `nojs_coda_links`: 16
 
 ## 스크린샷
 

@@ -92,6 +92,7 @@ def compute_discoveries(ds):
             "sub": (f'미국판 1위 {en_top["name"]} (점수 {en_top["score"]:.1f}) · 한국판 1위 {ko_top["name"]} '
                     f'(점수 {ko_top["score"]:.1f})'),
             "links": links,
+            "src_url": c["url_en"], "src_url_ko": c["url_ko"], "week": EN_WEEK, "week_ko": KO_WEEK,
         })
 
     f1 = {
@@ -166,6 +167,7 @@ def compute_discoveries(ds):
             "main": f'{o["name"]} — 미국판 {o["en_rank"]}위 → 한국판 {o["ko_rank"]}위 ({_delta(o)})',
             "sub": f'{o["cat_name_ko"]} · 점수 {o["en_score"]:.1f} → {o["ko_score"]:.1f}',
             "links": links,
+            "src_url": c["url_en"], "src_url_ko": c["url_ko"], "week": EN_WEEK, "week_ko": KO_WEEK,
         })
     top_jump = up[0]
     big = [o for o in up if (o["en_rank"] - o["ko_rank"]) >= 2]
@@ -228,11 +230,15 @@ def compute_discoveries(ds):
 
     ex_long = _q_for_model(longest_w["name"])
     ex_short = _q_for_model(shortest_w["name"])
-    rows3 = [{
-        "main": f'{m["name"]} — 답변당 {m["avg_words"]:.1f}단어 · 문장당 {m["avg_sent"]:.1f}단어',
-        "sub": f'발췌 {m["n"]}편 · 대표 발췌 {m["feat"]}문제 · 한 편 약 {m["avg_sec"]:.0f}초',
-        "links": [],
-    } for m in model_len]
+    rows3 = []
+    for m in model_len:
+        qm = _q_for_model(m["name"])
+        rows3.append({
+            "main": f'{m["name"]} — 답변당 {m["avg_words"]:.1f}단어 · 문장당 {m["avg_sent"]:.1f}단어',
+            "sub": f'발췌 {m["n"]}편 · 대표 발췌 {m["feat"]}문제 · 한 편 약 {m["avg_sec"]:.0f}초',
+            "links": [],
+            "src_url": qm["url_en"], "week": EN_WEEK,
+        })
     f3 = {
         "id": "model_length",
         "kicker": "FACT 03 · 모델별 답변 길이",
@@ -278,12 +284,14 @@ def compute_discoveries(ds):
                 "main": f'미국판 {x["rank"]}위 {x["name"]} — 점수 {x["score"]:.1f}',
                 "sub": f'GenRank.com 미국판 {EN_WEEK} 회차 · ' + ("한국판 " + next((f'{k["rank"]}위' for k in ko_list if k["name"] == x["name"]), "3위 밖")),
                 "links": ([{"label": "GenRank 엔티티", "href": x["url"]}] if x.get("url") else []),
+                "src_url": x.get("url"), "week": EN_WEEK,
             })
         for x in ko_list:
             rows4.append({
                 "main": f'한국판 {x["rank"]}위 {x["name"]} — 점수 {x["score"]:.1f}',
                 "sub": f'GenRank.com 한국판 {KO_WEEK} 주간 · ' + ("미국판 " + next((f'{e["rank"]}위' for e in en_list if e["name"] == x["name"]), "5위 밖")),
                 "links": ([{"label": "GenRank 엔티티", "href": x["url"]}] if x.get("url") else []),
+                "src_url": x.get("url"), "week": KO_WEEK,
             })
         f4 = {
             "id": "only_match",
@@ -347,13 +355,22 @@ def compute_discoveries(ds):
     sg_by_model = dom_models[sg_domain]
     other_models = [m for m in model_n if sg_by_model.get(m, 0) == 0]
     google_models = [m for m in model_n if sg_by_model.get(m, 0) > 0]
+    def _q_for_domain(domain):
+        for q in qs:
+            for c in q["clips"]:
+                if any((ci.get("domain") or "").strip().lower() == domain for ci in (c.get("citations") or [])):
+                    return q
+        return None
+
     rows5 = []
     for d, cnt in top_doms:
         who = " · ".join(f"{m} {n}회" for m, n in dom_models[d].most_common(3))
+        qd = _q_for_domain(d)
         rows5.append({
             "main": f"{d} — {cnt}회 ({_pct(cnt, n_cit):.1f}%)",
             "sub": f"{len(dom_qs[d])}개 문제에서 인용 · {who}",
             "links": [],
+            "src_url": qd["url_en"] if qd else None, "week": EN_WEEK,
         })
     local5 = []
     for d in [sg_domain] + [x[0] for x in top_doms[1:3]]:

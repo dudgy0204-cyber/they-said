@@ -550,14 +550,52 @@ def glossary_for(sentences):
 
 # ───────────────────────── 조립 ─────────────────────────
 
+def _week_file(lang: str, kind: str, name: str, week: str, week_agnostic: bool = False) -> Path:
+    """v4 회차별 캐시(RAW/weeks/{week}/{lang}/{kind}/)를 먼저 읽고,
+    없으면 v3 평면 캐시(RAW/{lang}/{kind}/)를 같은 회차일 때만 사용한다."""
+    p = RAW / "weeks" / week / lang / kind / name
+    if p.exists():
+        return p
+    leg = RAW / lang / kind / name
+    if not leg.exists():
+        raise FileNotFoundError(f"cache missing: {p} (legacy {leg} 없음)")
+    d = json.loads(leg.read_text(encoding="utf-8"))
+    if week_agnostic and kind == "questions":
+        return leg
+    fw = d.get("week_start") or ((d.get("meta") or {}).get("week_start") if isinstance(d.get("meta"), dict) else None)
+    if kind == "qresults":
+        wks = {r.get("week_start") for r in (d.get("results") or []) if r.get("week_start")}
+        if wks == {week}:
+            return leg
+    elif fw == week:
+        return leg
+    got = fw
+    if kind == "qresults":
+        got = sorted(wks)
+    raise FileNotFoundError(f"cache week mismatch: 요청 {week}, {leg} 의 회차 {got}")
+
+
 def load_inputs():
     cats = json.loads((RAW / "categories.json").read_text(encoding="utf-8"))
     sel = json.loads((RAW / "selection.json").read_text(encoding="utf-8"))
+    weeks = []
+    batch_dir = RAW / "weeks" / EN_WEEK / "en" / "qresults"
+    if batch_dir.exists():
+        weeks = sorted(batch_dir.glob("batch-*.json"))
+    if not weeks:
+        weeks = sorted(_week_file("en", "qresults", "batch-1.json", EN_WEEK).parent.glob("batch-*.json"))
     results = []
-    for b in sorted((RAW / "en" / "qresults").glob("batch-*.json")):
-        results.extend(json.loads(b.read_text(encoding="utf-8"))["results"])
-    runs_en = json.loads((RAW.parent / "runs_en.json").read_text(encoding="utf-8"))["runs"]
-    runs_ko = json.loads((RAW.parent / "runs_ko.json").read_text(encoding="utf-8"))["runs"]
+    for b in weeks:
+        payload = json.loads(b.read_text(encoding="utf-8"))
+        bad = [r.get("question", {}).get("slug") for r in payload.get("results", [])
+               if r.get("week_start") and r.get("week_start") != EN_WEEK]
+        if bad:
+            raise SystemExit(f"qresults week mismatch: {b} has {bad[:3]} not {EN_WEEK}. fetch_genrank.py phase2 를 새 회차로 다시 실행하세요.")
+        results.extend(payload["results"])
+    runs_en_p = RAW.parent / "runs_en.json"
+    runs_ko_p = RAW.parent / "runs_ko.json"
+    runs_en = json.loads((runs_en_p if runs_en_p.exists() else RAW / "runs_en.json").read_text(encoding="utf-8"))["runs"]
+    runs_ko = json.loads((runs_ko_p if runs_ko_p.exists() else RAW / "runs_ko.json").read_text(encoding="utf-8"))["runs"]
     return cats, sel, results, runs_en, runs_ko
 
 
@@ -570,8 +608,12 @@ def main():
     cat_by_key = {}
     for c in cats_raw["categories"]:
         key = c["key"]
-        en_rk = json.loads((RAW / "en" / "rankings" / f"{key}.json").read_text(encoding="utf-8"))
-        ko_rk = json.loads((RAW / "ko" / "rankings" / f"{key}.json").read_text(encoding="utf-8"))
+        en_rk = json.loads(_week_file("en", "rankings", f"{key}.json", EN_WEEK).read_text(encoding="utf-8"))
+        ko_rk = json.loads(_week_file("ko", "rankings", f"{key}.json", KO_WEEK).read_text(encoding="utf-8"))
+        if en_rk.get("week_start") and en_rk["week_start"] != EN_WEEK:
+            raise SystemExit(f"en rankings week mismatch: {key} {en_rk['week_start']} != {EN_WEEK}")
+        if ko_rk.get("week_start") and ko_rk["week_start"] != KO_WEEK:
+            raise SystemExit(f"ko rankings week mismatch: {key} {ko_rk['week_start']} != {KO_WEEK}")
         en_list = [{
             "rank": x["rank"], "slug": x["slug"], "name": x["name"], "score": x["score"],
             "url": f"https://www.genrank.com/en-us/e/{quote(x['slug'])}",

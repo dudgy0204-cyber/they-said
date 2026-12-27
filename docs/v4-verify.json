@@ -1,0 +1,234 @@
+{
+ "generated_at": "2026-12-27T12:06:40+09:00",
+ "base": "http://127.0.0.1:52223",
+ "checks": {
+  "static": {
+   "home": {
+    "bytes": 188323,
+    "forbidden_hits": {},
+    "gr_cite": 197,
+    "bad_cites": [],
+    "genrank_links": 255,
+    "data_genrank_source": 346,
+    "today_items_static": 3,
+    "example_preview_static": true,
+    "example_answer_mark": true,
+    "weekly_update_static": true,
+    "fact_cards_static": 5,
+    "fact_rows_with_cite": 0
+   },
+   "question": {
+    "bytes": 39349,
+    "forbidden_hits": {},
+    "gr_cite": 23,
+    "bad_cites": [],
+    "genrank_links": 36,
+    "data_genrank_source": 42,
+    "clips_spoiler_default_closed": true,
+    "clip_compare_static": true
+   },
+   "library": {
+    "bytes": 81982,
+    "forbidden_hits": {},
+    "gr_cite": 120,
+    "bad_cites": [],
+    "genrank_links": 125,
+    "data_genrank_source": 180,
+    "lib_empty_not_in_static": true
+   },
+   "predict": {
+    "bytes": 38744,
+    "forbidden_hits": {},
+    "gr_cite": 36,
+    "bad_cites": [],
+    "genrank_links": 65,
+    "data_genrank_source": 60
+   },
+   "category": {
+    "bytes": 17320,
+    "forbidden_hits": {},
+    "gr_cite": 17,
+    "bad_cites": [],
+    "genrank_links": 32,
+    "data_genrank_source": 30
+   },
+   "edition": {
+    "bytes": 36145,
+    "forbidden_hits": {},
+    "gr_cite": 64,
+    "bad_cites": [],
+    "genrank_links": 70,
+    "data_genrank_source": 97
+   }
+  },
+  "home": {
+   "status": 200,
+   "today_items": 3,
+   "today_texts": [
+    "Which coffee brands offer the best value for money?",
+    "Which travel booking platforms are the most trusted?",
+    "What are the best smartwatches for everyday use?"
+   ],
+   "no_error_banner": true,
+   "no_data_error": true,
+   "no_slow_banner": true,
+   "no_offline_banner": true,
+   "no_speech_banner": true,
+   "example_preview_visible": true,
+   "example_preview_answer": "Maruchan",
+   "example_preview_correct_option": "A\nMaruchan",
+   "weekly_visible": true,
+   "weekly_heading": "라면·간편식 3위가 바뀌었습니다 — 노브랜드 → 햇반",
+   "weekly_rows": 3,
+   "weekly_cites": 9,
+   "fact_cards": 5,
+   "today_cites": 3,
+   "visible_genrank_links": 251,
+   "home_overflow_px": 0,
+   "chip_food_pressed": "true",
+   "chip_food_items": 3,
+   "offline_banner_after_event": 1,
+   "offline_banner_text": "오프라인 상태입니다.\n이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. 푼 문제·복습함은 이 기기에만 저장됩니다.",
+   "offline_banner_hidden_after_online": true,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "data_error_dynamic": {
+   "exists": true,
+   "visible": true,
+   "heading": "문제 목록을 불러오지 못했습니다",
+   "has_retry": true,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "slow_banner_dynamic": {
+   "exists": true,
+   "visible": true,
+   "text": "화면을 불러오는 데 평소보다 오래 걸리고 있습니다.\n잠시만 기다려 주세요.\n다시 시도\n자료 상태 안내",
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "question_wrong": {
+   "overflow_px": 0,
+   "no_error_banner": true,
+   "no_data_error": true,
+   "clips_closed_before": true,
+   "coda_closed_before": true,
+   "next_actions_locked_before": "true",
+   "na_next_disabled_before": "true",
+   "script_cite": "https://www.genrank.com/en-us/q/coffee-brands",
+   "clip_rows": 5,
+   "clip_cites": 5,
+   "compare_rows": 5,
+   "compare_cites": 5,
+   "coda_rank_cites": 6,
+   "wrong_stamp": "아쉽습니다",
+   "result_next_visible": true,
+   "result_next_href": "../../q/coffee-brands-offer-value-money/index.html",
+   "result_review_visible_on_wrong": true,
+   "clips_open_after": true,
+   "clips_summary_after": "AI 6곳 답변 나란히 비교 (정답 공개됨)",
+   "next_actions_locked_after": "false",
+   "na_next_disabled_after": "false",
+   "wrong_saved": [
+    "coffee-brands"
+   ],
+   "solved": {
+    "2026-12-27": [
+     "coffee-brands"
+    ]
+   },
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "question_correct": {
+   "stamp": "정답",
+   "result_next_visible": true,
+   "result_next_text": "다음 1문제 바로 풀기 →",
+   "result_review_hidden_on_correct": true,
+   "next_actions_locked_after": "false",
+   "na_next_enabled": "false",
+   "na_next_href": "../../q/coffee-brands-offer-value-money/index.html",
+   "clips_open": true,
+   "compare_visible": true,
+   "coda_open": true,
+   "overflow_px": 0,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "category": {
+   "weekly_cat_visible": true,
+   "weekly_cat_rank_rows": 3,
+   "weekly_cat_text": "이번 주 새 순위 미리보기\n2026-12-27 주간 · 방법론 v7.3\n\n이 주제는 2026-12-27 주간 응답을 이미 받아 두어 새 순위를 먼저 보여 드립니다. 아래 미국판·한국판 비교 순위는 이번 에디션 기준(2026-12-20 주간)입니다.\n\n1\n농심 신라면\n점수 120.2\n1위 유지 · 출처: genrank.com/ko-kr/e/농심-신라면 · 측정 주 2026-12-27 주간\n2\n불닭볶음면\n점수 116.5\n2위 유지 · 출처: genrank.com/ko-kr/e/불닭볶음면 · 측정 주 2026-12-27 주간\n3\n햇반\n점",
+   "rank_cites": 11,
+   "q_cites": 2,
+   "overflow_px": 0,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "library": {
+   "initial_count": "60문제 중 60문제",
+   "no_empty_before": true,
+   "empty_dynamic_exists": true,
+   "empty_visible": true,
+   "reset_button": true,
+   "after_reset_count": "60문제 중 60문제",
+   "empty_hidden_after_reset": true,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "predict": {
+   "stages": 6,
+   "reveals_closed": 6,
+   "stage_cites": 30,
+   "reveal_open_after_click": true,
+   "status": "정답입니다! Elta MD UV Clear",
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  },
+  "desktop": {
+   "overflow_px": 0,
+   "example_visible": true,
+   "weekly_visible": true,
+   "net": {
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "bad_responses": []
+   }
+  }
+ },
+ "ok": true
+}

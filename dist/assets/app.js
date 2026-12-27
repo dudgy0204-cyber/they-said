@@ -7,17 +7,80 @@
   var page = document.body.getAttribute('data-page') || '';
   var KST_MS = 9 * 60 * 60 * 1000;
 
-  /* ── 상태 배너 (오프라인 · 오류 · 느린 로딩) ── */
-  function showBanner(id, on) {
+  /* ── 상태 배너 (v4: 정적 HTML에 문구를 두지 않고, 실제 상황이 생길 때만 JS가 만든다) ── */
+  var bannerSpecs = {
+    'offline-banner': {
+      cls: 'sys-banner', role: 'status',
+      html: function () {
+        return '<strong>오프라인 상태입니다.</strong> 이 사이트는 각 페이지에 담긴 정적 자료로 계속 동작합니다. '
+          + '푼 문제·복습함은 이 기기에만 저장됩니다.';
+      }
+    },
+    'slow-banner': {
+      cls: 'sys-banner', role: 'status',
+      html: function () {
+        return '<span class="spinner" aria-hidden="true"></span><strong>화면을 불러오는 데 평소보다 오래 걸리고 있습니다.</strong> '
+          + '잠시만 기다려 주세요. <a class="btn btn-sm" href="">다시 시도</a> '
+          + '<a href="' + BASE + 'offline/index.html">자료 상태 안내</a>';
+      }
+    },
+    'error-banner': {
+      cls: 'sys-banner is-error', role: 'alert',
+      html: function () {
+        return '<strong>일부 자료를 불러오지 못했습니다.</strong> '
+          + '<a class="btn btn-sm" href="">다시 시도</a> '
+          + '<a href="' + BASE + 'offline/index.html">자료 상태 안내</a>';
+      }
+    }
+  };
+  function ensureBanner(id) {
     var el = document.getElementById(id);
+    if (el) return el;
+    var spec = bannerSpecs[id];
+    if (!spec) return null;
+    el = document.createElement('div');
+    el.id = id;
+    el.className = spec.cls;
+    el.setAttribute('role', spec.role);
+    el.innerHTML = spec.html();
+    var host = document.getElementById('sys-banners');
+    if (host) host.appendChild(el);
+    else document.body.insertBefore(el, document.body.firstChild);
+    return el;
+  }
+  function showBanner(id, on) {
+    var el = on ? ensureBanner(id) : document.getElementById(id);
     if (el) el.hidden = !on;
   }
   function showDataError(msg) {
     var el = document.getElementById('data-error');
-    if (!el) { showBanner('error-banner', true); return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'state-card state-error';
+      el.id = 'data-error';
+      el.innerHTML = '<span class="state-label">STATE · DATA_LOAD_FAILED</span><h3></h3>'
+        + '<p>페이지에 담긴 자료를 읽지 못했습니다. 네트워크가 느리거나 파일이 일부만 열린 경우입니다. '
+        + '<a href="">다시 시도</a>하거나 <a href="' + BASE + 'offline/index.html">자료 상태 안내</a>를 확인하세요.</p>';
+      var main = document.getElementById('main');
+      if (main && main.firstChild) main.insertBefore(el, main.firstChild);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
     el.hidden = false;
     var h = el.querySelector('h3');
     if (h && msg) h.textContent = msg;
+  }
+  function showSpeechBanner() {
+    var el = document.getElementById('speech-banner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'speech-banner';
+      el.className = 'callout';
+      el.innerHTML = '<p><strong>이 브라우저는 영어 음성 읽기를 지원하지 않습니다.</strong> 각 문제 페이지의 대본을 읽으며 풀 수 있습니다.</p>';
+      var prefs = document.querySelector('.prefs');
+      if (prefs && prefs.parentNode) prefs.parentNode.insertBefore(el, prefs);
+      else (document.getElementById('main') || document.body).appendChild(el);
+    }
+    el.hidden = false;
   }
   function initSystemBanners() {
     var update = function () {
@@ -27,6 +90,8 @@
     window.addEventListener('online', update);
     window.addEventListener('offline', update);
     update();
+    /* 4초 안에 준비되지 않으면 그때만 지연 배너를 만든다 */
+    setTimeout(function () { if (!window.__tsReady) showBanner('slow-banner', true); }, 4000);
     window.addEventListener('error', function (ev) {
       if (ev && ev.message) showBanner('error-banner', true);
     });
@@ -302,7 +367,6 @@
     var statusEl = document.getElementById('home-status');
     var progressEl = document.getElementById('today-progress');
     var completeEl = document.getElementById('today-complete');
-    var banner = document.getElementById('speech-banner');
     var mainBtn = document.getElementById('today-play-all');
     var mainBtnLabel = document.getElementById('today-play-all-label');
     var nextBtn = document.getElementById('today-next-set');
@@ -310,7 +374,7 @@
     var reviewEl = document.getElementById('review-list');
     var reviewCopyBtn = document.getElementById('review-copy');
 
-    if (banner && !speech.supported) banner.hidden = false;
+    if (!speech.supported) showSpeechBanner();
 
     var prefs = store.get('ts:prefs', { level: 'all', theme: 'all' }) || { level: 'all', theme: 'all' };
     var today = [];
@@ -371,6 +435,10 @@
       playClipFor(today[i].slug, function () { playAllFrom(i + 1); });
     }
 
+    function grVisible(url) {
+      return String(url || '').replace('https://www.', '').replace('http://www.', '').replace('https://', '');
+    }
+
     function render() {
       var date = kstDateStr();
       var picked = pickToday(date);
@@ -382,11 +450,13 @@
       for (var i = 0; i < today.length; i++) {
         var q = today[i];
         var isDone = solved.indexOf(q.slug) !== -1;
-        html += '<li class="today-item' + (isDone ? ' is-done' : '') + '" data-slug="' + q.slug + '">' +
+        var cite = q.url_en
+          ? ' · <cite class="gr-cite" data-genrank-source="' + escapeHTML(q.url_en) + '"><a href="' + escapeHTML(q.url_en) + '" target="_blank" rel="noopener">' + escapeHTML(grVisible(q.url_en)) + '</a></cite> · <span class="gr-week">측정 주 ' + escapeHTML(q.week) + ' 회차</span>'
+          : '';
+        html += '<li class="today-item' + (isDone ? ' is-done' : '') + '" data-slug="' + q.slug + '"' + (q.url_en ? ' data-genrank-source="' + escapeHTML(q.url_en) + '"' : '') + '>' +
           '<div class="q-no">문제 ' + (i + 1) + ' / ' + today.length + '</div>' +
           '<div class="q-text">' + escapeHTML(q.text) + '</div>' +
-          '<div class="q-meta">' + escapeHTML(q.cat_ko) + ' · ' + escapeHTML(q.theme_ko) + ' · <span class="tag level">' + q.level + '</span> · 약 ' + fmtSeconds(q.seconds) + ' · 미국판 ' + q.week + ' 회차' +
-          (q.url_en ? ' · <a href="' + escapeHTML(q.url_en) + '" target="_blank" rel="noopener">GenRank.com 질문 원문</a>' : '') + '</div>' +
+          '<div class="q-meta">' + escapeHTML(q.cat_ko) + ' · ' + escapeHTML(q.theme_ko) + ' · <span class="tag level">' + q.level + '</span> · 약 ' + fmtSeconds(q.seconds) + ' · 미국판 ' + q.week + ' 회차' + cite + '</div>' +
           '<div class="today-actions">' +
           '<button class="btn js-play" type="button" data-slug="' + q.slug + '" aria-pressed="false">' +
           '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="js-play-label">듣기</span></button>' +
@@ -648,9 +718,11 @@
       var spoilerEl = document.getElementById('clips-spoiler');
       if (spoilerEl) {
         var spoilerSummary = spoilerEl.querySelector('summary');
-        if (spoilerSummary) spoilerSummary.textContent = 'AI 6곳 원문 발췌 모두 보기 (정답 공개됨)';
+        if (spoilerSummary) spoilerSummary.textContent = 'AI 6곳 답변 나란히 비교 (정답 공개됨)';
         spoilerEl.open = true;
       }
+      var resultReview = document.getElementById('result-review');
+      if (resultReview) resultReview.hidden = isRight;
       var codaEl = document.getElementById('coda-spoiler');
       if (codaEl) {
         var codaSummary = codaEl.querySelector('summary');
@@ -820,10 +892,7 @@
         });
       })(clipBtns[c]);
     }
-    if (!speech.supported) {
-      var banner = document.getElementById('speech-banner');
-      if (banner) banner.hidden = false;
-    }
+    if (!speech.supported) showSpeechBanner();
     /* 자바스크립트가 켜져 있으면 '정답 보기(no-JS)' 상자는 접어 둔다 */
     var nojsBoxes = document.querySelectorAll('.nojs-answer');
     for (var n = 0; n < nojsBoxes.length; n++) nojsBoxes[n].hidden = true;
@@ -838,6 +907,23 @@
     var emptyEl = document.getElementById('lib-empty');
     var resetBtn = document.getElementById('lib-reset');
     if (!input) return;
+
+    function ensureEmpty() {
+      emptyEl = document.getElementById('lib-empty');
+      if (emptyEl) { resetBtn = document.getElementById('lib-reset'); return; }
+      emptyEl = document.createElement('div');
+      emptyEl.className = 'state-card state-empty';
+      emptyEl.id = 'lib-empty';
+      emptyEl.innerHTML = '<span class="state-label">STATE · EMPTY_RESULT</span>'
+        + '<h3>이 조건에 맞는 문제가 없습니다</h3>'
+        + '<p>검색어·난이도·복습함 필터를 함께 고르면 맞는 문제가 없을 수 있습니다. <strong>[필터 초기화]</strong>로 전체 60문제를 다시 보거나 다른 검색어를 넣어 보세요.</p>'
+        + '<div class="btn-row"><button class="btn btn-red" id="lib-reset" type="button">필터 초기화</button><a class="btn btn-quiet" href="' + BASE + 'index.html">오늘의 3문제로</a></div>';
+      var list = document.getElementById('lib-list');
+      if (list && list.parentNode) list.parentNode.insertBefore(emptyEl, list.nextSibling);
+      else (document.getElementById('main') || document.body).appendChild(emptyEl);
+      resetBtn = document.getElementById('lib-reset');
+      if (resetBtn) resetBtn.addEventListener('click', function () { resetFilters(); });
+    }
     var level = 'all';
     var savedOnly = false;
     var levelBtns = document.querySelectorAll('.lib-level[data-level]');
@@ -868,7 +954,12 @@
         blocks[b].hidden = visibleInBlock === 0;
       }
       if (countEl) countEl.textContent = '60문제 중 ' + shown + '문제';
-      if (emptyEl) emptyEl.hidden = shown !== 0;
+      if (shown === 0) {
+        ensureEmpty();
+        emptyEl.hidden = false;
+      } else if (emptyEl) {
+        emptyEl.hidden = true;
+      }
     }
 
     function setLevel(lv) {
